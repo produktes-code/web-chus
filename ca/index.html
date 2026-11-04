@@ -1156,19 +1156,19 @@
 <div class="organic-orb-2"></div>
 <!-- ═══ HERO PRINCIPAL CON EFECTO TYPEWRITER & MATRIX RAIN STREAM ═══ -->
 <!-- ═══ HERO — DISTRIBUCIÓN HORIZONTAL (texto + spot panel, estilo goagency) ═══ -->
-<section class="py-16 sm:py-20 px-6 sm:px-10 mx-auto max-w-[1440px]" style="position:relative;background:linear-gradient(180deg,#0a0a10 0%,#0c0c14 55%,#06060b 100%)">
+<section class="py-16 sm:py-20 px-6 sm:px-10 mx-auto max-w-[1440px]" style="position:relative;min-height:100vh;display:flex;align-items:center;background:linear-gradient(180deg,#0a0a10 0%,#0c0c14 55%,#06060b 100%)">
 <div aria-hidden="true" style="position:absolute;inset:0;background-image:url('assets/vintage_mixing.webp');background-size:cover;background-position:center;opacity:0.30;pointer-events:none;z-index:0"></div>
 <div class="relative z-10 flex flex-col items-center text-center w-full mx-auto" style="max-width:1180px">
-<div class="space-y-6 w-full" style="max-width:900px">
-<h1 class="font-headline text-5xl sm:text-6xl uppercase tracking-tight hero-title" data-i18n="t_144" style="line-height:0.98;text-shadow:0 2px 24px rgba(0,0,0,0.85)">EL TEU NEGOCI TÉ HISTÒRIES PER EXPLICAR <br/> <span class="text-signal-red">I NOSALTRES LES FEM SONAR</span></h1>
-<p class="font-sans text-lg sm:text-xl text-white/85 font-light text-left" data-i18n="t_145" style="line-height:1.6;text-shadow:0 1px 14px rgba(0,0,0,0.9)"><strong>CHUS BZN</strong> és una productora audiovisual i tecnològica de Barcelona. Ajudem pimes i marques a comunicar com les grans: vídeo corporatiu, anuncis, directes, so i contingut amb IA, amb la proximitat d'un estudi local.</p>
-</div>
-<!-- Spot panorámico 16:9 a ancho completo, centrado bajo el claim -->
-<div class="relative w-full overflow-hidden border border-white/15 bg-black shadow-2xl" style="border-radius:14px;margin-top:40px">
-<video autoplay="" class="w-full block" id="hero-spot" loop="" muted="" playsinline="" poster="/assets/presentacion_poster.webp" preload="metadata" src="/assets/proxy/presentacion.mp4" style="aspect-ratio:16/9;object-fit:cover"></video>
+<!-- Spot panorámico 16:9 a ancho completo, arriba del claim (pantalla completa, sin recortes) -->
+<div class="relative w-full overflow-hidden border border-white/15 bg-black shadow-2xl" style="border-radius:14px;margin-bottom:40px">
+<video autoplay="" class="w-full block" id="hero-spot" loop="" muted="" playsinline="" poster="/assets/presentacion_poster.webp" preload="metadata" src="/assets/proxy/presentacion.mp4" style="aspect-ratio:16/9;object-fit:contain"></video>
 <button class="absolute top-3 right-3 inline-flex items-center gap-2 rounded-full bg-black/70 border border-white/20 text-white font-mono uppercase tracking-widest px-3.5 py-2 hover:border-signal-red hover:text-signal-red transition-all cursor-pointer" id="hero-spot-toggle" style="z-index:20;font-size:10px" type="button">
 <span aria-hidden="true">🔇</span><span id="hero-spot-toggle-label">ACTIVAR SONIDO</span>
 </button>
+</div>
+<div class="space-y-6 w-full" style="max-width:900px;margin-top:24px">
+<h1 class="font-headline text-5xl sm:text-6xl uppercase tracking-tight hero-title" data-i18n="t_144" style="line-height:0.98;text-shadow:0 2px 24px rgba(0,0,0,0.85)">EL TEU NEGOCI TÉ HISTÒRIES PER EXPLICAR <br/> <span class="text-signal-red">I NOSALTRES LES FEM SONAR</span></h1>
+<p class="font-sans text-lg sm:text-xl text-white/85 font-light text-left" data-i18n="t_145" style="line-height:1.6;text-shadow:0 1px 14px rgba(0,0,0,0.9)"><strong>CHUS BZN</strong> és una productora audiovisual i tecnològica de Barcelona. Ajudem pimes i marques a comunicar com les grans: vídeo corporatiu, anuncis, directes, so i contingut amb IA, amb la proximitat d'un estudi local.</p>
 </div>
 <div class="flex flex-wrap items-center justify-center gap-4" style="margin-top:36px">
 <a class="bg-signal-red text-white font-mono text-xs font-bold px-8 py-4 uppercase tracking-widest hover:bg-signal-red-hover transition-all shadow-lg hover:shadow-signal-red/30 btn-cta whitespace-normal" data-i18n="t_146" href="#presupuesto"><span>DEMANAR PRESSUPOST</span></a>
