@@ -687,6 +687,12 @@
         transform: translateY(0);
     }
 
+    /* Rendimiento: las secciones bajo el pliegue no se maquetan hasta acercarse */
+    #ecosistema, #showcase, #manifesto, #metodo, #presupuesto, #compliance, #faq {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 1100px;
+    }
+
     /* Pulsing Status Pip */
     .status-pip {
         width: 8px; height: 8px;
