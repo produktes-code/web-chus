@@ -1171,18 +1171,18 @@
 <!-- Spot panorámico 16:9 a ancho completo, edge-to-edge, arriba del claim (sin recortes ni margen) -->
 <div class="relative w-full overflow-hidden bg-black" style="margin-bottom:32px;z-index:10">
 
-<video id="hero-spot" class="w-full block" style="aspect-ratio:16/9;object-fit:contain" poster="assets/presentacion_poster.webp" src="assets/proxy/presentacion.mp4" muted loop playsinline preload="none"></video>
+<video id="hero-spot" class="w-full block" style="aspect-ratio:16/9;object-fit:contain" poster="assets/presentacion_poster.webp" src="assets/proxy/presentacion_540.mp4" muted loop playsinline preload="none"></video>
 <button type="button" id="hero-spot-toggle" class="absolute top-3 right-3 inline-flex items-center gap-2 rounded-full bg-black/70 border border-white/20 text-white font-mono uppercase tracking-widest px-3.5 py-2 hover:border-signal-red hover:text-signal-red transition-all cursor-pointer" style="z-index:20;font-size:10px">
 <span aria-hidden="true">🔇</span><span id="hero-spot-toggle-label">ACTIVAR SONIDO</span>
 </button>
 </div>
-<div class="relative z-10 flex flex-col items-center text-center w-full px-6 sm:px-10" style="max-width:1180px;margin:0 auto">
-<div class="space-y-6 w-full" style="max-width:900px;margin-top:24px">
-<h1 class="font-headline text-5xl sm:text-6xl uppercase tracking-tight hero-title" style="line-height:0.98;text-shadow:0 2px 24px rgba(0,0,0,0.85)" data-i18n="t_144">
+<div class="relative z-10 flex flex-col items-center text-center w-full px-6 sm:px-10" style="max-width:1440px;margin:0 auto">
+<div class="space-y-6 w-full" style="max-width:1400px;margin-top:24px">
+<h1 class="font-headline uppercase hero-title" style="font-size:clamp(2.6rem, 7vw, 6.5rem);line-height:0.93;letter-spacing:-0.01em;text-shadow:0 2px 24px rgba(0,0,0,0.85)" data-i18n="t_144">
                         TU NEGOCIO TIENE HISTORIAS QUE CONTAR <br/> <span class="text-signal-red">Y NOSOTROS LAS HACEMOS SONAR</span>
 </h1>
-<p class="font-sans text-lg sm:text-xl text-white/85 font-light text-left" style="line-height:1.6;text-shadow:0 1px 14px rgba(0,0,0,0.9)" data-i18n="t_145">
-<strong>CHUS BZN</strong> es un estudio audiovisual en Barcelona. Sonido e imagen profesionales para que tu negocio comunique como las grandes: vídeo, música, streaming y contenidos con IA, con la experiencia de más de 30 años y la cercanía de un taller.
+<p class="font-sans text-white/85 font-light" style="font-size:clamp(1.05rem, 1.7vw, 1.5rem);line-height:1.55;max-width:1100px;margin-left:auto;margin-right:auto;text-align:center;text-shadow:0 1px 14px rgba(0,0,0,0.9)" data-i18n="t_145">
+Convierte tu visión en imágenes que venden: <strong>vídeo, sonido y directos con IA</strong> para que tu marca comunique como las grandes, con más de 30 años de oficio y la cercanía de un taller.
                     </p>
 </div>
 <div class="flex flex-wrap items-center justify-center gap-4" style="margin-top:36px">
@@ -1278,34 +1278,42 @@
 <div class="glass-panel p-6 border border-white/15 flex flex-col h-full reveal reveal-delay hover:border-signal-red/40">
 <svg class="w-8 h-8 text-signal-red icon-float-glow mb-3" viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_video_title">VIDEO CORPORATIVO & SPOTS</h3>
 <p class="font-sans text-lg sm:text-xl text-white/95 leading-relaxed flex-1 text-left" data-i18n="t_serv_video_desc">Videos corporativos, spots publicitarios y piezas para redes. Guión, rodaje, montaje, color y sonido optimizados para cada formato y objetivo.</p>
+<a class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-white/70 hover:text-signal-red transition-colors mt-4" href="video-corporativo-barcelona.html" data-i18n="t_serv_more" data-i18n-aria="t_serv_more">Ver servicio <span aria-hidden="true">→</span></a>
 </div>
 <div class="glass-panel p-6 border border-white/15 flex flex-col h-full reveal reveal-delay hover:border-signal-red/40">
 <svg class="w-8 h-8 text-signal-red icon-float-glow mb-3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_stream_title">STREAMING & PODCAST</h3>
 <p class="font-sans text-lg sm:text-xl text-white/95 leading-relaxed flex-1 text-left" data-i18n="t_serv_stream_desc">Producción, dirección técnica, captación multicámara, switch, grafismos, emisión en directo y postproducción para podcast/videocast profesional.</p>
+<a class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-white/70 hover:text-signal-red transition-colors mt-4" href="streaming-directos-barcelona.html" data-i18n="t_serv_more" data-i18n-aria="t_serv_more">Ver servicio <span aria-hidden="true">→</span></a>
 </div>
 <div class="glass-panel p-6 border border-white/15 flex flex-col h-full reveal reveal-delay hover:border-signal-red/40">
 <svg class="w-8 h-8 text-signal-red icon-float-glow mb-3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_sound_title">SONIDO & MÚSICA</h3>
 <p class="font-sans text-lg sm:text-xl text-white/95 leading-relaxed flex-1 text-left" data-i18n="t_serv_sound_desc">Diseño sonoro, locuciones, Foley, mezcla, composición/adaptación musical e identidad sonora coherente con tu marca.</p>
+<a class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-white/70 hover:text-signal-red transition-colors mt-4" href="sonido-identidad-sonora-barcelona.html" data-i18n="t_serv_more" data-i18n-aria="t_serv_more">Ver servicio <span aria-hidden="true">→</span></a>
 </div>
 <div class="glass-panel p-6 border border-white/15 flex flex-col h-full reveal reveal-delay hover:border-signal-red/40">
 <svg class="w-8 h-8 text-signal-red icon-float-glow mb-3" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 000-1.41l-2.34-2.34a.996.996 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_advisor_title">ASESORÍA TÉCNICA & DESARROLLO DE PROYECTO</h3>
 <p class="font-sans text-lg sm:text-xl text-white/95 leading-relaxed flex-1 text-left" data-i18n="t_serv_advisor_desc">Auditoría técnica, preproducción, planificación, presupuesto optimizado, integración IA y acompañamiento integral desde la idea a la entrega.</p>
+<a class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-white/70 hover:text-signal-red transition-colors mt-4" href="formacion-consultoria-audiovisual.html" data-i18n="t_serv_more" data-i18n-aria="t_serv_more">Ver servicio <span aria-hidden="true">→</span></a>
 </div>
 <div class="glass-panel p-6 border border-white/15 flex flex-col h-full reveal reveal-delay hover:border-signal-red/40">
 <svg class="w-8 h-8 text-signal-red icon-float-glow mb-3" viewBox="0 0 24 24" fill="currentColor"><path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_web_title">WEBS & APLICACIONES</h3>
 <p class="font-sans text-lg sm:text-xl text-white/95 leading-relaxed flex-1 text-left" data-i18n="t_serv_web_desc">Diseño y desarrollo web, landing pages, webs corporativas, SEO técnico/on-page, eCommerce y aplicaciones funcionales orientadas a conversión.</p>
+<a class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-white/70 hover:text-signal-red transition-colors mt-4" href="diseno-web-seo-barcelona.html" data-i18n="t_serv_more" data-i18n-aria="t_serv_more">Ver servicio <span aria-hidden="true">→</span></a>
 </div>
 <div class="glass-panel p-6 border border-white/15 flex flex-col h-full reveal reveal-delay hover:border-signal-red/40">
 <svg class="w-8 h-8 text-signal-red icon-float-glow mb-3" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="9" r="4"/><path d="M9 15c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4zm7.76-9.64l-1.68 1.69c.84 1.18.84 2.71 0 3.89l1.68 1.69c2.02-2.02 2.02-5.07 0-7.27zM20.07 2l-1.63 1.63c2.77 3.02 2.77 7.56 0 10.74L20.07 16c3.9-3.89 3.91-9.95 0-14z"/></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_dj_title">DJ SESSIONS & PERFORMANCES</h3>
 <p class="font-sans text-lg sm:text-xl text-white/95 leading-relaxed flex-1 text-left" data-i18n="t_serv_dj_desc">Sesiones DJ, directos, eventos corporativos, festivales, visuales sincronizados y producción técnica completa para live shows.</p>
+<a class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-white/70 hover:text-signal-red transition-colors mt-4" href="dj-sessions-barcelona.html" data-i18n="t_serv_more" data-i18n-aria="t_serv_more">Ver servicio <span aria-hidden="true">→</span></a>
 </div>
 <div class="col-span-1 sm:col-span-2 lg:col-span-3 xl:col-span-4 flex justify-center">
 <div class="glass-panel p-6 border border-white/15 flex flex-col h-full max-w-md">
 <svg class="w-8 h-8 text-signal-red icon-float-glow mb-3" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_master_title">MASTERING & CAMBIOS DE FORMATO</h3>
 <p class="font-sans text-lg sm:text-xl text-white/95 leading-relaxed flex-1 " data-i18n="t_serv_master_desc">Mastering para múltiples plataformas, conversión entre formatos, normalización LUFS, entrega adaptada a specs (16:9/9:16/1:1) y optimización para web/streaming.</p>
+<a class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-white/70 hover:text-signal-red transition-colors mt-4" href="mastering-formatos-barcelona.html" data-i18n="t_serv_more" data-i18n-aria="t_serv_more">Ver servicio <span aria-hidden="true">→</span></a>
 </div>
 </div>
 </div>
+<div class="text-center mt-14"><a class="inline-block border border-white/30 hover:border-signal-red text-white hover:text-signal-red font-mono text-xs uppercase tracking-widest px-8 py-4 transition-colors" href="servicios.html" data-i18n="t_serv_all">Ver los 14 servicios →</a></div>
 </section>
 <!-- ═══ BANDA DE OFERTA 15% ═══ -->
 <section class="py-16 px-6 sm:px-10 max-w-[1600px] mx-auto reveal" id="oferta">
@@ -1395,7 +1403,7 @@
 <span class="text-terminal-green animate-pulse" data-i18n="t_213">[PLAY EN VIVO]</span>
 </div>
 <div class="relative w-full aspect-[4/3] bg-black border border-white/10 overflow-hidden rounded shadow-xl group block">
-<video loop muted playsinline webkit-playsinline preload="none" disableRemotePlayback="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" poster="assets/american_job.jpg" src="assets/american_job.mp4"></video>
+<video loop muted playsinline webkit-playsinline preload="none" disableRemotePlayback="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" poster="assets/american_job.webp" src="assets/american_job.mp4"></video>
 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-center justify-center pointer-events-none">
 <div class="w-10 h-10 bg-signal-red group-hover:bg-white text-white group-hover:text-signal-red rounded-full flex items-center justify-center shadow-lg shadow-signal-red/50 transition-all transform group-hover:scale-110">
 <svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
@@ -1430,7 +1438,7 @@
 <span class="text-terminal-green animate-pulse" data-i18n="t_213">[PLAY EN VIVO]</span>
 </div>
 <div class="relative w-full aspect-[4/3] bg-black border border-white/10 overflow-hidden rounded shadow-xl group block">
-<video loop muted playsinline webkit-playsinline preload="none" disableRemotePlayback="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" poster="assets/doritos.jpg" src="assets/doritos.mp4"></video>
+<video loop muted playsinline webkit-playsinline preload="none" disableRemotePlayback="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" poster="assets/doritos.webp" src="assets/doritos.mp4"></video>
 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-center justify-center pointer-events-none">
 <div class="w-10 h-10 bg-signal-red group-hover:bg-white text-white group-hover:text-signal-red rounded-full flex items-center justify-center shadow-lg shadow-signal-red/50 transition-all transform group-hover:scale-110">
 <svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
@@ -1465,7 +1473,7 @@
 <span class="text-terminal-green animate-pulse" data-i18n="t_213">[PLAY EN VIVO]</span>
 </div>
 <div class="relative w-full aspect-[4/3] bg-black border border-white/10 overflow-hidden rounded shadow-xl group block">
-<video loop muted playsinline webkit-playsinline preload="none" disableRemotePlayback="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" poster="assets/cocacola.jpg" src="assets/cocacola.mp4"></video>
+<video loop muted playsinline webkit-playsinline preload="none" disableRemotePlayback="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" poster="assets/cocacola.webp" src="assets/cocacola.mp4"></video>
 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-center justify-center pointer-events-none">
 <div class="w-10 h-10 bg-signal-red group-hover:bg-white text-white group-hover:text-signal-red rounded-full flex items-center justify-center shadow-lg shadow-signal-red/50 transition-all transform group-hover:scale-110">
 <svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
@@ -1500,7 +1508,7 @@
 <span class="text-terminal-green animate-pulse" data-i18n="t_213">[PLAY EN VIVO]</span>
 </div>
 <div class="relative w-full aspect-[4/3] bg-black border border-white/10 overflow-hidden rounded shadow-xl group block">
-<video loop muted playsinline webkit-playsinline preload="none" disableRemotePlayback="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" poster="assets/veneno.jpg" src="assets/veneno.mp4"></video>
+<video loop muted playsinline webkit-playsinline preload="none" disableRemotePlayback="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" poster="assets/veneno.webp" src="assets/veneno.mp4"></video>
 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-center justify-center pointer-events-none">
 <div class="w-10 h-10 bg-signal-red group-hover:bg-white text-white group-hover:text-signal-red rounded-full flex items-center justify-center shadow-lg shadow-signal-red/50 transition-all transform group-hover:scale-110">
 <svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
@@ -1535,7 +1543,7 @@
 <span class="text-terminal-green animate-pulse" data-i18n="t_213">[PLAY EN VIVO]</span>
 </div>
 <div class="relative w-full aspect-[4/3] bg-black border border-white/10 overflow-hidden rounded shadow-xl group block">
-<video loop muted playsinline webkit-playsinline preload="none" disableRemotePlayback="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" poster="assets/barcelona_clown.jpg" src="assets/barcelona_clown.mp4"></video>
+<video loop muted playsinline webkit-playsinline preload="none" disableRemotePlayback="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" poster="assets/barcelona_clown.webp" src="assets/barcelona_clown.mp4"></video>
 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-center justify-center pointer-events-none">
 <div class="w-10 h-10 bg-signal-red group-hover:bg-white text-white group-hover:text-signal-red rounded-full flex items-center justify-center shadow-lg shadow-signal-red/50 transition-all transform group-hover:scale-110">
 <svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
@@ -1570,7 +1578,7 @@
 <span class="text-terminal-green animate-pulse" data-i18n="t_213">[PLAY EN VIVO]</span>
 </div>
 <div class="relative w-full aspect-[4/3] bg-black border border-white/10 overflow-hidden rounded shadow-xl group block">
-<video loop muted playsinline webkit-playsinline preload="none" disableRemotePlayback="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" poster="assets/bronx_1980.jpg" src="assets/bronx_1980.mp4"></video>
+<video loop muted playsinline webkit-playsinline preload="none" disableRemotePlayback="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" poster="assets/bronx_1980.webp" src="assets/bronx_1980.mp4"></video>
 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-center justify-center pointer-events-none">
 <div class="w-10 h-10 bg-signal-red group-hover:bg-white text-white group-hover:text-signal-red rounded-full flex items-center justify-center shadow-lg shadow-signal-red/50 transition-all transform group-hover:scale-110">
 <svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
@@ -1605,7 +1613,7 @@
 <span class="text-terminal-green animate-pulse" data-i18n="t_213">[PLAY EN VIVO]</span>
 </div>
 <div class="relative w-full aspect-[4/3] bg-black border border-white/10 overflow-hidden rounded shadow-xl group block">
-<video loop muted playsinline webkit-playsinline preload="none" disableRemotePlayback="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" poster="assets/killa_ig.jpg" src="assets/killa_ig.mp4"></video>
+<video loop muted playsinline webkit-playsinline preload="none" disableRemotePlayback="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" poster="assets/killa_ig.webp" src="assets/killa_ig.mp4"></video>
 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-center justify-center pointer-events-none">
 <div class="w-10 h-10 bg-signal-red group-hover:bg-white text-white group-hover:text-signal-red rounded-full flex items-center justify-center shadow-lg shadow-signal-red/50 transition-all transform group-hover:scale-110">
 <svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
@@ -1640,7 +1648,7 @@
 <span class="text-terminal-green animate-pulse" data-i18n="t_213">[PLAY EN VIVO]</span>
 </div>
 <div class="relative w-full aspect-[4/3] bg-black border border-white/10 overflow-hidden rounded shadow-xl group block">
-<video loop muted playsinline webkit-playsinline preload="none" disableRemotePlayback="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" poster="assets/code_black_ig.jpg" src="assets/code_black_ig.mp4"></video>
+<video loop muted playsinline webkit-playsinline preload="none" disableRemotePlayback="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" poster="assets/code_black_ig.webp" src="assets/code_black_ig.mp4"></video>
 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-center justify-center pointer-events-none">
 <div class="w-10 h-10 bg-signal-red group-hover:bg-white text-white group-hover:text-signal-red rounded-full flex items-center justify-center shadow-lg shadow-signal-red/50 transition-all transform group-hover:scale-110">
 <svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
@@ -1957,7 +1965,7 @@ ext-sm text-white/85 font-normal leading-relaxed" data-i18n="t_met_d02">Un plan 
 <div><a class="text-white/90 hover:text-signal-red transition-colors text-xs sm:text-sm" data-i18n="t_videos" href="videos/">→ Vídeos</a></div>
 </div>
 </div>
-<div class="max-w-[1600px] mx-auto pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center font-mono text-[10px] text-white/40 tracking-widest uppercase gap-4">
+<div class="max-w-[1600px] mx-auto pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center font-mono text-[10px] text-white/65 tracking-widest uppercase gap-4">
 <div data-i18n="t_copyright">© 2026 CHUS BZN // TODOS LOS DERECHOS RESERVADOS</div>
 <div data-i18n="t_footer_status">BARCELONA // SYS_STATUS: ONLINE</div>
 </div>
@@ -3056,9 +3064,8 @@ ext-sm text-white/85 font-normal leading-relaxed" data-i18n="t_met_d02">Un plan 
         var playHero = function() {
             if (hero.paused) { var p = hero.play(); if (p && p.catch) p.catch(function() {}); }
         };
-        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', playHero);
-        else playHero();
-        window.addEventListener('load', playHero);
+        // No arrancamos en carga: el vídeo compite con el LCP y consume datos.
+        // El arranque diferido (idle) decide más abajo; aquí solo respondemos a gestos.
         ['touchstart', 'touchend', 'pointerdown', 'click', 'keydown'].forEach(function(ev) {
             document.addEventListener(ev, playHero, { passive: true });
         });
@@ -3082,6 +3089,8 @@ ext-sm text-white/85 font-normal leading-relaxed" data-i18n="t_met_d02">Un plan 
 <script>
 window.addEventListener('load',function(){
   var v=document.getElementById('hero-spot'); if(!v) return;
+  var c=navigator.connection||{};
+  if(c.saveData||/(^|-)2g$/.test(c.effectiveType||'')) return; // ahorro de datos o red lenta
   var go=function(){ v.play().catch(function(){}); };
   if('requestIdleCallback' in window){ requestIdleCallback(go,{timeout:2500}); } else { setTimeout(go,1200); }
 });

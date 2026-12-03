@@ -201,17 +201,25 @@ document.addEventListener('DOMContentLoaded', () => {
             return null;
         };
 
-        const elements = document.querySelectorAll('[data-i18n]');
-        elements.forEach(el => {
-            const key = el.getAttribute('data-i18n');
-            const val = pick(key);
-            if (val === null) return;
-            if (val.includes('<') || val.includes('&')) {
+        // Lectura en bloque y escritura después: evita 289 reflows intercalados
+        const nodes = document.querySelectorAll('[data-i18n]');
+        const writes = [];
+        for (let i = 0; i < nodes.length; i++) {
+            const el = nodes[i];
+            const val = pick(el.getAttribute('data-i18n'));
+            if (val === null) continue;
+            if (el.__i18nVal === val) continue; // ya aplicado en este idioma
+            el.__i18nVal = val;
+            writes.push([el, val]);
+        }
+        for (let i = 0; i < writes.length; i++) {
+            const el = writes[i][0], val = writes[i][1];
+            if (val.indexOf('<') !== -1 || val.indexOf('&') !== -1) {
                 el.innerHTML = val;
             } else {
                 el.textContent = val;
             }
-        });
+        }
 
         // Placeholders de formulario
         document.querySelectorAll('[data-i18n-ph]').forEach(el => {
