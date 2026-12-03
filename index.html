@@ -1090,7 +1090,7 @@
 <div class="bg-grain"></div>
 <!-- ═══ HEADER / NAVIGATION UNIFICADA (URLs de Redes Verificadas al 100%) ═══ -->
 <header class="fixed top-0 w-full z-50 bg-black/95 border-b border-white/10 h-20 transition-all duration-300">
-<div class="max-w-[1600px] mx-auto px-6 sm:px-10 h-full flex justify-between items-center">
+<div class="max-w-[1600px] mx-auto px-6 sm:px-10 h-full flex items-center gap-4 justify-center xl:justify-between">
 <!-- Brand Logo (Original Logo Image assets/logo.jpg) -->
 <a class="flex items-center gap-3 text-decoration-none group" data-i18n="t_128" href="#top" id="brand-logo">
 <img alt="CHUS BZN Logo Oficial" class="h-11 sm:h-12 w-auto object-contain border border-white/20 p-0.5 rounded group-hover:border-signal-red transition-all group-hover:scale-105" src="assets/logo.jpg"/>
@@ -1107,10 +1107,10 @@
 <a class="hover:text-signal-red transition-colors text-sm sm:text-base" data-i18n="t_131" href="perfil.html">05. Currículum</a>
 <a class="hover:text-signal-red transition-colors text-sm sm:text-base" data-i18n="t_132" href="blog.html">06. Blog</a>
 </nav>
-<!-- Right Action Block: Verified Social SVG Logos + i18n Selector + Single CTA Button -->
-<div class="flex items-center gap-4">
+<!-- Right Action Block: Verified Social SVG Logos + i18n Selector (centrado) -->
+<div class="flex items-center justify-center gap-4 flex-wrap">
 <!-- Direct Social SVG Logos Bar (Sin textos entre paréntesis) -->
-<div class="hidden lg:flex items-center gap-3 pr-3 border-r border-white/10">
+<div class="hidden lg:flex items-center justify-center gap-3">
 <!-- YouTube Oficial -->
 <a class="p-2 bg-white/5 hover:bg-signal-red text-white transition-all rounded-full" href="https://www.youtube.com/@chus_bzn" rel="noopener" target="_blank" data-i18n-title="t_ss_youtube">
 <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
@@ -1158,13 +1158,6 @@
 <option value="ar">🇸🇦 AR</option>
 </select>
 <!-- CTA Presupuesto Button (Único botón CTA de encargo) -->
-<a class="hidden sm:inline-flex bg-white text-black font-mono text-xs font-bold px-4 py-2 uppercase tracking-wider hover:bg-signal-red hover:text-white transition-all" data-i18n="t_141" href="#presupuesto">
-<span>PRESUPUESTO</span>
-</a>
-<!-- Mobile Hamburger Button -->
-<button aria-label="Menú móvil" data-i18n-aria="t_aria_mmenu" class="xl:hidden p-2 text-white hover:text-signal-red focus:outline-none cursor-pointer" id="mobile-btn" onclick="toggleMobileMenu(true); event.stopPropagation();">
-<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-</button>
 </div>
 </div>
 </header>
