@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <!-- Seguridad: CSP + Referrer-Policy (GitHub Pages no permite headers HTTP custom) -->
 <meta content="strict-origin-when-cross-origin" name="referrer"/>
-<meta content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://www.googleapis.com https://www.instagram.com https://formsubmit.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.instagram.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; frame-src https://www.instagram.com https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com https://www.googleapis.com https://formsubmit.co https://www.instagram.com; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co; upgrade-insecure-requests" http-equiv="Content-Security-Policy"/>
+<meta content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://www.googleapis.com https://www.instagram.com https://formsubmit.co https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.instagram.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https: https://www.google-analytics.com https://www.googletagmanager.com; media-src 'self' blob: https:; frame-src https://www.instagram.com https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com https://www.googleapis.com https://formsubmit.co https://www.instagram.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co; upgrade-insecure-requests" http-equiv="Content-Security-Policy"/>
 <script>if(window.top!==window.self){try{window.top.location=window.self.location;}catch(e){}}</script>
 <link href="assets/favicon.ico" rel="icon" sizes="any"/>
 <link href="assets/favicon-32.png" rel="icon" type="image/png" sizes="32x32"/>
@@ -1959,6 +1959,7 @@ ext-sm text-white/85 font-normal leading-relaxed" data-i18n="t_met_d02">Un plan 
 </div>
 <div class="max-w-[1600px] mx-auto pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center font-mono text-[10px] text-white/65 tracking-widest uppercase gap-4">
 <div data-i18n="t_copyright">© 2026 CHUS BZN // TODOS LOS DERECHOS RESERVADOS</div>
+<a class="text-white/65 hover:text-signal-red transition-colors" href="privacidad.html">PRIVACIDAD Y COOKIES</a>
 <div data-i18n="t_footer_status">BARCELONA // SYS_STATUS: ONLINE</div>
 </div>
 </footer>
@@ -2824,6 +2825,13 @@ ext-sm text-white/85 font-normal leading-relaxed" data-i18n="t_met_d02">Un plan 
                 });
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 if (successMsg) successMsg.classList.remove('hidden');
+                if (typeof window.chbzTrack === 'function') {
+                    window.chbzTrack('generate_lead', {
+                        service: serviceText || 'general',
+                        language: localStorage.getItem('site_lang') || 'es',
+                        page: location.pathname
+                    });
+                }
                 form.reset();
                 if (typeof toggleOtherServiceInput === 'function') toggleOtherServiceInput();
                 setTimeout(() => { if (successMsg) successMsg.classList.add('hidden'); }, 9000);
@@ -3087,5 +3095,6 @@ window.addEventListener('load',function(){
   if('requestIdleCallback' in window){ requestIdleCallback(go,{timeout:2500}); } else { setTimeout(go,1200); }
 });
 </script>
+<script defer src="js/consent-ga.js"></script>
 </body>
 </html>
