@@ -1176,7 +1176,7 @@
 <!-- Spot panorámico 16:9 a ancho completo, edge-to-edge, arriba del claim (sin recortes ni margen) -->
 <div class="relative w-full overflow-hidden bg-black" style="margin-bottom:32px;z-index:10">
 
-<video id="hero-spot" class="w-full block" style="aspect-ratio:16/9;object-fit:contain" poster="assets/presentacion_poster.webp" src="assets/proxy/presentacion.mp4" muted loop playsinline preload="none"></video>
+<video id="hero-spot" disableRemotePlayback disablePictureInPicture class="w-full block" style="aspect-ratio:16/9;object-fit:contain" poster="assets/presentacion_poster.webp" src="assets/proxy/presentacion.mp4" muted loop playsinline preload="none"></video>
 <button type="button" id="hero-spot-toggle" class="absolute top-3 right-3 inline-flex items-center gap-2 rounded-full bg-black/70 border border-white/20 text-white font-mono uppercase tracking-widest px-3.5 py-2 hover:border-signal-red hover:text-signal-red transition-all cursor-pointer" style="z-index:20;font-size:10px">
 <span aria-hidden="true">🔇</span><span id="hero-spot-toggle-label">ACTIVAR SONIDO</span>
 </button>
@@ -3071,6 +3071,43 @@ ext-sm text-white/85 font-normal leading-relaxed" data-i18n="t_met_d02">Un plan 
         }
     })();
 
+    // ═══ HERO: reproducir solo cuando esta a la vista ═══
+    // El hero es un 1080p de 12,7 MB. Si sigue decodificando mientras el usuario
+    // hace scroll por el showcase (que ya reproduce un preview), hay dos
+    // decodificadores activos a la vez y el scroll pierde fluidez en equipos
+    // modestos. No cambia el archivo, el peso ni la resolucion: solo CUANDO se
+    // reproduce. Al volver arriba se reanuda al instante (ya esta en memoria).
+    (function() {
+        var hero = document.getElementById('hero-spot');
+        if (!hero) return;
+        var sync = function() {
+            var r = hero.getBoundingClientRect();
+            var shown = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
+            var enough = shown > Math.min(r.height, window.innerHeight) * 0.15;
+            window.__heroVisible = enough && !document.hidden;
+            if (window.__heroVisible) {
+                if (hero.paused) { var p = hero.play(); if (p && p.catch) p.catch(function () {}); }
+            } else if (!hero.paused) {
+                try { hero.pause(); } catch (e) {}
+            }
+        };
+        window.__heroSync = sync;
+        var ticking = false;
+        var onScroll = function() {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(function () { ticking = false; sync(); });
+        };
+        ['scroll', 'resize', 'orientationchange'].forEach(function (ev) {
+            window.addEventListener(ev, onScroll, { passive: true });
+        });
+        document.addEventListener('visibilitychange', sync);
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(sync, { threshold: [0, 0.15, 0.5, 1] }).observe(hero);
+        }
+        sync();
+    })();
+
     // ═══ AUTOPLAY DEFENSIVO (iPhone) + PAUSA EN SEGUNDO PLANO ═══
     // El atributo autoplay puede ignorarse (iOS en modo de bajo consumo, o al
     // cargar la pestaña en segundo plano). Reintentamos reproducir el hero en el
@@ -3080,7 +3117,7 @@ ext-sm text-white/85 font-normal leading-relaxed" data-i18n="t_met_d02">Un plan 
         var hero = document.getElementById('hero-spot');
         if (!hero) return;
         var playHero = function() {
-            if (hero.paused) { var p = hero.play(); if (p && p.catch) p.catch(function() {}); }
+            if (typeof window.__heroSync === 'function') { window.__heroSync(); } else if (hero.paused) { var p = hero.play(); if (p && p.catch) p.catch(function() {}); }
         };
         // No arrancamos en carga: el vídeo compite con el LCP y consume datos.
         // El arranque diferido (idle) decide más abajo; aquí solo respondemos a gestos.
@@ -3096,8 +3133,12 @@ ext-sm text-white/85 font-normal leading-relaxed" data-i18n="t_met_d02">Un plan 
         if (document.hidden) {
             document.querySelectorAll('video').forEach(function(v) { try { v.pause(); } catch (e) {} });
         } else {
-            var h = document.getElementById('hero-spot');
-            if (h && h.paused) { var p = h.play(); if (p && p.catch) p.catch(function() {}); }
+            if (typeof window.__heroSync === 'function') {
+                window.__heroSync();
+            } else {
+                var h = document.getElementById('hero-spot');
+                if (h && h.paused) { var p = h.play(); if (p && p.catch) p.catch(function() {}); }
+            }
             if (typeof window.__updatePreviews === 'function') window.__updatePreviews();
         }
     });
@@ -3113,7 +3154,10 @@ window.addEventListener('load',function(){
   var small=window.innerWidth<768;
   // En red lenta no se cancela la reproduccion: se sirve la version ligera.
   if(slow||small){ v.src='assets/proxy/presentacion_540.mp4'; }
-  var go=function(){ v.play().catch(function(){}); };
+  var go=function(){
+    if(typeof window.__heroSync === 'function'){ window.__heroSync(); return; }
+    v.play().catch(function(){});
+  };
   if('requestIdleCallback' in window){ requestIdleCallback(go,{timeout:2500}); } else { setTimeout(go,1200); }
 });
 </script>
