@@ -153,7 +153,7 @@ window.translations["es"] = {
     "t_142": "07. Pedir Presupuesto",
     "t_143": "> CARGANDO NODO BROADCAST BARCELONA...",
     "t_144": "TU NEGOCIO TIENE HISTORIAS QUE CONTAR <br/> <span class=\"text-signal-red\">Y NOSOTROS LAS HACEMOS SONAR</span>",
-    "t_145": "Convierte tu visión en imágenes que venden: <strong>vídeo, sonido y directos con IA</strong> para que tu marca comunique como las grandes, con más de 30 años de oficio y la cercanía de un taller.",
+    "t_145": "Convierte tu visión en contenidos que venden: vídeo, sonido y creatividad con IA para que tu marca comunique como las grandes, con más de 30 años de oficio y la cercanía de un taller.",
     "t_146": "<span>PEDIR PRESUPUESTO</span>",
     "t_147": "<span>VER NUESTRO TRABAJO</span>",
     "t_148": "Proyectos a tu medida",
