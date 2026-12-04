@@ -14,7 +14,7 @@
 <meta content="#000000" name="theme-color"/>
 <title data-i18n="t_title_post">Artículo | Jesús Ferrer García (CHUS BZN)</title>
 <meta content="Artículo del blog profesional de Jesús Ferrer García. Ingeniería audiovisual, integración de IA y tecnología broadcast." name="description" data-i18n-desc="t_desc_post"/>
-<meta content="index, follow" name="robots"/>
+<meta content="noindex, follow" name="robots"/>
 <link href="https://chusbzn.com/post.html" rel="canonical"/>
 <!-- Open Graph -->
 <meta content="article" property="og:type"/>
@@ -493,6 +493,7 @@
         .main-content { padding-top: 40px; }
     }
 </style>
+<link rel="stylesheet" href="css/mobile-nav.css"/>
 </head>
 <body>
 <div class="bg-grain"></div>
@@ -531,36 +532,11 @@
 <option style="background: #000;" value="ar">🇸🇦 العربية</option>
 </select>
 </div>
-<button aria-expanded="false" aria-label="Menú" data-i18n-aria="t_aria_menu" class="hamburger" id="hamburger-btn">
-<div style="color: #ff3333; font-family: var(--font-mono); font-size: 0.9rem; font-weight: bold; letter-spacing: 1px;" data-i18n="t_ui_menu">MENÚ</div>
-<div class="hamburger-bars">
-<span></span><span></span><span></span>
 </div>
-</button>
-</div>
+
 </header>
-<!-- Mobile Nav Overlay -->
-<div aria-label="Menú móvil" data-i18n-aria="t_aria_mmenu" id="mobile-nav" role="navigation">
-<a class="mobile-nav-link" data-i18n="t_8" href="index.html#manif">01. Manifiesto</a>
-<a class="mobile-nav-link" data-i18n="t_9" href="index.html#ia">02. Ecosistema IA</a>
-<a class="mobile-nav-link" data-i18n="t_10" href="index.html#metodologia">03. Currículum</a>
-<a class="mobile-nav-link" data-i18n="t_11" href="index.html#compliance">04. Compliance</a>
-<a class="mobile-nav-link" data-i18n="t_13" href="index.html#github">05. GitHub Pool</a>
-<a class="mobile-nav-link" data-i18n="t_125" href="blog.html">06. Blog</a>
-<span style="color:#ff0000; font-family:var(--font-mono); font-size:1rem; font-weight:bold; letter-spacing:1px; margin-top:20px; text-align:center;">IDIOMAS:</span>
-<select aria-label="Seleccionar idioma" data-i18n-aria="t_aria_lang" id="mobile-lang-select" style="background: transparent; color: rgba(255,255,255,0.7); border: none; font-family: var(--font-mono); font-size: 1.3rem; text-transform: uppercase; cursor: pointer; outline: none; margin-top: 10px; text-align: center;">
-<option style="background: #000;" value="es">🇪🇸 ESPAÑOL</option>
-<option style="background: #000;" value="ca">CA - Català</option>
-<option style="background: #000;" value="en">🇬🇧 ENGLISH</option>
-<option style="background: #000;" value="it">🇮🇹 ITALIANO</option>
-<option style="background: #000;" value="de">🇩🇪 DEUTSCH</option>
-<option style="background: #000;" value="ru">🇷🇺 РУССКИЙ</option>
-<option style="background: #000;" value="ja">🇯🇵 日本語</option>
-<option style="background: #000;" value="uk">🇺🇦 УКРАЇНСЬКА</option>
-<option style="background: #000;" value="zh-CN">🇨🇳 中文</option>
-<option style="background: #000;" value="ar">🇸🇦 العربية</option>
-</select>
-</div>
+<nav aria-label="Navegación principal" class="mnav xl:hidden"><div class="mnav-track"><a href="index.html#servicios" data-i18n="t_nav_services">01. Servicios</a><a href="videos/" data-i18n="t_129">02. Dónde Ver Trabajos</a><a href="index.html#ecosistema" data-i18n="t_nav_ai">03. Ecosistema IA</a><a href="index.html#showcase" data-i18n="t_130">04. Vídeos en Vivo</a><a href="perfil.html" data-i18n="t_131">05. Currículum</a><a href="blog.html" data-i18n="t_132">06. Blog</a><a href="index.html#presupuesto" data-i18n="t_142" class="mnav-cta">07. Pedir Presupuesto</a></div></nav>
+
 <div class="main-content">
 <a class="back-btn" href="blog.html">
 <svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="display:inline; margin-right:4px;" viewbox="0 0 24 24" width="14">
@@ -799,35 +775,6 @@
             `
         }
     };
-
-    // ── Hamburger Menu ──────────────────────────────────
-    const hamburgerBtn = document.getElementById('hamburger-btn');
-    const mobileNav = document.getElementById('mobile-nav');
-    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
-
-    function openMenu() {
-        mobileNav.classList.add('open');
-        hamburgerBtn.classList.add('open');
-        hamburgerBtn.setAttribute('aria-expanded', 'true');
-    }
-    function closeMenu() {
-        mobileNav.classList.remove('open');
-        hamburgerBtn.classList.remove('open');
-        hamburgerBtn.setAttribute('aria-expanded', 'false');
-    }
-    hamburgerBtn.addEventListener('click', () => {
-        if (mobileNav.classList.contains('open')) closeMenu();
-        else openMenu();
-    });
-    mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
-
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && mobileNav && mobileNav.classList.contains('open')) {
-            closeMenu();
-            if (hamburgerBtn) hamburgerBtn.focus();
-        }
-    });
-
     // Helper: Formatear fecha localizada
     function formatDate(dateStr) {
         const currentLang = localStorage.getItem('site_lang') || 'es';

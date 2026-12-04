@@ -10,7 +10,7 @@
 <script>if(window.top!==window.self){try{window.top.location=window.self.location;}catch(e){}}</script>
 <title data-i18n="t_title_blog">Blog &amp; Novedades | Jesús Ferrer García (CHUS BZN)</title>
 <meta content="Blog profesional y canal de novedades de Jesús Ferrer García. Artículos sobre ingeniería audiovisual, integración de IA y tecnología broadcast." name="description" data-i18n-desc="t_desc_blog"/>
-<meta content="index, follow" name="robots"/>
+<meta content="noindex, follow" name="robots"/>
 <link href="https://chusbzn.com/blog.html" rel="canonical"/>
 <link href="assets/favicon.ico" rel="icon" sizes="any"/>
 <link href="assets/favicon-32.png" rel="icon" type="image/png" sizes="32x32"/>
@@ -399,6 +399,7 @@
         .main-content { padding-top: 40px; }
     }
 </style>
+<link rel="stylesheet" href="css/mobile-nav.css"/>
 </head>
 <body>
 <div class="bg-grain"></div>
@@ -438,8 +439,10 @@
 </select>
 </div>
 </div>
+
 </header>
-<!-- Mobile Nav Overlay -->
+<nav aria-label="Navegación principal" class="mnav xl:hidden"><div class="mnav-track"><a href="index.html#servicios" data-i18n="t_nav_services">01. Servicios</a><a href="videos/" data-i18n="t_129">02. Dónde Ver Trabajos</a><a href="index.html#ecosistema" data-i18n="t_nav_ai">03. Ecosistema IA</a><a href="index.html#showcase" data-i18n="t_130">04. Vídeos en Vivo</a><a href="perfil.html" data-i18n="t_131">05. Currículum</a><a href="blog.html" data-i18n="t_132">06. Blog</a><a href="index.html#presupuesto" data-i18n="t_142" class="mnav-cta">07. Pedir Presupuesto</a></div></nav>
+
 <div aria-label="Menú móvil" data-i18n-aria="t_aria_mmenu" id="mobile-nav" role="navigation">
 <a class="mobile-nav-link" data-i18n="t_8" href="index.html#manif">01. Manifiesto</a>
 <a class="mobile-nav-link" data-i18n="t_9" href="index.html#ia">02. Ecosistema IA</a>

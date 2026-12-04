@@ -1084,6 +1084,7 @@
 .servicio-link:hover span{ transform: translateX(3px); }
 @keyframes servicioBlink{ 0%,58%{opacity:1} 59%,100%{opacity:.32} }
 </style>
+<link rel="stylesheet" href="css/mobile-nav.css"/>
 </head>
 <body class="bg-black text-white selection:bg-signal-red selection:text-white blueprint-grid" id="top">
 <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
@@ -1160,18 +1161,10 @@
 <!-- CTA Presupuesto Button (Único botón CTA de encargo) -->
 </div>
 </div>
+
 </header>
-<!-- Mobile Navigation Overlay -->
-<div id="mobile-menu">
-<button id="close-mobile-menu" aria-label="Cerrar menú" data-i18n-aria="t_aria_close_menu" class="absolute top-6 right-6 text-white text-3xl font-mono p-3 hover:text-signal-red focus:outline-none cursor-pointer z-50" onclick="toggleMobileMenu(false); event.stopPropagation();">✕</button>
-<a class="mobile-link text-lg font-headline uppercase tracking-widest text-white hover:text-signal-red" data-i18n="t_nav_services" href="#servicios" onclick="toggleMobileMenu(false);">01. Servicios</a>
-<a class="mobile-link text-lg font-headline uppercase tracking-widest text-white hover:text-signal-red" data-i18n="t_129" href="videos/" onclick="toggleMobileMenu(false);">02. Dónde Ver Trabajos</a>
-<a class="mobile-link text-lg font-headline uppercase tracking-widest text-white hover:text-signal-red" data-i18n="t_nav_ai" href="#ecosistema" onclick="toggleMobileMenu(false);">03. Ecosistema IA</a>
-<a class="mobile-link text-lg font-headline uppercase tracking-widest text-white hover:text-signal-red" data-i18n="t_130" href="#showcase" onclick="toggleMobileMenu(false);">04. Vídeos en Vivo</a>
-<a class="mobile-link text-lg font-headline uppercase tracking-widest text-white hover:text-signal-red" data-i18n="t_131" href="perfil.html" onclick="toggleMobileMenu(false);">05. Currículum</a>
-<a class="mobile-link text-lg font-headline uppercase tracking-widest text-white hover:text-signal-red" data-i18n="t_132" href="blog.html" onclick="toggleMobileMenu(false);">06. Blog</a>
-<a class="mobile-link text-lg font-headline uppercase tracking-widest text-signal-red" data-i18n="t_142" href="#presupuesto" onclick="toggleMobileMenu(false);">07. Pedir Presupuesto</a>
-</div>
+<nav aria-label="Navegación principal" class="mnav xl:hidden"><div class="mnav-track"><a href="#servicios" data-i18n="t_nav_services">01. Servicios</a><a href="videos/" data-i18n="t_129">02. Dónde Ver Trabajos</a><a href="#ecosistema" data-i18n="t_nav_ai">03. Ecosistema IA</a><a href="#showcase" data-i18n="t_130">04. Vídeos en Vivo</a><a href="perfil.html" data-i18n="t_131">05. Currículum</a><a href="blog.html" data-i18n="t_132">06. Blog</a><a href="#presupuesto" data-i18n="t_142" class="mnav-cta">07. Pedir Presupuesto</a></div></nav>
+
 <main class="relative z-10 pt-20">
 <!-- Dynamic Glow & Organic Orbs Background -->
 <div class="organic-orb-1"></div>

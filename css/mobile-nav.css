@@ -1,0 +1,56 @@
+/* Navegación móvil siempre visible — barra inferior fija (sin menú hamburguesa) */
+.mnav { display: none; }
+
+@media (max-width: 1279px) {
+  .mnav {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    background: rgba(0, 0, 0, 0.96);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .mnav-track {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    padding: 0.6rem 1rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+  }
+
+  .mnav-track::-webkit-scrollbar { display: none; }
+
+  .mnav a {
+    color: rgba(255, 255, 255, 0.82);
+    text-decoration: none;
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    transition: color 0.2s ease;
+  }
+
+  .mnav a:hover,
+  .mnav a:focus-visible { color: #e01b1b; }
+
+  .mnav a.mnav-cta { color: #e01b1b; font-weight: 700; }
+
+  /* Reserva el alto de la barra para que no tape el final del contenido */
+  body { padding-bottom: calc(2.85rem + env(safe-area-inset-bottom, 0px)); }
+
+  /* El antiguo hueco bajo el header ya no es necesario */
+  .mnav-spacer { display: none !important; }
+}

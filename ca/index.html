@@ -1062,6 +1062,7 @@
     }
     
 </style>
+<link rel="stylesheet" href="../css/mobile-nav.css"/>
 </head>
 <body class="bg-black text-white selection:bg-signal-red selection:text-white blueprint-grid" id="top">
 <div aria-hidden="true" class="scroll-progress" id="scroll-progress"></div>
@@ -1138,18 +1139,10 @@
 </button>
 </div>
 </div>
+
 </header>
-<!-- Mobile Navigation Overlay -->
-<div id="mobile-menu">
-<button aria-label="Tanca el menú" class="absolute top-6 right-6 text-white text-3xl font-mono p-3 hover:text-signal-red focus:outline-none cursor-pointer z-50" data-i18n-aria="t_aria_close_menu" id="close-mobile-menu" onclick="toggleMobileMenu(false); event.stopPropagation();">✕</button>
-<a class="mobile-link text-lg font-headline uppercase tracking-widest text-white hover:text-signal-red" data-i18n="t_nav_services" href="#servicios" onclick="toggleMobileMenu(false);">01. Serveis</a>
-<a class="mobile-link text-lg font-headline uppercase tracking-widest text-white hover:text-signal-red" data-i18n="t_129" href="/videos/" onclick="toggleMobileMenu(false);">02. On Veure Treballs</a>
-<a class="mobile-link text-lg font-headline uppercase tracking-widest text-white hover:text-signal-red" data-i18n="t_nav_ai" href="#ecosistema" onclick="toggleMobileMenu(false);">03. Ecosistema IA</a>
-<a class="mobile-link text-lg font-headline uppercase tracking-widest text-white hover:text-signal-red" data-i18n="t_130" href="#showcase" onclick="toggleMobileMenu(false);">04. Vídeos en Viu</a>
-<a class="mobile-link text-lg font-headline uppercase tracking-widest text-white hover:text-signal-red" data-i18n="t_131" href="/perfil.html" onclick="toggleMobileMenu(false);">05. Currículum</a>
-<a class="mobile-link text-lg font-headline uppercase tracking-widest text-white hover:text-signal-red" data-i18n="t_132" href="/blog.html" onclick="toggleMobileMenu(false);">06. Blog</a>
-<a class="mobile-link text-lg font-headline uppercase tracking-widest text-signal-red" data-i18n="t_142" href="#presupuesto" onclick="toggleMobileMenu(false);">07. Demanar pressupost</a>
-</div>
+<nav aria-label="Navegación principal" class="mnav xl:hidden"><div class="mnav-track"><a href="../index.html#servicios" data-i18n="t_nav_services">01. Servicios</a><a href="../videos/" data-i18n="t_129">02. Dónde Ver Trabajos</a><a href="../index.html#ecosistema" data-i18n="t_nav_ai">03. Ecosistema IA</a><a href="../index.html#showcase" data-i18n="t_130">04. Vídeos en Vivo</a><a href="../perfil.html" data-i18n="t_131">05. Currículum</a><a href="../blog.html" data-i18n="t_132">06. Blog</a><a href="../index.html#presupuesto" data-i18n="t_142" class="mnav-cta">07. Pedir Presupuesto</a></div></nav>
+
 <main class="relative z-10 pt-20">
 <!-- Dynamic Glow & Organic Orbs Background -->
 <div class="organic-orb-1"></div>
@@ -1362,7 +1355,7 @@
 <span class="text-terminal-green animate-pulse" data-i18n="t_213">[PLAY EN VIU]</span>
 </div>
 <div class="relative w-full aspect-[4/3] bg-black border border-white/10 overflow-hidden rounded shadow-xl group block">
-<video class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" disableremoteplayback="" loop="" muted="" playsinline="" poster="/assets/american_job.jpg" preload="none" src="/assets/american_job.mp4" webkit-playsinline=""></video>
+<video class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" disableremoteplayback="" loop="" muted="" playsinline="" poster="/assets/american_job.webp" preload="none" src="/assets/american_job.mp4" webkit-playsinline=""></video>
 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-center justify-center pointer-events-none">
 <div class="w-10 h-10 bg-signal-red group-hover:bg-white text-white group-hover:text-signal-red rounded-full flex items-center justify-center shadow-lg shadow-signal-red/50 transition-all transform group-hover:scale-110">
 <svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
@@ -1391,7 +1384,7 @@
 <span class="text-terminal-green animate-pulse" data-i18n="t_213">[PLAY EN VIU]</span>
 </div>
 <div class="relative w-full aspect-[4/3] bg-black border border-white/10 overflow-hidden rounded shadow-xl group block">
-<video class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" disableremoteplayback="" loop="" muted="" playsinline="" poster="/assets/doritos.jpg" preload="none" src="/assets/doritos.mp4" webkit-playsinline=""></video>
+<video class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" disableremoteplayback="" loop="" muted="" playsinline="" poster="/assets/doritos.webp" preload="none" src="/assets/doritos.mp4" webkit-playsinline=""></video>
 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-center justify-center pointer-events-none">
 <div class="w-10 h-10 bg-signal-red group-hover:bg-white text-white group-hover:text-signal-red rounded-full flex items-center justify-center shadow-lg shadow-signal-red/50 transition-all transform group-hover:scale-110">
 <svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
@@ -1420,7 +1413,7 @@
 <span class="text-terminal-green animate-pulse" data-i18n="t_213">[PLAY EN VIU]</span>
 </div>
 <div class="relative w-full aspect-[4/3] bg-black border border-white/10 overflow-hidden rounded shadow-xl group block">
-<video class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" disableremoteplayback="" loop="" muted="" playsinline="" poster="/assets/cocacola.jpg" preload="none" src="/assets/cocacola.mp4" webkit-playsinline=""></video>
+<video class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" disableremoteplayback="" loop="" muted="" playsinline="" poster="/assets/cocacola.webp" preload="none" src="/assets/cocacola.mp4" webkit-playsinline=""></video>
 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-center justify-center pointer-events-none">
 <div class="w-10 h-10 bg-signal-red group-hover:bg-white text-white group-hover:text-signal-red rounded-full flex items-center justify-center shadow-lg shadow-signal-red/50 transition-all transform group-hover:scale-110">
 <svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
@@ -1449,7 +1442,7 @@
 <span class="text-terminal-green animate-pulse" data-i18n="t_213">[PLAY EN VIU]</span>
 </div>
 <div class="relative w-full aspect-[4/3] bg-black border border-white/10 overflow-hidden rounded shadow-xl group block">
-<video class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" disableremoteplayback="" loop="" muted="" playsinline="" poster="/assets/veneno.jpg" preload="none" src="/assets/veneno.mp4" webkit-playsinline=""></video>
+<video class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" disableremoteplayback="" loop="" muted="" playsinline="" poster="/assets/veneno.webp" preload="none" src="/assets/veneno.mp4" webkit-playsinline=""></video>
 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-center justify-center pointer-events-none">
 <div class="w-10 h-10 bg-signal-red group-hover:bg-white text-white group-hover:text-signal-red rounded-full flex items-center justify-center shadow-lg shadow-signal-red/50 transition-all transform group-hover:scale-110">
 <svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
@@ -1478,7 +1471,7 @@
 <span class="text-terminal-green animate-pulse" data-i18n="t_213">[PLAY EN VIU]</span>
 </div>
 <div class="relative w-full aspect-[4/3] bg-black border border-white/10 overflow-hidden rounded shadow-xl group block">
-<video class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" disableremoteplayback="" loop="" muted="" playsinline="" poster="/assets/barcelona_clown.jpg" preload="none" src="/assets/barcelona_clown.mp4" webkit-playsinline=""></video>
+<video class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" disableremoteplayback="" loop="" muted="" playsinline="" poster="/assets/barcelona_clown.webp" preload="none" src="/assets/barcelona_clown.mp4" webkit-playsinline=""></video>
 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-center justify-center pointer-events-none">
 <div class="w-10 h-10 bg-signal-red group-hover:bg-white text-white group-hover:text-signal-red rounded-full flex items-center justify-center shadow-lg shadow-signal-red/50 transition-all transform group-hover:scale-110">
 <svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
@@ -1507,7 +1500,7 @@
 <span class="text-terminal-green animate-pulse" data-i18n="t_213">[PLAY EN VIU]</span>
 </div>
 <div class="relative w-full aspect-[4/3] bg-black border border-white/10 overflow-hidden rounded shadow-xl group block">
-<video class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" disableremoteplayback="" loop="" muted="" playsinline="" poster="/assets/bronx_1980.jpg" preload="none" src="/assets/bronx_1980.mp4" webkit-playsinline=""></video>
+<video class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" disableremoteplayback="" loop="" muted="" playsinline="" poster="/assets/bronx_1980.webp" preload="none" src="/assets/bronx_1980.mp4" webkit-playsinline=""></video>
 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-center justify-center pointer-events-none">
 <div class="w-10 h-10 bg-signal-red group-hover:bg-white text-white group-hover:text-signal-red rounded-full flex items-center justify-center shadow-lg shadow-signal-red/50 transition-all transform group-hover:scale-110">
 <svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
@@ -1536,7 +1529,7 @@
 <span class="text-terminal-green animate-pulse" data-i18n="t_213">[PLAY EN VIU]</span>
 </div>
 <div class="relative w-full aspect-[4/3] bg-black border border-white/10 overflow-hidden rounded shadow-xl group block">
-<video class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" disableremoteplayback="" loop="" muted="" playsinline="" poster="/assets/killa_ig.jpg" preload="none" src="/assets/killa_ig.mp4" webkit-playsinline=""></video>
+<video class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" disableremoteplayback="" loop="" muted="" playsinline="" poster="/assets/killa_ig.webp" preload="none" src="/assets/killa_ig.mp4" webkit-playsinline=""></video>
 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-center justify-center pointer-events-none">
 <div class="w-10 h-10 bg-signal-red group-hover:bg-white text-white group-hover:text-signal-red rounded-full flex items-center justify-center shadow-lg shadow-signal-red/50 transition-all transform group-hover:scale-110">
 <svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
@@ -1565,7 +1558,7 @@
 <span class="text-terminal-green animate-pulse" data-i18n="t_213">[PLAY EN VIU]</span>
 </div>
 <div class="relative w-full aspect-[4/3] bg-black border border-white/10 overflow-hidden rounded shadow-xl group block">
-<video class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" disableremoteplayback="" loop="" muted="" playsinline="" poster="/assets/code_black_ig.jpg" preload="none" src="/assets/code_black_ig.mp4" webkit-playsinline=""></video>
+<video class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" disableremoteplayback="" loop="" muted="" playsinline="" poster="/assets/code_black_ig.webp" preload="none" src="/assets/code_black_ig.mp4" webkit-playsinline=""></video>
 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-center justify-center pointer-events-none">
 <div class="w-10 h-10 bg-signal-red group-hover:bg-white text-white group-hover:text-signal-red rounded-full flex items-center justify-center shadow-lg shadow-signal-red/50 transition-all transform group-hover:scale-110">
 <svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>

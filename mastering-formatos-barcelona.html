@@ -452,6 +452,7 @@
         100% { opacity: 1; transform: translateY(0) skewX(0); }
     }
 </style>
+<link rel="stylesheet" href="css/mobile-nav.css"/>
 </head>
 <body class="bg-black text-white selection:bg-signal-red selection:text-white blueprint-grid">
 <div class="organic-orb-1"></div>
@@ -471,21 +472,12 @@
 </nav>
 <div class="flex items-center gap-4">
 <a class="hidden sm:inline-flex bg-white text-black font-mono text-xs font-bold px-4 py-2 uppercase tracking-wider hover:bg-signal-red hover:text-white transition-all" href="index.html#presupuesto" style="text-decoration:none"><span>PRESUPUESTO</span></a>
-<button aria-label="Menú" class="xl:hidden p-2 text-white hover:text-signal-red focus:outline-none cursor-pointer" onclick="toggleMobileMenu(true); event.stopPropagation();">
-<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-</button>
 </div>
 </div>
+
 </header>
-<div id="mobile-menu">
-<button aria-label="Cerrar menú" class="absolute top-6 right-6 text-white text-3xl font-mono p-3 hover:text-signal-red focus:outline-none cursor-pointer z-50" onclick="toggleMobileMenu(false); event.stopPropagation();">✕</button>
-<a class="mobile-link text-lg font-headline uppercase tracking-widest text-white hover:text-signal-red" href="index.html" onclick="toggleMobileMenu(false);">01. Inicio</a>
-<a class="mobile-link text-lg font-headline uppercase tracking-widest text-white hover:text-signal-red" href="index.html#servicios" onclick="toggleMobileMenu(false);">02. Servicios</a>
-<a class="mobile-link text-lg font-headline uppercase tracking-widest text-white hover:text-signal-red" href="videos/" onclick="toggleMobileMenu(false);">03. Vídeos</a>
-<a class="mobile-link text-lg font-headline uppercase tracking-widest text-white hover:text-signal-red" href="perfil.html" onclick="toggleMobileMenu(false);">04. Perfil</a>
-<a class="mobile-link text-lg font-headline uppercase tracking-widest text-white hover:text-signal-red" href="blog.html" onclick="toggleMobileMenu(false);">05. Blog</a>
-<a class="mobile-link text-lg font-headline uppercase tracking-widest text-signal-red" href="index.html#presupuesto" onclick="toggleMobileMenu(false);">→ Pedir Presupuesto</a>
-</div>
+<nav aria-label="Navegación principal" class="mnav xl:hidden"><div class="mnav-track"><a href="index.html#servicios">01. Servicios</a><a href="videos/">02. Dónde Ver Trabajos</a><a href="index.html#ecosistema">03. Ecosistema IA</a><a href="index.html#showcase">04. Vídeos en Vivo</a><a href="perfil.html">05. Currículum</a><a href="blog.html">06. Blog</a><a href="index.html#presupuesto" class="mnav-cta">07. Pedir Presupuesto</a></div></nav>
+
 <main class="relative z-10">
 <section class="px-6 sm:px-10 pt-32 pb-16 max-w-[1600px] mx-auto"><nav class="font-mono text-xs tracking-widest uppercase text-white/50 mb-8" aria-label="Ruta"><a class="hover:text-white transition-colors" href="index.html" style="text-decoration:none">Inicio</a> / <span class="text-white/80">Mastering y conversión de formatos en Barcelona</span></nav><p class="font-mono text-signal-red text-sm uppercase tracking-widest mb-4">// MASTERING Y FORMATOS</p><h1 class="font-headline text-4xl sm:text-6xl uppercase tracking-tight text-white hero-title" style="line-height:1.02">Mastering y cambio de formatos en Barcelona</h1><p class="font-sans text-lg sm:text-xl text-white/85 font-light leading-relaxed max-w-3xl mt-6">Preparamos tu audio y tu vídeo para que suenen e imagen bien en cualquier plataforma: mastering, normalización y conversión de formatos y ratios sin pérdida innecesaria.</p><div class="flex flex-wrap gap-4 mt-8"><a class="bg-signal-red text-white font-mono text-xs font-bold px-8 py-4 uppercase tracking-widest hover:bg-signal-red-hover transition-all shadow-lg hover:shadow-signal-red/30" href="index.html#presupuesto" style="text-decoration:none"><span>PEDIR PRESUPUESTO</span></a><a class="bg-transparent border border-white/20 text-white font-mono text-xs font-medium px-8 py-4 uppercase tracking-widest hover:border-signal-red hover:text-signal-red transition-all" href="videos/" style="text-decoration:none"><span>VER TRABAJOS</span></a></div></section><section class="py-16 px-6 sm:px-10 max-w-[1600px] mx-auto">
 <div class="max-w-4xl mx-auto text-center mb-12">
