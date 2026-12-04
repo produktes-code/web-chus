@@ -971,7 +971,9 @@
     }
 
     // Actualiza canonical, Open Graph/Twitter y el JSON-LD Article con los datos reales del post
-    function updatePostMeta(post, postId) {
+    const canonical = 'https://chusbzn.com/post.html';
+
+function updatePostMeta(post, postId) {
         if (!post) return;
         const title = post.title || 'Artículo | CHUS BZN';
         const desc = (post.content || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160);
