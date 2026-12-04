@@ -1,6 +1,5 @@
 window.translations = window.translations || {};
 window.translations["ru"] = {
-    "t_318": "→ Профессиональный профиль",
     "t_326": "<span class=\"font-headline text-3xl tracking-tight text-signal-red group-hover:scale-105 transition-transform\">CHUS BZN</span> <span class=\"hidden sm:inline-block font-mono text-[10px] text-white/50 tracking-widest uppercase border-l border-white/20 pl-3\">АУДИОВИЗУАЛЬНАЯ И ТЕХНОЛОГИЧЕСКАЯ СТУДИЯ</span>",
     "t_328": "CHUS BZN // <br/> <span class=\"text-signal-red\">КИНО · ТВ · ЗВУК · ИИ</span>",
     "t_329": "<strong>CHUS BZN</strong> — аудиовизуальная и технологическая продакшн-студия в Барселоне. Кино, телевидение, звук и интеграция ИИ для коммуникации малого бизнеса и брендов.",
@@ -327,7 +326,6 @@ window.translations["ru"] = {
     "t_315": "Официальный профиль LinkedIn",
     "t_355": "TikTok Официальный канал",
     "t_316": "Репозитории пулов GitHub",
-    "t_317": "// НАВИГАЦИЯ",
     "t_319": "→ Собственное программное обеспечение AI",
     "t_320": "→ Новости блога",
     "t_321": "// ТЕХНИЧЕСКОЕ ДОСЬЕ",

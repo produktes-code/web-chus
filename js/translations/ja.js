@@ -1,6 +1,5 @@
 window.translations = window.translations || {};
 window.translations["ja"] = {
-    "t_318": "→ プロフィール",
     "t_326": "<span class=\"font-headline text-3xl tracking-tight text-signal-red group-hover:scale-105 transition-transform\">CHUS BZN</span> <span class=\"hidden sm:inline-block font-mono text-[10px] text-white/50 tracking-widest uppercase border-l border-white/20 pl-3\">映像・テクノロジースタジオ</span>",
     "t_328": "CHUS BZN // <br/> <span class=\"text-signal-red\">映像 · TV · 音響 · AI</span>",
     "t_329": "<strong>CHUS BZN</strong> はバルセロナの映像・テクノロジースタジオ。映画・テレビ・サウンド・AIを中小企業やブランドのコミュニケーションに活かします。",
@@ -327,7 +326,6 @@ window.translations["ja"] = {
     "t_315": "LinkedIn公式プロフィール",
     "t_355": "TikTok 公式チャンネル",
     "t_316": "GitHub プール リポジトリ",
-    "t_317": "// ナビゲーション",
     "t_319": "→ AI独自のソフトウェア",
     "t_320": "→ ニュースブログ",
     "t_321": "// 技術資料",

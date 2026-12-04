@@ -1,6 +1,5 @@
 window.translations = window.translations || {};
 window.translations["ar"] = {
-    "t_318": "→ الملف المهني",
     "t_326": "<span class=\"font-headline text-3xl tracking-tight text-signal-red group-hover:scale-105 transition-transform\">CHUS BZN</span> <span class=\"hidden sm:inline-block font-mono text-[10px] text-white/50 tracking-widest uppercase border-l border-white/20 pl-3\">استوديو سمعي بصري وتقني</span>",
     "t_328": "CHUS BZN // <br/> <span class=\"text-signal-red\">سينما · تلفزيون · صوت · ذكاء اصطناعي</span>",
     "t_329": "<strong>CHUS BZN</strong> استوديو إنتاج سمعي بصري وتقني في برشلونة. سينما وتلفزيون وصوت وتكامل ذكاء اصطناعي نطبقها على تواصل الشركات الصغيرة والعلامات التجارية.",
@@ -327,7 +326,6 @@ window.translations["ar"] = {
     "t_315": "الملف الشخصي الرسمي على LinkedIn",
     "t_355": "TikTok القناة الرسمية",
     "t_316": "مستودعات تجمع جيثب",
-    "t_317": "// ملاحة",
     "t_319": "→ البرمجيات الاحتكارية للذكاء الاصطناعي",
     "t_320": "→ مدونة الأخبار",
     "t_321": "// الملف الفني",

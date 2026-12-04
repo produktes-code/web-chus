@@ -1,6 +1,5 @@
 window.translations = window.translations || {};
 window.translations["es"] = {
-    "t_318": "→ Perfil Profesional",
     "t_326": "<span class=\"font-headline text-3xl tracking-tight text-signal-red group-hover:scale-105 transition-transform\">CHUS BZN</span> <span class=\"hidden sm:inline-block font-mono text-[10px] text-white/50 tracking-widest uppercase border-l border-white/20 pl-3\">ESTUDIO AUDIOVISUAL & TECNOLÓGICO</span>",
     "t_328": "CHUS BZN // <br/> <span class=\"text-signal-red\">CINE · TELEVISIÓN · SONIDO · IA</span>",
     "t_329": "<strong>CHUS BZN</strong> es una productora audiovisual y tecnológica en Barcelona. Cine, televisión, sonido e integración de IA aplicados a la comunicación de PYMES y marcas.",
@@ -327,7 +326,6 @@ window.translations["es"] = {
     "t_315": "LinkedIn Perfil Oficial",
     "t_355": "TikTok Canal Oficial",
     "t_316": "GitHub Pool Repositories",
-    "t_317": "// NAVEGACIÓN",
     "t_319": "→ Software Propietario IA",
     "t_320": "→ Blog de Novedades",
     "t_321": "// DOSSIER TÉCNICO",

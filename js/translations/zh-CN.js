@@ -1,6 +1,5 @@
 window.translations = window.translations || {};
 window.translations["zh-CN"] = {
-    "t_318": "→ 职业简介",
     "t_326": "<span class=\"font-headline text-3xl tracking-tight text-signal-red group-hover:scale-105 transition-transform\">CHUS BZN</span> <span class=\"hidden sm:inline-block font-mono text-[10px] text-white/50 tracking-widest uppercase border-l border-white/20 pl-3\">视听与科技工作室</span>",
     "t_328": "CHUS BZN // <br/> <span class=\"text-signal-red\">影视 · 电视 · 声音 · AI</span>",
     "t_329": "<strong>CHUS BZN</strong> 是一家位于巴塞罗那的视听与科技制作工作室。将电影、电视、声音与AI应用于中小企业与品牌的沟通传播。",
@@ -327,7 +326,6 @@ window.translations["zh-CN"] = {
     "t_315": "领英官方资料",
     "t_355": "TikTok 官方频道",
     "t_316": "GitHub 池存储库",
-    "t_317": "// 导航",
     "t_319": "→ 人工智能专有软件",
     "t_320": "→ 新闻博客",
     "t_321": "// 技术档案",
