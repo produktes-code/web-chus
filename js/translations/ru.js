@@ -153,7 +153,7 @@ window.translations["ru"] = {
     "t_142": "07. Запросить смету",
     "t_143": "> ЗАГРУЗКА УЗЛА ВЕЩАНИЯ В БАРСЕЛОНЕ...",
     "t_144": "У ВАШЕГО БИЗНЕСА ЕСТЬ ИСТОРИИ, КОТОРЫЕ СТОИТ РАССКАЗАТЬ <br/> <span class=\"text-signal-red\">А МЫ ЗАСТАВИМ ИХ ЗВУЧАТЬ</span>",
-    "t_145": "Convierte tu visión en contenidos que venden: vídeo, sonido y creatividad con IA para que tu marca comunique como las grandes, con más de 30 años de oficio y la cercanía de un taller.",
+    "t_145": "Превратите своё видение в контент, который продаёт: видео, звук и креатив с ИИ, чтобы ваш бренд говорил как большие игроки — с более чем 30-летним опытом ремесла и близостью мастерской.",
     "t_146": "<span>ЗАПРОСИТЬ СМЕТУ</span>",
     "t_147": "<span>СМОТРЕТЬ НАШИ РАБОТЫ</span>",
     "t_148": "Проекты под ключ",

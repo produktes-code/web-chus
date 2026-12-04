@@ -153,7 +153,7 @@ window.translations["ar"] = {
     "t_142": "07. طلب عرض السعر",
     "t_143": "> جارٍ تحميل عقدة بث برشلونة...",
     "t_144": "عملك لديه قصص تستحق أن تُروى <br/> <span class=\"text-signal-red\">ونحن نجعلها تُسمع</span>",
-    "t_145": "Convierte tu visión en contenidos que venden: vídeo, sonido y creatividad con IA para que tu marca comunique como las grandes, con más de 30 años de oficio y la cercanía de un taller.",
+    "t_145": "حوّل رؤيتك إلى محتوى يبيع: فيديو وصوت وإبداع بالذكاء الاصطناعي لتتواصل علامتك كما تفعل الكبرى، مع أكثر من 30 عامًا من الحرفة وقرب ورشة عمل.",
     "t_146": "<span>طلب عرض السعر</span>",
     "t_147": "<span>شاهد أعمالنا</span>",
     "t_148": "مشاريع حسب الطلب",

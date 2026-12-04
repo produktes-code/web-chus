@@ -153,7 +153,7 @@ window.translations["it"] = {
     "t_142": "07. Richiedi preventivo",
     "t_143": "> CARICAMENTO NODO BROADCAST BARCELLONA...",
     "t_144": "IL TUO BUSINESS HA STORIE DA RACCONTARE <br/> <span class=\"text-signal-red\">E NOI LE FACCIAMO SUONARE</span>",
-    "t_145": "Convierte tu visión en contenidos que venden: vídeo, sonido y creatividad con IA para que tu marca comunique como las grandes, con más de 30 años de oficio y la cercanía de un taller.",
+    "t_145": "Trasforma la tua visione in contenuti che vendono: video, suono e creatività con l'IA perché il tuo brand comunichi come i grandi, con oltre 30 anni di mestiere e la vicinanza di una bottega.",
     "t_146": "<span>RICHIEDI PREVENTIVO</span>",
     "t_147": "<span>VEDI IL NOSTRO LAVORO</span>",
     "t_148": "Progetti su misura",

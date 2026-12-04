@@ -153,7 +153,7 @@ window.translations["uk"] = {
     "t_142": "07. Замовити кошторис",
     "t_143": "> ЗАВАНТАЖЕННЯ ТРАНСЛЯЦІЇ BARCELONA NODE...",
     "t_144": "У ВАШОГО БІЗНЕСУ Є ІСТОРІЇ, ЯКІ ВАРТО РОЗПОВІСТИ <br/> <span class=\"text-signal-red\">А МИ ЗМУСИМО ЇХ ЗВУЧАТИ</span>",
-    "t_145": "Convierte tu visión en contenidos que venden: vídeo, sonido y creatividad con IA para que tu marca comunique como las grandes, con más de 30 años de oficio y la cercanía de un taller.",
+    "t_145": "Перетворіть своє бачення на контент, що продає: відео, звук і креатив зі ШІ, щоб ваш бренд говорив як великі гравці — з понад 30-річним досвідом ремесла та близькістю майстерні.",
     "t_146": "<span>ЗАМОВИТИ КОШТОРИС</span>",
     "t_147": "<span>ДИВИТИСЯ НАШІ РОБОТИ</span>",
     "t_148": "Проєкти на замовлення",
