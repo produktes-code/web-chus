@@ -1176,7 +1176,7 @@
 <!-- Spot panorámico 16:9 a ancho completo, edge-to-edge, arriba del claim (sin recortes ni margen) -->
 <div class="relative w-full overflow-hidden bg-black" style="margin-bottom:32px;z-index:10">
 
-<video id="hero-spot" disableRemotePlayback disablePictureInPicture class="w-full block" style="aspect-ratio:16/9;object-fit:contain" poster="assets/presentacion_poster.webp" src="assets/proxy/presentacion.mp4" muted loop playsinline preload="none"></video>
+<video id="hero-spot" disableRemotePlayback disablePictureInPicture class="w-full block" style="aspect-ratio:16/9;object-fit:contain" poster="assets/presentacion_poster.webp" src="assets/proxy/presentacion_revenges.mp4" muted loop playsinline preload="none"></video>
 <button type="button" id="hero-spot-toggle" class="absolute top-3 right-3 inline-flex items-center gap-2 rounded-full bg-black/70 border border-white/20 text-white font-mono uppercase tracking-widest px-3.5 py-2 hover:border-signal-red hover:text-signal-red transition-all cursor-pointer" style="z-index:20;font-size:10px">
 <span aria-hidden="true">🔇</span><span id="hero-spot-toggle-label">ACTIVAR SONIDO</span>
 </button>
@@ -3153,7 +3153,7 @@ window.addEventListener('load',function(){
   // Pantallas pequenas: la version ligera se ve igual y ahorra ~8 MB de datos.
   var small=window.innerWidth<768;
   // En red lenta no se cancela la reproduccion: se sirve la version ligera.
-  if(slow||small){ v.src='assets/proxy/presentacion_540.mp4'; }
+  if(slow||small){ v.src='assets/proxy/presentacion_540_revenges.mp4'; }
   var go=function(){
     if(typeof window.__heroSync === 'function'){ window.__heroSync(); return; }
     v.play().catch(function(){});
