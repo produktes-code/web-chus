@@ -2824,6 +2824,13 @@ ext-sm text-white/85 font-normal leading-relaxed" data-i18n="t_met_d02">Un plan 
                     body: JSON.stringify(payload)
                 });
                 if (!res.ok) throw new Error('HTTP ' + res.status);
+                // FormSubmit devuelve HTTP 200 incluso cuando rechaza el envío:
+                // hay que leer el JSON y comprobar "success" antes de dar por bueno el formulario.
+                const result = await res.json().catch(() => ({}));
+                if (String(result.success).toLowerCase() !== 'true') {
+                    console.error('FormSubmit rechazó el envío:', result.message || result);
+                    throw new Error(result.message || 'Envío no confirmado');
+                }
                 if (successMsg) successMsg.classList.remove('hidden');
                 if (typeof window.chbzTrack === 'function') {
                     window.chbzTrack('generate_lead', {
@@ -2836,7 +2843,18 @@ ext-sm text-white/85 font-normal leading-relaxed" data-i18n="t_met_d02">Un plan 
                 if (typeof toggleOtherServiceInput === 'function') toggleOtherServiceInput();
                 setTimeout(() => { if (successMsg) successMsg.classList.add('hidden'); }, 9000);
             } catch (err) {
-                if (errorMsg) errorMsg.classList.remove('hidden');
+                if (errorMsg) {
+                    errorMsg.classList.remove('hidden');
+                    // Red de seguridad: si el envío falla, que el cliente pueda escribir igualmente.
+                    if (!document.getElementById('form-error-mail')) {
+                        const fallback = document.createElement('a');
+                        fallback.id = 'form-error-mail';
+                        fallback.href = 'mailto:info@chusbzn.com?subject=Solicitud%20de%20presupuesto%20(web)';
+                        fallback.className = 'underline block mt-2';
+                        fallback.textContent = 'Si el envío falla, escríbenos a info@chusbzn.com';
+                        errorMsg.appendChild(fallback);
+                    }
+                }
             } finally {
                 if (submitBtn) { submitBtn.disabled = false; submitBtn.style.opacity = ''; submitBtn.innerHTML = originalBtn; }
             }
