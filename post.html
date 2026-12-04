@@ -973,7 +973,6 @@
     // Actualiza canonical, Open Graph/Twitter y el JSON-LD Article con los datos reales del post
     function updatePostMeta(post, postId) {
         if (!post) return;
-        const canonical = 'https://chusbzn.com/post.html?id=' + encodeURIComponent(postId);
         const title = post.title || 'Artículo | CHUS BZN';
         const desc = (post.content || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160);
         let img = extractFirstImage(post.content);
@@ -984,9 +983,6 @@
             const el = document.querySelector(sel);
             if (el) el.setAttribute(attr, val);
         };
-        setAttr('link[rel="canonical"]', 'href', canonical);
-        setAttr('meta[property="og:url"]', 'content', canonical);
-        setAttr('meta[name="twitter:url"]', 'content', canonical);
         setAttr('meta[property="og:title"]', 'content', title);
         setAttr('meta[name="twitter:title"]', 'content', title);
         setAttr('meta[property="og:image"]', 'content', img);
