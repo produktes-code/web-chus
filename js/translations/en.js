@@ -153,7 +153,7 @@ window.translations["en"] = {
     "t_142": "07. Request a quote",
     "t_143": "> LOADING BROADCAST BARCELONA NODE...",
     "t_144": "YOUR BUSINESS HAS STORIES TO TELL <br/> <span class=\"text-signal-red\">AND WE MAKE THEM SOUND</span>",
-    "t_145": "Turn your vision into images that sell: <strong>video, sound and live streams with AI</strong> so your brand communicates like the big players, with over 30 years of craft and the closeness of a workshop.",
+    "t_145": "Convierte tu visión en contenidos que venden: vídeo, sonido y creatividad con IA para que tu marca comunique como las grandes, con más de 30 años de oficio y la cercanía de un taller.",
     "t_146": "<span>REQUEST A QUOTE</span>",
     "t_147": "<span>SEE OUR WORK</span>",
     "t_148": "Projects tailored to you",

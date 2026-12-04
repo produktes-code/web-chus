@@ -153,7 +153,7 @@ window.translations["de"] = {
     "t_142": "07. Angebot anfordern",
     "t_143": "> Der Broadcast-Barcelona-Knoten wird geladen...",
     "t_144": "IHR UNTERNEHMEN HAT GESCHICHTEN ZU ERZÄHLEN <br/> <span class=\"text-signal-red\">UND WIR LASSEN SIE KLINGEN</span>",
-    "t_145": "Mach aus deiner Vision Bilder, die verkaufen: <strong>Video, Sound und Live-Streams mit KI</strong>, damit deine Marke wie die Großen kommuniziert – mit über 30 Jahren Handwerk und der Nähe einer Werkstatt.",
+    "t_145": "Convierte tu visión en contenidos que venden: vídeo, sonido y creatividad con IA para que tu marca comunique como las grandes, con más de 30 años de oficio y la cercanía de un taller.",
     "t_146": "<span>ANGEBOT ANFORDERN</span>",
     "t_147": "<span>ARBEIT ANSEHEN</span>",
     "t_148": "Projekte nach Maß",

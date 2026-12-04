@@ -153,7 +153,7 @@ window.translations["zh-CN"] = {
     "t_142": "07. 获取报价",
     "t_143": "> 正在加载巴塞罗那广播节点...",
     "t_144": "您的企业有值得讲述的故事 <br/> <span class=\"text-signal-red\">让我们让它们响亮起来</span>",
-    "t_145": "把你的构想变成能卖的影像：<strong>视频、声音与 AI 直播</strong>，让品牌像大企业一样表达，兼具 30 多年手艺与工作室的亲近感。",
+    "t_145": "Convierte tu visión en contenidos que venden: vídeo, sonido y creatividad con IA para que tu marca comunique como las grandes, con más de 30 años de oficio y la cercanía de un taller.",
     "t_146": "<span>获取报价</span>",
     "t_147": "<span>查看我们的作品</span>",
     "t_148": "定制项目",

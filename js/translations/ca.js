@@ -153,7 +153,7 @@ window.translations["ca"] = {
     "t_142": "07. Demanar pressupost",
     "t_143": "> CARREGANT NODE BROADCAST BARCELONA...",
     "t_144": "EL TEU NEGOCI TÉ HISTÒRIES PER EXPLICAR <br/> <span class=\"text-signal-red\">I NOSALTRES LES FEM SONAR</span>",
-    "t_145": "Converteix la teva visió en imatges que venen: <strong>vídeo, so i directes amb IA</strong> perquè la teva marca comuniqui com les grans, amb més de 30 anys d'ofici i la proximitat d'un taller.",
+    "t_145": "Convierte tu visión en contenidos que venden: vídeo, sonido y creatividad con IA para que tu marca comunique como las grandes, con más de 30 años de oficio y la cercanía de un taller.",
     "t_146": "<span>DEMANAR PRESSUPOST</span>",
     "t_147": "<span>VEURE LA NOSTRA FEINA</span>",
     "t_148": "Projectes a mida",

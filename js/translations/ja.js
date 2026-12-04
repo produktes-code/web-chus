@@ -153,7 +153,7 @@ window.translations["ja"] = {
     "t_142": "07. お見積もり依頼",
     "t_143": "> ブロードキャスト バルセロナ ノードを読み込み中...",
     "t_144": "あなたのビジネスには伝えるべきストーリーがある <br/> <span class=\"text-signal-red\">私たちがそれを鳴らします</span>",
-    "t_145": "あなたのビジョンを、売れる映像に。<strong>映像・音響・AIライブ配信</strong>で、大企業のように伝わるブランドへ。30年以上の職人技と、工房のような距離感で。",
+    "t_145": "Convierte tu visión en contenidos que venden: vídeo, sonido y creatividad con IA para que tu marca comunique como las grandes, con más de 30 años de oficio y la cercanía de un taller.",
     "t_146": "<span>お見積もり依頼</span>",
     "t_147": "<span>実績を見る</span>",
     "t_148": "オーダーメイドのプロジェクト",
