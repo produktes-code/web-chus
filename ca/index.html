@@ -1150,10 +1150,10 @@
 <!-- ═══ HERO PRINCIPAL CON EFECTO TYPEWRITER & MATRIX RAIN STREAM ═══ -->
 <!-- ═══ HERO — DISTRIBUCIÓN HORIZONTAL (texto + spot panel, estilo goagency) ═══ -->
 <section class="py-0 px-0 w-full" style="position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;background:linear-gradient(180deg,#0a0a10 0%,#0c0c14 55%,#06060b 100%);overflow:hidden">
-<div aria-hidden="true" style="position:absolute;inset:0;background-image:url('assets/vintage_mixing.webp');background-size:cover;background-position:center;opacity:0.30;pointer-events:none;z-index:0"></div>
+<div aria-hidden="true" style="position:absolute;inset:0;background-image:url('/assets/vintage_mixing.webp');background-size:cover;background-position:center;opacity:0.30;pointer-events:none;z-index:0"></div>
 <!-- Spot panorámico 16:9 a ancho completo, edge-to-edge, arriba del claim (sin recortes ni margen) -->
 <div class="relative w-full overflow-hidden bg-black" style="margin-bottom:32px;z-index:10">
-<video autoplay="" class="w-full block" id="hero-spot" loop="" muted="" playsinline="" poster="/assets/presentacion_poster.webp" preload="metadata" src="/assets/proxy/presentacion.mp4" style="aspect-ratio:16/9;object-fit:contain"></video>
+<video class="w-full block" id="hero-spot" loop="" muted="" playsinline="" poster="/assets/presentacion_poster.webp" preload="none" src="/assets/proxy/presentacion.mp4" style="aspect-ratio:16/9;object-fit:contain"></video>
 <button class="absolute top-3 right-3 inline-flex items-center gap-2 rounded-full bg-black/70 border border-white/20 text-white font-mono uppercase tracking-widest px-3.5 py-2 hover:border-signal-red hover:text-signal-red transition-all cursor-pointer" id="hero-spot-toggle" style="z-index:20;font-size:10px" type="button">
 <span aria-hidden="true">🔇</span><span id="hero-spot-toggle-label">ACTIVAR SONIDO</span>
 </button>
@@ -1292,7 +1292,7 @@
 </section>
 <!-- ═══ MÓDULO POTENCIADO: CANALES & PLATAFORMAS (Limpio & Sin Explicaciones Secundarias) ═══ -->
 <!-- ═══ ECOSISTEMA DE DESARROLLO PROPIO (Recuperación de Imagotipos Propietarios) ═══ -->
-<section class="photo-banner py-24 bg-surface-dim/70 border-y border-white/10 reveal" id="ecosistema" style="background-image:url('assets/server_room.webp')">
+<section class="photo-banner py-24 bg-surface-dim/70 border-y border-white/10 reveal" id="ecosistema" style="background-image:url('/assets/server_room.webp')">
 <div class="scroll-mt-24" id="ia"></div>
 <div class="max-w-[1600px] mx-auto px-6 sm:px-10">
 <div class="text-center space-y-4 mb-14 max-w-4xl mx-auto">
@@ -1670,7 +1670,7 @@
 </div>
 </section>
 <!-- ═══ FORMULARIO DE ENCARGO AMPLIADO (+ Desplegable OTROS) ═══ -->
-<section class="photo-banner py-24 px-6 sm:px-10 max-w-[1600px] mx-auto reveal" id="presupuesto" style="background-image:url('assets/camera_rig.webp')">
+<section class="photo-banner py-24 px-6 sm:px-10 max-w-[1600px] mx-auto reveal" id="presupuesto" style="background-image:url('/assets/camera_rig.webp')">
 <div class="max-w-4xl mx-auto glass-panel p-8 sm:p-16 border border-white/15 relative">
 <div class="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-[2px] bg-signal-red"></div>
 <div class="text-center space-y-3 mb-12">
@@ -2940,9 +2940,6 @@
         var playHero = function() {
             if (hero.paused) { var p = hero.play(); if (p && p.catch) p.catch(function() {}); }
         };
-        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', playHero);
-        else playHero();
-        window.addEventListener('load', playHero);
         ['touchstart', 'touchend', 'pointerdown', 'click', 'keydown'].forEach(function(ev) {
             document.addEventListener(ev, playHero, { passive: true });
         });
@@ -2960,6 +2957,19 @@
             if (typeof window.__updatePreviews === 'function') window.__updatePreviews();
         }
     });
+</script>
+<!-- Arranque diferido del video hero: no compite con el LCP -->
+<script>
+window.addEventListener('load',function(){
+  var v=document.getElementById('hero-spot'); if(!v) return;
+  var c=navigator.connection||{};
+  var slow=c.saveData||/(^|-)2g$/.test(c.effectiveType||'')||/(^|-)3g$/.test(c.effectiveType||'');
+  // Pantallas pequenas: la version ligera se ve igual y ahorra ~8 MB de datos.
+  var small=window.innerWidth<768;
+  if(slow||small){ v.src='/assets/proxy/presentacion_540.mp4'; }
+  var go=function(){ v.play().catch(function(){}); };
+  if('requestIdleCallback' in window){ requestIdleCallback(go,{timeout:2500}); } else { setTimeout(go,1200); }
+});
 </script>
 <!-- Cloudflare Web Analytics --><script data-cf-beacon='{"token": "29b57efebf1a405ea3ded4a60a1d834d"}' src="https://static.cloudflareinsights.com/beacon.min.js" type="module"></script><!-- End Cloudflare Web Analytics -->
 <script defer src="../js/consent-ga.js"></script>

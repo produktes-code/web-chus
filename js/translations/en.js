@@ -136,7 +136,7 @@ window.translations["en"] = {
     "t_125": "06. Blog",
     "t_126": "Blog & News",
     "t_127": "Space dedicated to sharing technical advances, laboratory tests with Artificial Intelligence, integrations of audiovisual systems and reflections on the contemporary digital ecosystem.",
-    "t_128": "<img alt=\"CHUS BZN Logo Oficial\" class=\"h-11 sm:h-12 w-auto object-contain border border-white/20 p-0.5 rounded group-hover:border-signal-red transition-all group-hover:scale-105\" src=\"assets/logo.jpg\"/><span class=\"hidden sm:inline-block font-mono text-[10px] text-white/50 tracking-widest uppercase border-l border-white/20 pl-3\">AUDIOVISUAL SERVICES & AI HUB</span>",
+    "t_128": "<img alt=\"CHUS BZN Logo Oficial\" class=\"h-11 sm:h-12 w-auto object-contain border border-white/20 p-0.5 rounded group-hover:border-signal-red transition-all group-hover:scale-105\" src=\"/assets/logo.jpg\"/><span class=\"hidden sm:inline-block font-mono text-[10px] text-white/50 tracking-widest uppercase border-l border-white/20 pl-3\">AUDIOVISUAL SERVICES & AI HUB</span>",
     "t_129": "02. Where to See Jobs",
     "t_130": "04. Live Videos",
     "t_131": "05. Curriculum",

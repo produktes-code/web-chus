@@ -136,7 +136,7 @@ window.translations["de"] = {
     "t_125": "06. Blog",
     "t_126": "Blog & Neuigkeiten",
     "t_127": "Raum, der dem Austausch technischer Fortschritte, Labortests mit künstlicher Intelligenz, Integrationen audiovisueller Systeme und Überlegungen zum zeitgenössischen digitalen Ökosystem gewidmet ist.",
-    "t_128": "<img alt=\"CHUS BZN Logo Oficial\" class=\"h-11 sm:h-12 w-auto object-contain border border-white/20 p-0.5 rounded group-hover:border-signal-red transition-all group-hover:scale-105\" src=\"assets/logo.jpg\"/><span class=\"hidden sm:inline-block font-mono text-[10px] text-white/50 tracking-widest uppercase border-l border-white/20 pl-3\">AUDIOVISUELLE DIENSTE & KI-HUB</span>",
+    "t_128": "<img alt=\"CHUS BZN Logo Oficial\" class=\"h-11 sm:h-12 w-auto object-contain border border-white/20 p-0.5 rounded group-hover:border-signal-red transition-all group-hover:scale-105\" src=\"/assets/logo.jpg\"/><span class=\"hidden sm:inline-block font-mono text-[10px] text-white/50 tracking-widest uppercase border-l border-white/20 pl-3\">AUDIOVISUELLE DIENSTE & KI-HUB</span>",
     "t_129": "02. Wo man Jobs finden kann",
     "t_130": "04. Live-Videos",
     "t_131": "05. Lebenslauf",

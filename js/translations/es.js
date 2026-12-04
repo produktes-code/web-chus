@@ -136,7 +136,7 @@ window.translations["es"] = {
     "t_125": "06. Blog",
     "t_126": "Blog & Novedades",
     "t_127": "Espacio dedicado a compartir avances técnicos, pruebas de laboratorio con Inteligencia Artificial, integraciones de sistemas audiovisuales y reflexiones sobre el ecosistema digital contemporáneo.",
-    "t_128": "<img alt=\"CHUS BZN Logo Oficial\" class=\"h-11 sm:h-12 w-auto object-contain border border-white/20 p-0.5 rounded group-hover:border-signal-red transition-all group-hover:scale-105\" src=\"assets/logo.jpg\"/> <span class=\"hidden sm:inline-block font-mono text-[10px] text-white/50 tracking-widest uppercase border-l border-white/20 pl-3\"> SERVICIOS AUDIOVISUALES &amp; IA HUB </span>",
+    "t_128": "<img alt=\"CHUS BZN Logo Oficial\" class=\"h-11 sm:h-12 w-auto object-contain border border-white/20 p-0.5 rounded group-hover:border-signal-red transition-all group-hover:scale-105\" src=\"/assets/logo.jpg\"/> <span class=\"hidden sm:inline-block font-mono text-[10px] text-white/50 tracking-widest uppercase border-l border-white/20 pl-3\"> SERVICIOS AUDIOVISUALES &amp; IA HUB </span>",
     "t_129": "02. Dónde Ver Trabajos",
     "t_130": "04. Vídeos en Vivo",
     "t_131": "05. Currículum",

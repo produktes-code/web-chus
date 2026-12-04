@@ -136,7 +136,7 @@ window.translations["ja"] = {
     "t_125": "06. ブログ",
     "t_126": "ブログとニュース",
     "t_127": "技術の進歩、人工知能を使った実験室テスト、視聴覚システムの統合、現代のデジタル エコシステムについての考察を共有することに特化したスペースです。",
-    "t_128": "<img alt=\"CHUS BZN Logo Oficial\" class=\"h-11 sm:h-12 w-auto object-contain border border-white/20 p-0.5 rounded group-hover:border-signal-red transition-all group-hover:scale-105\" src=\"assets/logo.jpg\"/><span class=\"hidden sm:inline-block font-mono text-[10px] text-white/50 tracking-widest uppercase border-l border-white/20 pl-3\">オーディオビジュアル サービスと AI ハブ</span>",
+    "t_128": "<img alt=\"CHUS BZN Logo Oficial\" class=\"h-11 sm:h-12 w-auto object-contain border border-white/20 p-0.5 rounded group-hover:border-signal-red transition-all group-hover:scale-105\" src=\"/assets/logo.jpg\"/><span class=\"hidden sm:inline-block font-mono text-[10px] text-white/50 tracking-widest uppercase border-l border-white/20 pl-3\">オーディオビジュアル サービスと AI ハブ</span>",
     "t_129": "02. 求人情報をどこで見るか",
     "t_130": "04. ライブビデオ",
     "t_131": "05. プロフィール",

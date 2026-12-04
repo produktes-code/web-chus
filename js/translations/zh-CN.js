@@ -136,7 +136,7 @@ window.translations["zh-CN"] = {
     "t_125": "06.博客",
     "t_126": "博客和新闻",
     "t_127": "该空间致力于分享技术进步、人工智能实验室测试、视听系统集成以及对当代数字生态系统的反思。",
-    "t_128": "<img alt=\"CHUS BZN Logo Oficial\" class=\"h-11 sm:h-12 w-auto object-contain border border-white/20 p-0.5 rounded group-hover:border-signal-red transition-all group-hover:scale-105\" src=\"assets/logo.jpg\"/><span class=\"hidden sm:inline-block font-mono text-[10px] text-white/50 tracking-widest uppercase border-l border-white/20 pl-3\">视听服务和人工智能中心</span>",
+    "t_128": "<img alt=\"CHUS BZN Logo Oficial\" class=\"h-11 sm:h-12 w-auto object-contain border border-white/20 p-0.5 rounded group-hover:border-signal-red transition-all group-hover:scale-105\" src=\"/assets/logo.jpg\"/><span class=\"hidden sm:inline-block font-mono text-[10px] text-white/50 tracking-widest uppercase border-l border-white/20 pl-3\">视听服务和人工智能中心</span>",
     "t_129": "02. 哪里可以找到工作",
     "t_130": "04. 现场视频",
     "t_131": "05. 简历",

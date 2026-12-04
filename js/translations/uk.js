@@ -136,7 +136,7 @@ window.translations["uk"] = {
     "t_125": "06. Блог",
     "t_126": "Блог і новини",
     "t_127": "Простір, присвячений обміну технічними досягненнями, лабораторними тестами зі штучним інтелектом, інтеграції аудіовізуальних систем і роздумам про сучасну цифрову екосистему.",
-    "t_128": "<img alt=\"CHUS BZN Logo Oficial\" class=\"h-11 sm:h-12 w-auto object-contain border border-white/20 p-0.5 rounded group-hover:border-signal-red transition-all group-hover:scale-105\" src=\"assets/logo.jpg\"/><span class=\"hidden sm:inline-block font-mono text-[10px] text-white/50 tracking-widest uppercase border-l border-white/20 pl-3\">АУДІОВІЗУАЛЬНІ ПОСЛУГИ ТА AI HUB</span>",
+    "t_128": "<img alt=\"CHUS BZN Logo Oficial\" class=\"h-11 sm:h-12 w-auto object-contain border border-white/20 p-0.5 rounded group-hover:border-signal-red transition-all group-hover:scale-105\" src=\"/assets/logo.jpg\"/><span class=\"hidden sm:inline-block font-mono text-[10px] text-white/50 tracking-widest uppercase border-l border-white/20 pl-3\">АУДІОВІЗУАЛЬНІ ПОСЛУГИ ТА AI HUB</span>",
     "t_129": "02. Де знайти роботу",
     "t_130": "04. Відео в реальному часі",
     "t_131": "05. Резюме",
