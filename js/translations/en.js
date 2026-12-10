@@ -152,7 +152,7 @@ window.translations["en"] = {
     "t_141": "<span>REQUEST A QUOTE</span>",
     "t_142": "07. Request a quote",
     "t_143": "> LOADING BROADCAST BARCELONA NODE...",
-    "t_144": "YOUR BUSINESS HAS STORIES TO TELL <br/> <span class=\"text-signal-red\">AND WE MAKE THEM SOUND</span>",
+    "t_144": "YOUR BUSINESS HAS STORIES TO TELL <span class=\"text-signal-red\">AND WE MAKE THEM SOUND</span>",
     "t_145": "Turn your vision into content that sells: video, sound and AI-powered creativity so your brand communicates like the big players, with over 30 years of craft and the closeness of a workshop.",
     "t_146": "<span>REQUEST A QUOTE</span>",
     "t_147": "<span>SEE OUR WORK</span>",
