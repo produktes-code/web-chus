@@ -3,10 +3,10 @@
 > CHUS BZN (Jesús Ferrer García) es una productora audiovisual y tecnológica con sede en Barcelona, con más de 30 años de experiencia. Trabaja para PYMES, agencias y marcas. Ofrece vídeo corporativo, spots para redes, directos/streaming, podcast y videopodcast, sonido e identidad sonora, postproducción con IA, formación, implantación de IA, webs y campañas, videoclips, eventos (sonido + iluminación), DJ, mastering y consultoría audiovisual.
 
 ## Datos clave
-- Web: https://chusbzn.com/
-- Perfil profesional: https://chusbzn.com/perfil.html
-- Blog: https://chusbzn.com/blog.html
-- Vídeos y trabajos: https://chusbzn.com/videos/
+- Web: [chusbzn.com](https://chusbzn.com/)
+- Perfil profesional: [perfil.html](https://chusbzn.com/perfil.html)
+- Blog: [blog.html](https://chusbzn.com/blog.html)
+- Vídeos y trabajos: [videos](https://chusbzn.com/videos/)
 - Contacto: info@chusbzn.com
 - Ubicación: Barcelona, Cataluña, España
 - Disponibilidad: respuesta en menos de 24h, 24/365

@@ -12,15 +12,15 @@
   var T = {
     es: {
       text: 'Usamos cookies de Google Analytics para saber cuántas visitas recibimos y qué páginas funcionan. Solo se activan si aceptas.',
-      yes: 'Aceptar', no: 'Rechazar', more: 'Más información'
+      yes: 'Aceptar', no: 'Rechazar', more: 'Más información sobre privacidad'
     },
     ca: {
       text: 'Utilitzem galetes de Google Analytics per saber quantes visites rebem i quines pàgines funcionen. Només s\'activen si acceptes.',
-      yes: 'Acceptar', no: 'Rebutjar', more: 'Més informació'
+      yes: 'Acceptar', no: 'Rebutjar', more: 'Més informació sobre privacitat'
     },
     en: {
       text: 'We use Google Analytics cookies to see how many visits we get and which pages work. They only run if you accept.',
-      yes: 'Accept', no: 'Reject', more: 'More info'
+      yes: 'Accept', no: 'Reject', more: 'More about privacy'
     }
   };
 

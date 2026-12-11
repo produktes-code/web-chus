@@ -140,7 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
             button.querySelector('.btn-flag').innerHTML = FLAG_SVGS[lang] || FLAG_SVGS['es'];
             button.querySelector('.btn-text').textContent = info.short;
             const ariaLang = (translations[lang] && translations[lang].t_aria_lang) || 'Seleccionar idioma';
-            button.setAttribute('aria-label', ariaLang + ': ' + info.full);
+            button.setAttribute('aria-label', info.short + ' — ' + ariaLang + ': ' + info.full);
 
             menu.querySelectorAll('button[data-value]').forEach(btn => {
                 const isSelected = btn.getAttribute('data-value') === lang;
