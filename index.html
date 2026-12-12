@@ -344,13 +344,40 @@
         outline: 2px solid var(--signal-red);
         outline-offset: 2px;
     }
+    .skip-link {
+        position: absolute;
+        left: -9999px;
+        top: auto;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        z-index: 10000;
+    }
+    .skip-link:focus-visible {
+        position: fixed;
+        left: 16px;
+        top: 16px;
+        width: auto;
+        height: auto;
+        padding: 12px 16px;
+        background: #000;
+        color: #fff;
+        border: 2px solid var(--signal-red);
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
 
-    .btn-cta whitespace-normal {
+    main:focus { outline: none; }
+
+
+    .btn-cta {
         position: relative;
         overflow: hidden;
         isolation: isolate;
     }
-    .btn-cta whitespace-normal::after {
+    .btn-cta::after {
         content: '';
         position: absolute;
         top: 0; left: -120%;
@@ -359,8 +386,9 @@
         transform: skewX(-20deg);
         transition: left 0.55s ease;
         z-index: -1;
+        pointer-events: none;
     }
-    .btn-cta whitespace-normal:hover::after {
+    .btn-cta:hover::after {
         left: 160%;
     }
 
@@ -779,7 +807,17 @@
     /* Sin movimiento para quien lo prefiera así: los orbes siguen siendo
        color, pero no derivan ni reaccionan al cursor. */
     @media (prefers-reduced-motion: reduce) {
-        .organic-orb-1, .organic-orb-2 { animation: none !important; }
+        .organic-orb-1, .organic-orb-2,
+        .animated-icon, .icon-float-glow,
+        .headline-animated,
+        .section-headline-clean::after,
+        .section-headline-clean::before,
+        .status-pip,
+        .servicio-link { animation: none !important; }
+        .animated-icon, .icon-float-glow { opacity: 1 !important; transform: none !important; }
+        /* Marquees: mantener legibles; solo suavizar si el usuario pide menos movimiento */
+        .marquee-track { animation-duration: 60s !important; }
+        .cine-marquee__track { animation-duration: 70s !important; }
     }
 
     /* Mobile Nav Overlay */
@@ -1087,6 +1125,7 @@
 <link rel="stylesheet" href="css/mobile-nav.css"/>
 </head>
 <body class="bg-black text-white selection:bg-signal-red selection:text-white blueprint-grid" id="top">
+<a class="skip-link" href="#main-content">Saltar al contenido</a>
 <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 <div class="bg-grain"></div>
 <!-- ═══ HEADER / NAVIGATION UNIFICADA (URLs de Redes Verificadas al 100%) ═══ -->
@@ -1094,8 +1133,8 @@
 <div class="max-w-[1600px] mx-auto px-6 sm:px-10 h-full flex items-center gap-4 justify-center xl:justify-between">
 <!-- Brand Logo (Original Logo Image assets/logo.jpg) -->
 <a class="flex items-center gap-3 text-decoration-none group" data-i18n="t_128" href="#top" id="brand-logo">
-<img alt="CHUS BZN Logo Oficial" class="h-11 sm:h-12 w-auto object-contain border border-white/20 p-0.5 rounded group-hover:border-signal-red transition-all group-hover:scale-105" src="assets/logo.jpg"/>
-<span class="hidden sm:inline-block font-mono text-[10px] text-white/50 tracking-widest uppercase border-l border-white/20 pl-3">
+<img alt="CHUS BZN Logo Oficial" class="h-11 sm:h-12 w-auto object-contain border border-white/20 p-0.5 rounded group-hover:border-signal-red transition-all group-hover:scale-105" src="assets/logo.jpg" width="192" height="192" decoding="async"/>
+<span class="hidden sm:inline-block font-mono text-[11px] text-white/60 tracking-widest uppercase border-l border-white/20 pl-3">
                 SERVICIOS AUDIOVISUALES & IA HUB
             </span>
 </a>
@@ -1165,7 +1204,7 @@
 </header>
 <nav aria-label="Navegación principal" class="mnav xl:hidden"><div class="mnav-track"><a href="#servicios" data-i18n="t_nav_services">01. Servicios</a><a href="videos/" data-i18n="t_129">02. Dónde Ver Trabajos</a><a href="#ecosistema" data-i18n="t_nav_ai">03. Ecosistema IA</a><a href="#showcase" data-i18n="t_130">04. Vídeos en Vivo</a><a href="perfil.html" data-i18n="t_131">05. Currículum</a><a href="blog.html" data-i18n="t_132">06. Blog</a><a href="#presupuesto" data-i18n="t_142" class="mnav-cta">07. Pedir Presupuesto</a></div></nav>
 
-<main class="relative z-10 pt-20">
+<main id="main-content" class="relative z-10 pt-20" tabindex="-1">
 <!-- Dynamic Glow & Organic Orbs Background -->
 <div class="organic-orb-1"></div>
 <div class="organic-orb-2"></div>
@@ -1177,8 +1216,8 @@
 <div class="relative w-full overflow-hidden bg-black" style="margin-bottom:32px;z-index:10">
 
 <video id="hero-spot" disableRemotePlayback disablePictureInPicture class="w-full block" style="aspect-ratio:16/9;object-fit:contain" poster="assets/presentacion_poster.webp" src="assets/proxy/presentacion_revenges.mp4" muted loop playsinline preload="none"></video>
-<button type="button" id="hero-spot-toggle" class="absolute top-3 right-3 inline-flex items-center gap-2 rounded-full bg-black/70 border border-white/20 text-white font-mono uppercase tracking-widest px-3.5 py-2 hover:border-signal-red hover:text-signal-red transition-all cursor-pointer" style="z-index:20;font-size:10px">
-<span aria-hidden="true">🔇</span><span id="hero-spot-toggle-label">ACTIVAR SONIDO</span>
+<button type="button" id="hero-spot-toggle" class="absolute top-3 right-3 inline-flex items-center gap-2 rounded-full bg-black/75 border border-white/25 text-white font-mono uppercase tracking-widest px-4 py-2.5 hover:border-signal-red hover:text-signal-red transition-all cursor-pointer shadow-lg" style="z-index:20;font-size:11px" aria-pressed="false">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg><span id="hero-spot-toggle-label">ACTIVAR SONIDO</span>
 </button>
 </div>
 <div class="relative z-10 flex flex-col items-center text-center w-full px-6 sm:px-10" style="max-width:1440px;margin:0 auto">
@@ -1189,10 +1228,10 @@
 <p class="font-sans text-white/85 font-light" style="font-size:clamp(1.05rem, 1.7vw, 1.5rem);line-height:1.55;max-width:1100px;margin-left:auto;margin-right:auto;text-align:center;text-shadow:0 1px 14px rgba(0,0,0,0.9)" data-i18n="t_145">Convierte tu visión en contenidos que venden: vídeo, sonido y creatividad con IA para que tu marca comunique como las grandes, con más de 30 años de oficio y la cercanía de un taller.</p>
 </div>
 <div class="flex flex-wrap items-center justify-center gap-4" style="margin-top:36px">
-<a class="bg-signal-red text-white font-mono text-xs font-bold px-8 py-4 uppercase tracking-widest hover:bg-signal-red-hover transition-all shadow-lg hover:shadow-signal-red/30 btn-cta whitespace-normal" data-i18n="t_146" href="#presupuesto">
+<a class="bg-signal-red text-white font-mono text-xs sm:text-sm font-bold px-8 py-4 min-h-[48px] inline-flex items-center justify-center uppercase tracking-widest hover:bg-signal-red-hover transition-all shadow-lg hover:shadow-signal-red/30 btn-cta whitespace-normal" data-i18n="t_146" href="#presupuesto">
 <span>PEDIR PRESUPUESTO</span>
 </a>
-<a class="bg-transparent border border-white/20 text-white font-mono text-xs font-medium px-8 py-4 uppercase tracking-widest hover:border-signal-red hover:text-signal-red transition-all btn-cta whitespace-normal" data-i18n="t_147" href="#showcase">
+<a class="bg-transparent border border-white/20 text-white font-mono text-xs sm:text-sm font-medium px-8 py-4 min-h-[48px] inline-flex items-center justify-center uppercase tracking-widest hover:border-signal-red hover:text-signal-red transition-all btn-cta whitespace-normal" data-i18n="t_147" href="#showcase">
 <span>VER NUESTRO TRABAJO</span>
 </a>
 </div>
@@ -1278,41 +1317,41 @@
 <p class="font-sans text-lg sm:text-xl text-white/90 max-w-3xl mx-auto leading-relaxed text-left" data-i18n="t_serv_intro">Soluciones audiovisuales integradas para dar forma, sonido e imagen a tus proyectos con precisión técnica y enfoque estratégico.</p>
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-<div class="glass-panel p-6 border border-white/15 flex flex-col h-full reveal reveal-delay hover:border-signal-red/40">
-<svg class="w-8 h-8 text-signal-red icon-float-glow mb-3" viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_video_title">VIDEO CORPORATIVO & SPOTS</h3>
+<div class="glass-panel p-7 sm:p-8 border border-white/15 flex flex-col h-full reveal reveal-delay hover:border-signal-red/40">
+<svg class="w-10 h-10 sm:w-11 sm:h-11 text-signal-red icon-float-glow mb-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_video_title">VIDEO CORPORATIVO & SPOTS</h3>
 <p class="font-sans text-lg sm:text-xl text-white/95 leading-relaxed flex-1 text-left" data-i18n="t_serv_video_desc">Videos corporativos, spots publicitarios y piezas para redes. Guión, rodaje, montaje, color y sonido optimizados para cada formato y objetivo.</p>
-<a class="servicio-link inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest mt-4" href="video-corporativo-barcelona.html" data-i18n="t_serv_more" data-i18n-aria="t_serv_more">Ver servicio <span aria-hidden="true">→</span></a>
+<a class="servicio-link inline-flex items-center gap-2 font-mono text-sm uppercase tracking-widest mt-4 min-h-[44px] py-2" href="video-corporativo-barcelona.html" data-i18n="t_serv_more" data-i18n-aria="t_serv_more">Ver servicio <span aria-hidden="true">→</span></a>
 </div>
-<div class="glass-panel p-6 border border-white/15 flex flex-col h-full reveal reveal-delay hover:border-signal-red/40">
-<svg class="w-8 h-8 text-signal-red icon-float-glow mb-3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_stream_title">STREAMING & PODCAST</h3>
+<div class="glass-panel p-7 sm:p-8 border border-white/15 flex flex-col h-full reveal reveal-delay hover:border-signal-red/40">
+<svg class="w-10 h-10 sm:w-11 sm:h-11 text-signal-red icon-float-glow mb-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_stream_title">STREAMING & PODCAST</h3>
 <p class="font-sans text-lg sm:text-xl text-white/95 leading-relaxed flex-1 text-left" data-i18n="t_serv_stream_desc">Producción, dirección técnica, captación multicámara, switch, grafismos, emisión en directo y postproducción para podcast/videocast profesional.</p>
-<a class="servicio-link inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest mt-4" href="streaming-directos-barcelona.html" data-i18n="t_serv_more" data-i18n-aria="t_serv_more">Ver servicio <span aria-hidden="true">→</span></a>
+<a class="servicio-link inline-flex items-center gap-2 font-mono text-sm uppercase tracking-widest mt-4 min-h-[44px] py-2" href="streaming-directos-barcelona.html" data-i18n="t_serv_more" data-i18n-aria="t_serv_more">Ver servicio <span aria-hidden="true">→</span></a>
 </div>
-<div class="glass-panel p-6 border border-white/15 flex flex-col h-full reveal reveal-delay hover:border-signal-red/40">
-<svg class="w-8 h-8 text-signal-red icon-float-glow mb-3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_sound_title">SONIDO & MÚSICA</h3>
+<div class="glass-panel p-7 sm:p-8 border border-white/15 flex flex-col h-full reveal reveal-delay hover:border-signal-red/40">
+<svg class="w-10 h-10 sm:w-11 sm:h-11 text-signal-red icon-float-glow mb-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_sound_title">SONIDO & MÚSICA</h3>
 <p class="font-sans text-lg sm:text-xl text-white/95 leading-relaxed flex-1 text-left" data-i18n="t_serv_sound_desc">Diseño sonoro, locuciones, Foley, mezcla, composición/adaptación musical e identidad sonora coherente con tu marca.</p>
-<a class="servicio-link inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest mt-4" href="sonido-identidad-sonora-barcelona.html" data-i18n="t_serv_more" data-i18n-aria="t_serv_more">Ver servicio <span aria-hidden="true">→</span></a>
+<a class="servicio-link inline-flex items-center gap-2 font-mono text-sm uppercase tracking-widest mt-4 min-h-[44px] py-2" href="sonido-identidad-sonora-barcelona.html" data-i18n="t_serv_more" data-i18n-aria="t_serv_more">Ver servicio <span aria-hidden="true">→</span></a>
 </div>
-<div class="glass-panel p-6 border border-white/15 flex flex-col h-full reveal reveal-delay hover:border-signal-red/40">
-<svg class="w-8 h-8 text-signal-red icon-float-glow mb-3" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 000-1.41l-2.34-2.34a.996.996 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_advisor_title">ASESORÍA TÉCNICA & DESARROLLO DE PROYECTO</h3>
+<div class="glass-panel p-7 sm:p-8 border border-white/15 flex flex-col h-full reveal reveal-delay hover:border-signal-red/40">
+<svg class="w-10 h-10 sm:w-11 sm:h-11 text-signal-red icon-float-glow mb-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 000-1.41l-2.34-2.34a.996.996 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_advisor_title">ASESORÍA TÉCNICA & DESARROLLO DE PROYECTO</h3>
 <p class="font-sans text-lg sm:text-xl text-white/95 leading-relaxed flex-1 text-left" data-i18n="t_serv_advisor_desc">Auditoría técnica, preproducción, planificación, presupuesto optimizado, integración IA y acompañamiento integral desde la idea a la entrega.</p>
-<a class="servicio-link inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest mt-4" href="formacion-consultoria-audiovisual.html" data-i18n="t_serv_more" data-i18n-aria="t_serv_more">Ver servicio <span aria-hidden="true">→</span></a>
+<a class="servicio-link inline-flex items-center gap-2 font-mono text-sm uppercase tracking-widest mt-4 min-h-[44px] py-2" href="formacion-consultoria-audiovisual.html" data-i18n="t_serv_more" data-i18n-aria="t_serv_more">Ver servicio <span aria-hidden="true">→</span></a>
 </div>
-<div class="glass-panel p-6 border border-white/15 flex flex-col h-full reveal reveal-delay hover:border-signal-red/40">
-<svg class="w-8 h-8 text-signal-red icon-float-glow mb-3" viewBox="0 0 24 24" fill="currentColor"><path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_web_title">WEBS & APLICACIONES</h3>
+<div class="glass-panel p-7 sm:p-8 border border-white/15 flex flex-col h-full reveal reveal-delay hover:border-signal-red/40">
+<svg class="w-10 h-10 sm:w-11 sm:h-11 text-signal-red icon-float-glow mb-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_web_title">WEBS & APLICACIONES</h3>
 <p class="font-sans text-lg sm:text-xl text-white/95 leading-relaxed flex-1 text-left" data-i18n="t_serv_web_desc">Diseño y desarrollo web, landing pages, webs corporativas, SEO técnico/on-page, eCommerce y aplicaciones funcionales orientadas a conversión.</p>
-<a class="servicio-link inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest mt-4" href="diseno-web-seo-barcelona.html" data-i18n="t_serv_more" data-i18n-aria="t_serv_more">Ver servicio <span aria-hidden="true">→</span></a>
+<a class="servicio-link inline-flex items-center gap-2 font-mono text-sm uppercase tracking-widest mt-4 min-h-[44px] py-2" href="diseno-web-seo-barcelona.html" data-i18n="t_serv_more" data-i18n-aria="t_serv_more">Ver servicio <span aria-hidden="true">→</span></a>
 </div>
-<div class="glass-panel p-6 border border-white/15 flex flex-col h-full reveal reveal-delay hover:border-signal-red/40">
-<svg class="w-8 h-8 text-signal-red icon-float-glow mb-3" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="9" r="4"/><path d="M9 15c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4zm7.76-9.64l-1.68 1.69c.84 1.18.84 2.71 0 3.89l1.68 1.69c2.02-2.02 2.02-5.07 0-7.27zM20.07 2l-1.63 1.63c2.77 3.02 2.77 7.56 0 10.74L20.07 16c3.9-3.89 3.91-9.95 0-14z"/></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_dj_title">DJ SESSIONS & PERFORMANCES</h3>
+<div class="glass-panel p-7 sm:p-8 border border-white/15 flex flex-col h-full reveal reveal-delay hover:border-signal-red/40">
+<svg class="w-10 h-10 sm:w-11 sm:h-11 text-signal-red icon-float-glow mb-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="4"/><path d="M9 15c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4zm7.76-9.64l-1.68 1.69c.84 1.18.84 2.71 0 3.89l1.68 1.69c2.02-2.02 2.02-5.07 0-7.27zM20.07 2l-1.63 1.63c2.77 3.02 2.77 7.56 0 10.74L20.07 16c3.9-3.89 3.91-9.95 0-14z"/></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_dj_title">DJ SESSIONS & PERFORMANCES</h3>
 <p class="font-sans text-lg sm:text-xl text-white/95 leading-relaxed flex-1 text-left" data-i18n="t_serv_dj_desc">Sesiones DJ, directos, eventos corporativos, festivales, visuales sincronizados y producción técnica completa para live shows.</p>
-<a class="servicio-link inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest mt-4" href="dj-sessions-barcelona.html" data-i18n="t_serv_more" data-i18n-aria="t_serv_more">Ver servicio <span aria-hidden="true">→</span></a>
+<a class="servicio-link inline-flex items-center gap-2 font-mono text-sm uppercase tracking-widest mt-4 min-h-[44px] py-2" href="dj-sessions-barcelona.html" data-i18n="t_serv_more" data-i18n-aria="t_serv_more">Ver servicio <span aria-hidden="true">→</span></a>
 </div>
 <div class="col-span-1 sm:col-span-2 lg:col-span-3 xl:col-span-4 flex justify-center">
-<div class="glass-panel p-6 border border-white/15 flex flex-col h-full max-w-md">
-<svg class="w-8 h-8 text-signal-red icon-float-glow mb-3" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_master_title">MASTERING & CAMBIOS DE FORMATO</h3>
+<div class="glass-panel p-7 sm:p-8 border border-white/15 flex flex-col h-full max-w-md">
+<svg class="w-10 h-10 sm:w-11 sm:h-11 text-signal-red icon-float-glow mb-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_master_title">MASTERING & CAMBIOS DE FORMATO</h3>
 <p class="font-sans text-lg sm:text-xl text-white/95 leading-relaxed flex-1 " data-i18n="t_serv_master_desc">Mastering para múltiples plataformas, conversión entre formatos, normalización LUFS, entrega adaptada a specs (16:9/9:16/1:1) y optimización para web/streaming.</p>
-<a class="servicio-link inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest mt-4" href="mastering-formatos-barcelona.html" data-i18n="t_serv_more" data-i18n-aria="t_serv_more">Ver servicio <span aria-hidden="true">→</span></a>
+<a class="servicio-link inline-flex items-center gap-2 font-mono text-sm uppercase tracking-widest mt-4 min-h-[44px] py-2" href="mastering-formatos-barcelona.html" data-i18n="t_serv_more" data-i18n-aria="t_serv_more">Ver servicio <span aria-hidden="true">→</span></a>
 </div>
 </div>
 </div>
@@ -1324,7 +1363,7 @@
 <span class="font-mono text-signal-red text-sm uppercase tracking-widest" data-i18n="t_offer_kicker">// OFERTA DE LANZAMIENTO</span>
 <h2 class="font-headline text-3xl sm:text-6xl uppercase text-white tracking-tight section-headline-clean" data-i18n="t_offer_title">TU 15% DE DESCUENTO TE ESPERA</h2>
 <p class="font-sans text-base sm:text-lg text-white/85 font-normal leading-relaxed max-w-xl mx-auto text-left" data-i18n="t_offer_txt">Pide presupuesto por el formulario web y aplícalo a tu proyecto.<br class="sm:hidden"/> Sin letra pequeña.</p>
-<a class="inline-block bg-signal-red text-white font-mono text-xs font-bold px-8 py-4 uppercase tracking-widest hover:bg-signal-red-hover transition-all shadow-lg hover:shadow-signal-red/30 btn-cta whitespace-normal" data-i18n="t_offer_cta" href="#presupuesto"><span>PEDIR PRESUPUESTO</span></a>
+<a class="inline-flex items-center justify-center bg-signal-red text-white font-mono text-xs sm:text-sm font-bold px-8 py-4 min-h-[48px] uppercase tracking-widest hover:bg-signal-red-hover transition-all shadow-lg hover:shadow-signal-red/30 btn-cta whitespace-normal" data-i18n="t_offer_cta" href="#presupuesto"><span>PEDIR PRESUPUESTO</span></a>
 </div>
 </section>
 <!-- ═══ MÓDULO POTENCIADO: CANALES & PLATAFORMAS (Limpio & Sin Explicaciones Secundarias) ═══ -->
@@ -1344,10 +1383,10 @@
 <!-- App 01: Studio Pro Suite (Con Imagotipo Propietario icon_sps.png) -->
 <div class="glass-panel p-8 border border-white/15 space-y-4">
 <div class="flex items-center gap-4">
-<img alt="Studio Pro Suite Imagotipo" data-i18n-alt="t_alt_sps" class="w-14 h-14 rounded shadow-lg" loading="lazy" src="assets/icon_sps.png"/>
+<img alt="Studio Pro Suite Imagotipo" data-i18n-alt="t_alt_sps" class="w-14 h-14 rounded shadow-lg" loading="lazy" src="assets/icon_sps.png" width="512" height="512" decoding="async"/>
 <div>
 <h3 class="font-headline text-2xl text-white" data-i18n="t_34">Studio Pro Suite</h3>
-<span class="font-mono text-[10px] text-signal-red" data-i18n="t_203">v1.0.0 Stable // Electron + React</span>
+<span class="font-mono text-[11px] text-signal-red" data-i18n="t_203">v1.0.0 Stable // Electron + React</span>
 </div>
 </div>
 <p class="font-sans text-base sm:text-lg text-white/90 font-normal leading-relaxed text-left" data-i18n="t_204">
@@ -1357,10 +1396,10 @@
 <!-- App 02: Cine Station Pro (Con Imagotipo Propietario icon_csp.png) -->
 <div class="glass-panel p-8 border border-white/15 space-y-4">
 <div class="flex items-center gap-4">
-<img alt="Cine Station Pro Imagotipo" data-i18n-alt="t_alt_csp" class="w-14 h-14 rounded shadow-lg" loading="lazy" src="assets/icon_csp.png"/>
+<img alt="Cine Station Pro Imagotipo" data-i18n-alt="t_alt_csp" class="w-14 h-14 rounded shadow-lg" loading="lazy" src="assets/icon_csp.png" width="512" height="512" decoding="async"/>
 <div>
 <h3 class="font-headline text-2xl text-white" data-i18n="t_38">Cine Station Pro</h3>
-<span class="font-mono text-[10px] text-signal-red" data-i18n="t_205">v1.0.0 Stable // FastAPI + FFmpeg</span>
+<span class="font-mono text-[11px] text-signal-red" data-i18n="t_205">v1.0.0 Stable // FastAPI + FFmpeg</span>
 </div>
 </div>
 <p class="font-sans text-base sm:text-lg text-white/90 font-normal leading-relaxed text-left" data-i18n="t_206">
@@ -1370,10 +1409,10 @@
 <!-- App 03: Brand Music Curator (Con Imagotipo Propietario icon_bmc.png) -->
 <div class="glass-panel p-8 border border-white/15 space-y-4">
 <div class="flex items-center gap-4">
-<img alt="Brand Music Curator Imagotipo" data-i18n-alt="t_alt_bmc" class="w-14 h-14 rounded shadow-lg" loading="lazy" src="assets/icon_bmc.png"/>
+<img alt="Brand Music Curator Imagotipo" data-i18n-alt="t_alt_bmc" class="w-14 h-14 rounded shadow-lg" loading="lazy" src="assets/icon_bmc.png" width="512" height="512" decoding="async"/>
 <div>
 <h3 class="font-headline text-2xl text-white" data-i18n="t_42">Brand Music Curator</h3>
-<span class="font-mono text-[10px] text-signal-red" data-i18n="t_207">v1.0.0 Stable // LLM Multimodal</span>
+<span class="font-mono text-[11px] text-signal-red" data-i18n="t_207">v1.0.0 Stable // LLM Multimodal</span>
 </div>
 </div>
 <p class="font-sans text-base sm:text-lg text-white/90 font-normal leading-relaxed text-left" data-i18n="t_208">
@@ -1391,288 +1430,288 @@
 <h2 class="font-headline text-3xl sm:text-6xl uppercase text-white tracking-tight section-headline-clean" data-i18n="t_210">
                 Muestra de Producciones Generativas
             </h2>
-<p class="font-sans text-lg sm:text-xl text-white/90 font-normal max-w-2xl mx-auto leading-relaxed text-left" data-i18n="t_211">
+<p class="font-sans text-lg sm:text-xl text-white/90 font-normal max-w-3xl mx-auto leading-relaxed text-left" data-i18n="t_211">
                 Selección de proyectos audiovisuales. Haga clic sobre cualquier tarjeta o el botón <strong>PLAY</strong> para abrir el reproductor con <strong>audio completo de alta fidelidad</strong>.
             </p>
 </div>
 <!-- RETÍCULA DE VÍDEOS (4 Columnas x 2 Filas = 8 Producciones Únicas) -->
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="showcase-grid">
 <!-- VÍDEO 01: Instagram Reel "America'n Job 🇺🇸" -->
-<button type="button" class="video-card glass-panel p-4 border border-white/15 space-y-3 flex flex-col justify-between hover:border-signal-red transition-all duration-500 group cursor-pointer text-left w-full block transition-all duration-500" onclick="handleVideoCardClick(event, this);" data-badge="// INSTAGRAM REEL (ACTING IA)" data-badge-key="t_212" data-desc="Acting I.A por @chus_bzn: Estética cinemática estilo 1967 y diseño sonoro con John Williams - Prologue (JFK) & Walter Cronkite." data-desc-key="t_217" data-id="DQh86inDDTm" data-link="https://www.instagram.com/reel/DQh86inDDTm/" data-local="assets/proxy/american_job.mp4" data-platform="instagram" data-ratio="9/16" data-title="America'n Job 🇺🇸" data-title-key="t_216">
+<button type="button" class="video-card glass-panel p-5 sm:p-5 border border-white/15 space-y-4 flex flex-col justify-between hover:border-signal-red transition-all duration-500 group cursor-pointer text-left w-full block shadow-lg hover:shadow-[0_12px_40px_rgba(255,31,31,0.18)]" onclick="handleVideoCardClick(event, this);" data-badge="// INSTAGRAM REEL (ACTING IA)" data-badge-key="t_212" data-desc="Acting I.A por @chus_bzn: Estética cinemática estilo 1967 y diseño sonoro con John Williams - Prologue (JFK) & Walter Cronkite." data-desc-key="t_217" data-id="DQh86inDDTm" data-link="https://www.instagram.com/reel/DQh86inDDTm/" data-local="assets/proxy/american_job.mp4" data-platform="instagram" data-ratio="9/16" data-title="America'n Job 🇺🇸" data-title-key="t_216">
 <div class="space-y-2.5">
-<div class="flex justify-between items-center font-mono text-[9px]">
+<div class="flex justify-between items-center gap-2 flex-wrap font-mono text-[11px]">
 <span class="text-signal-red font-bold uppercase tracking-wider" data-i18n="t_212">// INSTAGRAM REEL (ACTING IA)</span>
 <span class="text-terminal-green animate-pulse" data-i18n="t_213">[PLAY EN VIVO]</span>
 </div>
 <div class="relative w-full aspect-[4/3] bg-black border border-white/10 overflow-hidden rounded shadow-xl group block">
 <video loop muted playsinline webkit-playsinline preload="none" disableRemotePlayback="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" poster="assets/american_job.webp" src="assets/american_job.mp4"></video>
 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-center justify-center pointer-events-none">
-<div class="w-10 h-10 bg-signal-red group-hover:bg-white text-white group-hover:text-signal-red rounded-full flex items-center justify-center shadow-lg shadow-signal-red/50 transition-all transform group-hover:scale-110">
-<svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+<div class="w-12 h-12 sm:w-14 sm:h-14 bg-signal-red group-hover:bg-white text-white group-hover:text-signal-red rounded-full flex items-center justify-center shadow-lg shadow-signal-red/50 transition-all transform group-hover:scale-110">
+<svg class="w-6 h-6 sm:w-7 sm:h-7 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"></path></svg>
 </div>
 </div>
-<div class="absolute bottom-1.5 left-1.5 right-1.5 flex justify-between items-center font-mono text-[8px] text-white bg-black/85 px-2 py-1 rounded border border-white/10">
+<div class="absolute bottom-2 left-2 right-2 flex justify-between items-center font-mono text-[10px] sm:text-[11px] text-white bg-black/85 px-2.5 py-1.5 rounded border border-white/10">
 <span data-i18n="t_214">INSTAGRAM REEL</span>
 <span class="text-signal-red font-bold uppercase" data-i18n="t_215">ESCUCHAR AUDIO →</span>
 </div>
 </div>
 <div class="space-y-1">
-<h3 class="font-headline text-lg text-white uppercase group-hover:text-signal-red transition-colors line-clamp-1" data-i18n="t_216">
+<h3 class="font-headline text-xl sm:text-2xl text-white uppercase group-hover:text-signal-red transition-colors line-clamp-1" data-i18n="t_216">
                             America'n Job 🇺🇸
                         </h3>
-<p class="font-sans text-[11px] text-text-secondary font-light leading-snug line-clamp-2" data-i18n="t_217">
+<p class="font-sans text-sm sm:text-base text-white/80 font-normal leading-relaxed line-clamp-2" data-i18n="t_217">
                             Acting I.A por @chus_bzn: Estética 1967 y diseño sonoro con John Williams & Walter Cronkite.
                         </p>
 </div>
 </div>
-<div class="pt-2 border-t border-white/10 flex justify-between items-center font-mono text-[9px]">
-<span class="text-white/50 uppercase" data-i18n="t_218">FORMATO: REEL 9:16</span>
-<span class="text-signal-red font-bold uppercase group-hover:underline" data-i18n="t_219">
+<div class="pt-2 border-t border-white/10 flex justify-between items-center gap-2 flex-wrap font-mono text-[11px]">
+<span class="text-white/65 uppercase" data-i18n="t_218">FORMATO: REEL 9:16</span>
+<span class="text-signal-red font-bold uppercase group-hover:underline tracking-wide" data-i18n="t_219">
                         REPRODUCIR CON AUDIO →
                     </span>
 </div>
 </button>
 <!-- VÍDEO 02: DORITOS A.C 🌋🧀 -->
-<button type="button" class="video-card glass-panel p-4 border border-white/15 space-y-3 flex flex-col justify-between hover:border-signal-red transition-all duration-500 group cursor-pointer text-left w-full block transition-all duration-500" onclick="handleVideoCardClick(event, this);" data-badge="// INSTAGRAM REEL (DORITOS IA)" data-badge-key="t_220" data-desc="@doritos A.C 🌋🧀: Spot publicitario e innovación generativa I.A por @chus_bzn." data-desc-key="t_222" data-id="DIFPAaMKcAJ" data-link="https://www.instagram.com/reel/DIFPAaMKcAJ/" data-local="assets/proxy/doritos.mp4" data-platform="instagram" data-ratio="9/16" data-title="DORITOS A.C 🌋🧀" data-title-key="t_221">
+<button type="button" class="video-card glass-panel p-5 sm:p-5 border border-white/15 space-y-4 flex flex-col justify-between hover:border-signal-red transition-all duration-500 group cursor-pointer text-left w-full block shadow-lg hover:shadow-[0_12px_40px_rgba(255,31,31,0.18)]" onclick="handleVideoCardClick(event, this);" data-badge="// INSTAGRAM REEL (DORITOS IA)" data-badge-key="t_220" data-desc="@doritos A.C 🌋🧀: Spot publicitario e innovación generativa I.A por @chus_bzn." data-desc-key="t_222" data-id="DIFPAaMKcAJ" data-link="https://www.instagram.com/reel/DIFPAaMKcAJ/" data-local="assets/proxy/doritos.mp4" data-platform="instagram" data-ratio="9/16" data-title="DORITOS A.C 🌋🧀" data-title-key="t_221">
 <div class="space-y-2.5">
-<div class="flex justify-between items-center font-mono text-[9px]">
+<div class="flex justify-between items-center gap-2 flex-wrap font-mono text-[11px]">
 <span class="text-signal-red font-bold uppercase tracking-wider" data-i18n="t_220">// INSTAGRAM REEL (DORITOS IA)</span>
 <span class="text-terminal-green animate-pulse" data-i18n="t_213">[PLAY EN VIVO]</span>
 </div>
 <div class="relative w-full aspect-[4/3] bg-black border border-white/10 overflow-hidden rounded shadow-xl group block">
 <video loop muted playsinline webkit-playsinline preload="none" disableRemotePlayback="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" poster="assets/doritos.webp" src="assets/doritos.mp4"></video>
 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-center justify-center pointer-events-none">
-<div class="w-10 h-10 bg-signal-red group-hover:bg-white text-white group-hover:text-signal-red rounded-full flex items-center justify-center shadow-lg shadow-signal-red/50 transition-all transform group-hover:scale-110">
-<svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+<div class="w-12 h-12 sm:w-14 sm:h-14 bg-signal-red group-hover:bg-white text-white group-hover:text-signal-red rounded-full flex items-center justify-center shadow-lg shadow-signal-red/50 transition-all transform group-hover:scale-110">
+<svg class="w-6 h-6 sm:w-7 sm:h-7 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"></path></svg>
 </div>
 </div>
-<div class="absolute bottom-1.5 left-1.5 right-1.5 flex justify-between items-center font-mono text-[8px] text-white bg-black/85 px-2 py-1 rounded border border-white/10">
+<div class="absolute bottom-2 left-2 right-2 flex justify-between items-center font-mono text-[10px] sm:text-[11px] text-white bg-black/85 px-2.5 py-1.5 rounded border border-white/10">
 <span data-i18n="t_214">INSTAGRAM REEL</span>
 <span class="text-signal-red font-bold uppercase" data-i18n="t_215">ESCUCHAR AUDIO →</span>
 </div>
 </div>
 <div class="space-y-1">
-<h3 class="font-headline text-lg text-white uppercase group-hover:text-signal-red transition-colors line-clamp-1" data-i18n="t_221">
+<h3 class="font-headline text-xl sm:text-2xl text-white uppercase group-hover:text-signal-red transition-colors line-clamp-1" data-i18n="t_221">
                             DORITOS A.C 🌋🧀
                         </h3>
-<p class="font-sans text-[11px] text-text-secondary font-light leading-snug line-clamp-2" data-i18n="t_222">
+<p class="font-sans text-sm sm:text-base text-white/80 font-normal leading-relaxed line-clamp-2" data-i18n="t_222">
                             @doritos A.C 🌋🧀: Spot publicitario e innovación generativa I.A por @chus_bzn.
                         </p>
 </div>
 </div>
-<div class="pt-2 border-t border-white/10 flex justify-between items-center font-mono text-[9px]">
-<span class="text-white/50 uppercase" data-i18n="t_218">FORMATO: REEL 9:16</span>
-<span class="text-signal-red font-bold uppercase group-hover:underline" data-i18n="t_219">
+<div class="pt-2 border-t border-white/10 flex justify-between items-center gap-2 flex-wrap font-mono text-[11px]">
+<span class="text-white/65 uppercase" data-i18n="t_218">FORMATO: REEL 9:16</span>
+<span class="text-signal-red font-bold uppercase group-hover:underline tracking-wide" data-i18n="t_219">
                         REPRODUCIR CON AUDIO →
                     </span>
 </div>
 </button>
 <!-- VÍDEO 03: COCA-COLA CREATIVITY 🥤🔥 -->
-<button type="button" class="video-card glass-panel p-4 border border-white/15 space-y-3 flex flex-col justify-between hover:border-signal-red transition-all duration-500 group cursor-pointer text-left w-full block transition-all duration-500" onclick="handleVideoCardClick(event, this);" data-badge="// INSTAGRAM REEL (COCA-COLA IA)" data-badge-key="t_223" data-desc="@cocacola Since 1118 Year: Spot publicitario y animación de concepto de fantasía medieval y guerreros por @chus_bzn." data-desc-key="t_225" data-id="DIB6gmPqn8E" data-link="https://www.instagram.com/reel/DIB6gmPqn8E/" data-local="assets/proxy/cocacola.mp4" data-platform="instagram" data-ratio="9/16" data-title="COCA-COLA CREATIVITY 🥤🔥" data-title-key="t_224">
+<button type="button" class="video-card glass-panel p-5 sm:p-5 border border-white/15 space-y-4 flex flex-col justify-between hover:border-signal-red transition-all duration-500 group cursor-pointer text-left w-full block shadow-lg hover:shadow-[0_12px_40px_rgba(255,31,31,0.18)]" onclick="handleVideoCardClick(event, this);" data-badge="// INSTAGRAM REEL (COCA-COLA IA)" data-badge-key="t_223" data-desc="@cocacola Since 1118 Year: Spot publicitario y animación de concepto de fantasía medieval y guerreros por @chus_bzn." data-desc-key="t_225" data-id="DIB6gmPqn8E" data-link="https://www.instagram.com/reel/DIB6gmPqn8E/" data-local="assets/proxy/cocacola.mp4" data-platform="instagram" data-ratio="9/16" data-title="COCA-COLA CREATIVITY 🥤🔥" data-title-key="t_224">
 <div class="space-y-2.5">
-<div class="flex justify-between items-center font-mono text-[9px]">
+<div class="flex justify-between items-center gap-2 flex-wrap font-mono text-[11px]">
 <span class="text-signal-red font-bold uppercase tracking-wider" data-i18n="t_223">// INSTAGRAM REEL (COCA-COLA IA)</span>
 <span class="text-terminal-green animate-pulse" data-i18n="t_213">[PLAY EN VIVO]</span>
 </div>
 <div class="relative w-full aspect-[4/3] bg-black border border-white/10 overflow-hidden rounded shadow-xl group block">
 <video loop muted playsinline webkit-playsinline preload="none" disableRemotePlayback="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" poster="assets/cocacola.webp" src="assets/cocacola.mp4"></video>
 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-center justify-center pointer-events-none">
-<div class="w-10 h-10 bg-signal-red group-hover:bg-white text-white group-hover:text-signal-red rounded-full flex items-center justify-center shadow-lg shadow-signal-red/50 transition-all transform group-hover:scale-110">
-<svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+<div class="w-12 h-12 sm:w-14 sm:h-14 bg-signal-red group-hover:bg-white text-white group-hover:text-signal-red rounded-full flex items-center justify-center shadow-lg shadow-signal-red/50 transition-all transform group-hover:scale-110">
+<svg class="w-6 h-6 sm:w-7 sm:h-7 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"></path></svg>
 </div>
 </div>
-<div class="absolute bottom-1.5 left-1.5 right-1.5 flex justify-between items-center font-mono text-[8px] text-white bg-black/85 px-2 py-1 rounded border border-white/10">
+<div class="absolute bottom-2 left-2 right-2 flex justify-between items-center font-mono text-[10px] sm:text-[11px] text-white bg-black/85 px-2.5 py-1.5 rounded border border-white/10">
 <span data-i18n="t_214">INSTAGRAM REEL</span>
 <span class="text-signal-red font-bold uppercase" data-i18n="t_215">ESCUCHAR AUDIO →</span>
 </div>
 </div>
 <div class="space-y-1">
-<h3 class="font-headline text-lg text-white uppercase group-hover:text-signal-red transition-colors line-clamp-1" data-i18n="t_224">
+<h3 class="font-headline text-xl sm:text-2xl text-white uppercase group-hover:text-signal-red transition-colors line-clamp-1" data-i18n="t_224">
                             COCA-COLA CREATIVITY 🥤🔥
                         </h3>
-<p class="font-sans text-[11px] text-text-secondary font-light leading-snug line-clamp-2" data-i18n="t_225">
+<p class="font-sans text-sm sm:text-base text-white/80 font-normal leading-relaxed line-clamp-2" data-i18n="t_225">
                             @cocacola Since 1118 Year: Spot publicitario y animación de concepto de fantasía medieval y guerreros.
                         </p>
 </div>
 </div>
-<div class="pt-2 border-t border-white/10 flex justify-between items-center font-mono text-[9px]">
-<span class="text-white/50 uppercase" data-i18n="t_218">FORMATO: REEL 9:16</span>
-<span class="text-signal-red font-bold uppercase group-hover:underline" data-i18n="t_219">
+<div class="pt-2 border-t border-white/10 flex justify-between items-center gap-2 flex-wrap font-mono text-[11px]">
+<span class="text-white/65 uppercase" data-i18n="t_218">FORMATO: REEL 9:16</span>
+<span class="text-signal-red font-bold uppercase group-hover:underline tracking-wide" data-i18n="t_219">
                         REPRODUCIR CON AUDIO →
                     </span>
 </div>
 </button>
 <!-- VÍDEO 04: VENENO (BreakBeat Mix) -->
-<button type="button" class="video-card glass-panel p-4 border border-white/15 space-y-3 flex flex-col justify-between hover:border-signal-red transition-all duration-500 group cursor-pointer text-left w-full block transition-all duration-500" onclick="handleVideoCardClick(event, this);" data-badge="// SONIDO & RAVE 90S" data-badge-key="t_226" data-desc="VENENO: Creación de @chus_bzn inspirada en ritmos BreakBeat, guitarras eléctricas, sonidos ácidos y el estilo Rave de los 90s." data-desc-key="t_229" data-id="Da8mEpyAddG" data-link="https://www.instagram.com/reel/Da8mEpyAddG/" data-local="assets/proxy/veneno.mp4" data-platform="instagram" data-ratio="9/16" data-title="VENENO (BreakBeat Mix)" data-title-key="t_228">
+<button type="button" class="video-card glass-panel p-5 sm:p-5 border border-white/15 space-y-4 flex flex-col justify-between hover:border-signal-red transition-all duration-500 group cursor-pointer text-left w-full block shadow-lg hover:shadow-[0_12px_40px_rgba(255,31,31,0.18)]" onclick="handleVideoCardClick(event, this);" data-badge="// SONIDO & RAVE 90S" data-badge-key="t_226" data-desc="VENENO: Creación de @chus_bzn inspirada en ritmos BreakBeat, guitarras eléctricas, sonidos ácidos y el estilo Rave de los 90s." data-desc-key="t_229" data-id="Da8mEpyAddG" data-link="https://www.instagram.com/reel/Da8mEpyAddG/" data-local="assets/proxy/veneno.mp4" data-platform="instagram" data-ratio="9/16" data-title="VENENO (BreakBeat Mix)" data-title-key="t_228">
 <div class="space-y-2.5">
-<div class="flex justify-between items-center font-mono text-[9px]">
+<div class="flex justify-between items-center gap-2 flex-wrap font-mono text-[11px]">
 <span class="text-signal-red font-bold uppercase tracking-wider" data-i18n="t_226">// SONIDO & RAVE 90S</span>
 <span class="text-terminal-green animate-pulse" data-i18n="t_213">[PLAY EN VIVO]</span>
 </div>
 <div class="relative w-full aspect-[4/3] bg-black border border-white/10 overflow-hidden rounded shadow-xl group block">
 <video loop muted playsinline webkit-playsinline preload="none" disableRemotePlayback="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" poster="assets/veneno.webp" src="assets/veneno.mp4"></video>
 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-center justify-center pointer-events-none">
-<div class="w-10 h-10 bg-signal-red group-hover:bg-white text-white group-hover:text-signal-red rounded-full flex items-center justify-center shadow-lg shadow-signal-red/50 transition-all transform group-hover:scale-110">
-<svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+<div class="w-12 h-12 sm:w-14 sm:h-14 bg-signal-red group-hover:bg-white text-white group-hover:text-signal-red rounded-full flex items-center justify-center shadow-lg shadow-signal-red/50 transition-all transform group-hover:scale-110">
+<svg class="w-6 h-6 sm:w-7 sm:h-7 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"></path></svg>
 </div>
 </div>
-<div class="absolute bottom-1.5 left-1.5 right-1.5 flex justify-between items-center font-mono text-[8px] text-white bg-black/85 px-2 py-1 rounded border border-white/10">
+<div class="absolute bottom-2 left-2 right-2 flex justify-between items-center font-mono text-[10px] sm:text-[11px] text-white bg-black/85 px-2.5 py-1.5 rounded border border-white/10">
 <span data-i18n="t_227">YOUTUBE SHORT</span>
 <span class="text-signal-red font-bold uppercase" data-i18n="t_215">ESCUCHAR AUDIO →</span>
 </div>
 </div>
 <div class="space-y-1">
-<h3 class="font-headline text-lg text-white uppercase group-hover:text-signal-red transition-colors line-clamp-1" data-i18n="t_228">
+<h3 class="font-headline text-xl sm:text-2xl text-white uppercase group-hover:text-signal-red transition-colors line-clamp-1" data-i18n="t_228">
                             VENENO (BreakBeat Mix)
                         </h3>
-<p class="font-sans text-[11px] text-text-secondary font-light leading-snug line-clamp-2" data-i18n="t_229">
+<p class="font-sans text-sm sm:text-base text-white/80 font-normal leading-relaxed line-clamp-2" data-i18n="t_229">
                             Creación sonoro-visual inspirada en ritmos BreakBeat, guitarras eléctricas y estilo Rave 90s.
                         </p>
 </div>
 </div>
-<div class="pt-2 border-t border-white/10 flex justify-between items-center font-mono text-[9px]">
-<span class="text-white/50 uppercase" data-i18n="t_230">FORMATO: AUDIO & VÍDEO</span>
-<span class="text-signal-red font-bold uppercase group-hover:underline" data-i18n="t_219">
+<div class="pt-2 border-t border-white/10 flex justify-between items-center gap-2 flex-wrap font-mono text-[11px]">
+<span class="text-white/65 uppercase" data-i18n="t_230">FORMATO: AUDIO & VÍDEO</span>
+<span class="text-signal-red font-bold uppercase group-hover:underline tracking-wide" data-i18n="t_219">
                         REPRODUCIR CON AUDIO →
                     </span>
 </div>
 </button>
 <!-- VÍDEO 05: BIENVENIDOS A MI CIUDAD / Barcelona Dusty Clown -->
-<button type="button" class="video-card glass-panel p-4 border border-white/15 space-y-3 flex flex-col justify-between hover:border-signal-red transition-all duration-500 group cursor-pointer text-left w-full block transition-all duration-500" onclick="handleVideoCardClick(event, this);" data-badge="// CULTURA URBANA BARCELONA" data-badge-key="t_231" data-desc="The Random Dusty Clown of Barcelona 🤡: Esencia de calle, arte urbano y lienzo vivo sobre el asfalto de Barcelona." data-desc-key="t_233" data-id="xsjyo_bV5RA" data-link="https://www.youtube.com/shorts/xsjyo_bV5RA" data-local="assets/proxy/barcelona_clown.mp4" data-platform="youtube" data-ratio="9/16" data-title="BIENVENIDOS A MI CIUDAD 🎭" data-title-key="t_232">
+<button type="button" class="video-card glass-panel p-5 sm:p-5 border border-white/15 space-y-4 flex flex-col justify-between hover:border-signal-red transition-all duration-500 group cursor-pointer text-left w-full block shadow-lg hover:shadow-[0_12px_40px_rgba(255,31,31,0.18)]" onclick="handleVideoCardClick(event, this);" data-badge="// CULTURA URBANA BARCELONA" data-badge-key="t_231" data-desc="The Random Dusty Clown of Barcelona 🤡: Esencia de calle, arte urbano y lienzo vivo sobre el asfalto de Barcelona." data-desc-key="t_233" data-id="xsjyo_bV5RA" data-link="https://www.youtube.com/shorts/xsjyo_bV5RA" data-local="assets/proxy/barcelona_clown.mp4" data-platform="youtube" data-ratio="9/16" data-title="BIENVENIDOS A MI CIUDAD 🎭" data-title-key="t_232">
 <div class="space-y-2.5">
-<div class="flex justify-between items-center font-mono text-[9px]">
+<div class="flex justify-between items-center gap-2 flex-wrap font-mono text-[11px]">
 <span class="text-signal-red font-bold uppercase tracking-wider" data-i18n="t_231">// CULTURA URBANA BARCELONA</span>
 <span class="text-terminal-green animate-pulse" data-i18n="t_213">[PLAY EN VIVO]</span>
 </div>
 <div class="relative w-full aspect-[4/3] bg-black border border-white/10 overflow-hidden rounded shadow-xl group block">
 <video loop muted playsinline webkit-playsinline preload="none" disableRemotePlayback="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" poster="assets/barcelona_clown.webp" src="assets/barcelona_clown.mp4"></video>
 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-center justify-center pointer-events-none">
-<div class="w-10 h-10 bg-signal-red group-hover:bg-white text-white group-hover:text-signal-red rounded-full flex items-center justify-center shadow-lg shadow-signal-red/50 transition-all transform group-hover:scale-110">
-<svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+<div class="w-12 h-12 sm:w-14 sm:h-14 bg-signal-red group-hover:bg-white text-white group-hover:text-signal-red rounded-full flex items-center justify-center shadow-lg shadow-signal-red/50 transition-all transform group-hover:scale-110">
+<svg class="w-6 h-6 sm:w-7 sm:h-7 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"></path></svg>
 </div>
 </div>
-<div class="absolute bottom-1.5 left-1.5 right-1.5 flex justify-between items-center font-mono text-[8px] text-white bg-black/85 px-2 py-1 rounded border border-white/10">
+<div class="absolute bottom-2 left-2 right-2 flex justify-between items-center font-mono text-[10px] sm:text-[11px] text-white bg-black/85 px-2.5 py-1.5 rounded border border-white/10">
 <span data-i18n="t_227">YOUTUBE SHORT</span>
 <span class="text-signal-red font-bold uppercase" data-i18n="t_215">ESCUCHAR AUDIO →</span>
 </div>
 </div>
 <div class="space-y-1">
-<h3 class="font-headline text-lg text-white uppercase group-hover:text-signal-red transition-colors line-clamp-1" data-i18n="t_232">
+<h3 class="font-headline text-xl sm:text-2xl text-white uppercase group-hover:text-signal-red transition-colors line-clamp-1" data-i18n="t_232">
                             BIENVENIDOS A MI CIUDAD 🎭
                         </h3>
-<p class="font-sans text-[11px] text-text-secondary font-light leading-snug line-clamp-2" data-i18n="t_233">
+<p class="font-sans text-sm sm:text-base text-white/80 font-normal leading-relaxed line-clamp-2" data-i18n="t_233">
                             The Random Dusty Clown of Barcelona: Esencia de calle, graffiti y arte urbano sobre el asfalto.
                         </p>
 </div>
 </div>
-<div class="pt-2 border-t border-white/10 flex justify-between items-center font-mono text-[9px]">
-<span class="text-white/50 uppercase" data-i18n="t_234">FORMATO: SHORT IA</span>
-<span class="text-signal-red font-bold uppercase group-hover:underline" data-i18n="t_219">
+<div class="pt-2 border-t border-white/10 flex justify-between items-center gap-2 flex-wrap font-mono text-[11px]">
+<span class="text-white/65 uppercase" data-i18n="t_234">FORMATO: SHORT IA</span>
+<span class="text-signal-red font-bold uppercase group-hover:underline tracking-wide" data-i18n="t_219">
                         REPRODUCIR CON AUDIO →
                     </span>
 </div>
 </button>
 <!-- VÍDEO 06: BRONX 1980 — La Era Dorada -->
-<button type="button" class="video-card glass-panel p-4 border border-white/15 space-y-3 flex flex-col justify-between hover:border-signal-red transition-all duration-500 group cursor-pointer text-left w-full block transition-all duration-500" onclick="handleVideoCardClick(event, this);" data-badge="// CULTURA HIP HOP 1980" data-badge-key="t_235" data-desc="El Bronx, 1980: Homenaje a las raíces donde el asfalto se convirtió en leyenda, radiocassettes al hombro y ritmos de TR808." data-desc-key="t_237" data-id="DZOoxthKQ7-" data-link="https://www.instagram.com/reel/DZOoxthKQ7-/" data-local="assets/proxy/bronx_1980.mp4" data-platform="instagram" data-ratio="9/16" data-title="BRONX 1980" data-title-key="t_236">
+<button type="button" class="video-card glass-panel p-5 sm:p-5 border border-white/15 space-y-4 flex flex-col justify-between hover:border-signal-red transition-all duration-500 group cursor-pointer text-left w-full block shadow-lg hover:shadow-[0_12px_40px_rgba(255,31,31,0.18)]" onclick="handleVideoCardClick(event, this);" data-badge="// CULTURA HIP HOP 1980" data-badge-key="t_235" data-desc="El Bronx, 1980: Homenaje a las raíces donde el asfalto se convirtió en leyenda, radiocassettes al hombro y ritmos de TR808." data-desc-key="t_237" data-id="DZOoxthKQ7-" data-link="https://www.instagram.com/reel/DZOoxthKQ7-/" data-local="assets/proxy/bronx_1980.mp4" data-platform="instagram" data-ratio="9/16" data-title="BRONX 1980" data-title-key="t_236">
 <div class="space-y-2.5">
-<div class="flex justify-between items-center font-mono text-[9px]">
+<div class="flex justify-between items-center gap-2 flex-wrap font-mono text-[11px]">
 <span class="text-signal-red font-bold uppercase tracking-wider" data-i18n="t_235">// CULTURA HIP HOP 1980</span>
 <span class="text-terminal-green animate-pulse" data-i18n="t_213">[PLAY EN VIVO]</span>
 </div>
 <div class="relative w-full aspect-[4/3] bg-black border border-white/10 overflow-hidden rounded shadow-xl group block">
 <video loop muted playsinline webkit-playsinline preload="none" disableRemotePlayback="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" poster="assets/bronx_1980.webp" src="assets/bronx_1980.mp4"></video>
 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-center justify-center pointer-events-none">
-<div class="w-10 h-10 bg-signal-red group-hover:bg-white text-white group-hover:text-signal-red rounded-full flex items-center justify-center shadow-lg shadow-signal-red/50 transition-all transform group-hover:scale-110">
-<svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+<div class="w-12 h-12 sm:w-14 sm:h-14 bg-signal-red group-hover:bg-white text-white group-hover:text-signal-red rounded-full flex items-center justify-center shadow-lg shadow-signal-red/50 transition-all transform group-hover:scale-110">
+<svg class="w-6 h-6 sm:w-7 sm:h-7 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"></path></svg>
 </div>
 </div>
-<div class="absolute bottom-1.5 left-1.5 right-1.5 flex justify-between items-center font-mono text-[8px] text-white bg-black/85 px-2 py-1 rounded border border-white/10">
+<div class="absolute bottom-2 left-2 right-2 flex justify-between items-center font-mono text-[10px] sm:text-[11px] text-white bg-black/85 px-2.5 py-1.5 rounded border border-white/10">
 <span data-i18n="t_227">YOUTUBE SHORT</span>
 <span class="text-signal-red font-bold uppercase" data-i18n="t_215">ESCUCHAR AUDIO →</span>
 </div>
 </div>
 <div class="space-y-1">
-<h3 class="font-headline text-lg text-white uppercase group-hover:text-signal-red transition-colors line-clamp-1" data-i18n="t_236">
+<h3 class="font-headline text-xl sm:text-2xl text-white uppercase group-hover:text-signal-red transition-colors line-clamp-1" data-i18n="t_236">
                             BRONX 1980
                         </h3>
-<p class="font-sans text-[11px] text-text-secondary font-light leading-snug line-clamp-2" data-i18n="t_237">
+<p class="font-sans text-sm sm:text-base text-white/80 font-normal leading-relaxed line-clamp-2" data-i18n="t_237">
                             Homenaje a las raíces del Hip Hop en el Bronx 1980: radiocassettes al hombro y ritmos de TR808.
                         </p>
 </div>
 </div>
-<div class="pt-2 border-t border-white/10 flex justify-between items-center font-mono text-[9px]">
-<span class="text-white/50 uppercase" data-i18n="t_238">FORMATO: SHORT RAP</span>
-<span class="text-signal-red font-bold uppercase group-hover:underline" data-i18n="t_219">
+<div class="pt-2 border-t border-white/10 flex justify-between items-center gap-2 flex-wrap font-mono text-[11px]">
+<span class="text-white/65 uppercase" data-i18n="t_238">FORMATO: SHORT RAP</span>
+<span class="text-signal-red font-bold uppercase group-hover:underline tracking-wide" data-i18n="t_219">
                         REPRODUCIR CON AUDIO →
                     </span>
 </div>
 </button>
 <!-- VÍDEO 07: KILLA — Deus Ex Machina 🎶🔥 -->
-<button type="button" class="video-card glass-panel p-4 border border-white/15 space-y-3 flex flex-col justify-between hover:border-signal-red transition-all duration-500 group cursor-pointer text-left w-full block transition-all duration-500" onclick="handleVideoCardClick(event, this);" data-badge="// INSTAGRAM REEL (GORILLA & DANCE)" data-badge-key="t_239" data-desc="KILLA Deus ex Machina por @alphaberracos: Producción generativa con chicas, gorilas y merchandising KILLA." data-desc-key="t_241" data-id="DH_X3ZrML1h" data-link="https://www.instagram.com/reel/DH_X3ZrML1h/" data-local="assets/proxy/killa_ig.mp4" data-platform="instagram" data-ratio="9/16" data-title="KILLA — Deus Ex Machina 🎶🔥" data-title-key="t_240">
+<button type="button" class="video-card glass-panel p-5 sm:p-5 border border-white/15 space-y-4 flex flex-col justify-between hover:border-signal-red transition-all duration-500 group cursor-pointer text-left w-full block shadow-lg hover:shadow-[0_12px_40px_rgba(255,31,31,0.18)]" onclick="handleVideoCardClick(event, this);" data-badge="// INSTAGRAM REEL (GORILLA & DANCE)" data-badge-key="t_239" data-desc="KILLA Deus ex Machina por @alphaberracos: Producción generativa con chicas, gorilas y merchandising KILLA." data-desc-key="t_241" data-id="DH_X3ZrML1h" data-link="https://www.instagram.com/reel/DH_X3ZrML1h/" data-local="assets/proxy/killa_ig.mp4" data-platform="instagram" data-ratio="9/16" data-title="KILLA — Deus Ex Machina 🎶🔥" data-title-key="t_240">
 <div class="space-y-2.5">
-<div class="flex justify-between items-center font-mono text-[9px]">
+<div class="flex justify-between items-center gap-2 flex-wrap font-mono text-[11px]">
 <span class="text-signal-red font-bold uppercase tracking-wider" data-i18n="t_239">// INSTAGRAM REEL (GORILLA & DANCE)</span>
 <span class="text-terminal-green animate-pulse" data-i18n="t_213">[PLAY EN VIVO]</span>
 </div>
 <div class="relative w-full aspect-[4/3] bg-black border border-white/10 overflow-hidden rounded shadow-xl group block">
 <video loop muted playsinline webkit-playsinline preload="none" disableRemotePlayback="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" poster="assets/killa_ig.webp" src="assets/killa_ig.mp4"></video>
 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-center justify-center pointer-events-none">
-<div class="w-10 h-10 bg-signal-red group-hover:bg-white text-white group-hover:text-signal-red rounded-full flex items-center justify-center shadow-lg shadow-signal-red/50 transition-all transform group-hover:scale-110">
-<svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+<div class="w-12 h-12 sm:w-14 sm:h-14 bg-signal-red group-hover:bg-white text-white group-hover:text-signal-red rounded-full flex items-center justify-center shadow-lg shadow-signal-red/50 transition-all transform group-hover:scale-110">
+<svg class="w-6 h-6 sm:w-7 sm:h-7 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"></path></svg>
 </div>
 </div>
-<div class="absolute bottom-1.5 left-1.5 right-1.5 flex justify-between items-center font-mono text-[8px] text-white bg-black/85 px-2 py-1 rounded border border-white/10">
+<div class="absolute bottom-2 left-2 right-2 flex justify-between items-center font-mono text-[10px] sm:text-[11px] text-white bg-black/85 px-2.5 py-1.5 rounded border border-white/10">
 <span data-i18n="t_214">INSTAGRAM REEL</span>
 <span class="text-signal-red font-bold uppercase" data-i18n="t_215">ESCUCHAR AUDIO →</span>
 </div>
 </div>
 <div class="space-y-1">
-<h3 class="font-headline text-lg text-white uppercase group-hover:text-signal-red transition-colors line-clamp-1" data-i18n="t_240">
+<h3 class="font-headline text-xl sm:text-2xl text-white uppercase group-hover:text-signal-red transition-colors line-clamp-1" data-i18n="t_240">
                             KILLA — Deus Ex Machina 🎶🔥
                         </h3>
-<p class="font-sans text-[11px] text-text-secondary font-light leading-snug line-clamp-2" data-i18n="t_241">
+<p class="font-sans text-sm sm:text-base text-white/80 font-normal leading-relaxed line-clamp-2" data-i18n="t_241">
                             KILLA Deus ex Machina: Producción generativa con chicas, gorilas y merchandising KILLA.
                         </p>
 </div>
 </div>
-<div class="pt-2 border-t border-white/10 flex justify-between items-center font-mono text-[9px]">
-<span class="text-white/50 uppercase" data-i18n="t_218">FORMATO: REEL 9:16</span>
-<span class="text-signal-red font-bold uppercase group-hover:underline" data-i18n="t_219">
+<div class="pt-2 border-t border-white/10 flex justify-between items-center gap-2 flex-wrap font-mono text-[11px]">
+<span class="text-white/65 uppercase" data-i18n="t_218">FORMATO: REEL 9:16</span>
+<span class="text-signal-red font-bold uppercase group-hover:underline tracking-wide" data-i18n="t_219">
                         REPRODUCIR CON AUDIO →
                     </span>
 </div>
 </button>
 <!-- VÍDEO 08: NIKE WEREWOLF 🐺 -->
-<button type="button" class="video-card glass-panel p-4 border border-white/15 space-y-3 flex flex-col justify-between hover:border-signal-red transition-all duration-500 group cursor-pointer text-left w-full block transition-all duration-500" onclick="handleVideoCardClick(event, this);" data-badge="// INSTAGRAM REEL (NIKE IA)" data-badge-key="t_242" data-desc="@nike Werewolf 🐺: Spot publicitario y animación de concepto deportivo/fantasía generativo por @chus_bzn." data-desc-key="t_244" data-id="DIG3CvtqKWl" data-link="https://www.instagram.com/reel/DIG3CvtqKWl/" data-local="assets/proxy/code_black_ig.mp4" data-platform="instagram" data-ratio="9/16" data-title="NIKE WEREWOLF 🐺" data-title-key="t_243">
+<button type="button" class="video-card glass-panel p-5 sm:p-5 border border-white/15 space-y-4 flex flex-col justify-between hover:border-signal-red transition-all duration-500 group cursor-pointer text-left w-full block shadow-lg hover:shadow-[0_12px_40px_rgba(255,31,31,0.18)]" onclick="handleVideoCardClick(event, this);" data-badge="// INSTAGRAM REEL (NIKE IA)" data-badge-key="t_242" data-desc="@nike Werewolf 🐺: Spot publicitario y animación de concepto deportivo/fantasía generativo por @chus_bzn." data-desc-key="t_244" data-id="DIG3CvtqKWl" data-link="https://www.instagram.com/reel/DIG3CvtqKWl/" data-local="assets/proxy/code_black_ig.mp4" data-platform="instagram" data-ratio="9/16" data-title="NIKE WEREWOLF 🐺" data-title-key="t_243">
 <div class="space-y-2.5">
-<div class="flex justify-between items-center font-mono text-[9px]">
+<div class="flex justify-between items-center gap-2 flex-wrap font-mono text-[11px]">
 <span class="text-signal-red font-bold uppercase tracking-wider" data-i18n="t_242">// INSTAGRAM REEL (NIKE IA)</span>
 <span class="text-terminal-green animate-pulse" data-i18n="t_213">[PLAY EN VIVO]</span>
 </div>
 <div class="relative w-full aspect-[4/3] bg-black border border-white/10 overflow-hidden rounded shadow-xl group block">
 <video loop muted playsinline webkit-playsinline preload="none" disableRemotePlayback="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" poster="assets/code_black_ig.webp" src="assets/code_black_ig.mp4"></video>
 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-center justify-center pointer-events-none">
-<div class="w-10 h-10 bg-signal-red group-hover:bg-white text-white group-hover:text-signal-red rounded-full flex items-center justify-center shadow-lg shadow-signal-red/50 transition-all transform group-hover:scale-110">
-<svg class="w-5 h-5 translate-x-0.5" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+<div class="w-12 h-12 sm:w-14 sm:h-14 bg-signal-red group-hover:bg-white text-white group-hover:text-signal-red rounded-full flex items-center justify-center shadow-lg shadow-signal-red/50 transition-all transform group-hover:scale-110">
+<svg class="w-6 h-6 sm:w-7 sm:h-7 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"></path></svg>
 </div>
 </div>
-<div class="absolute bottom-1.5 left-1.5 right-1.5 flex justify-between items-center font-mono text-[8px] text-white bg-black/85 px-2 py-1 rounded border border-white/10">
+<div class="absolute bottom-2 left-2 right-2 flex justify-between items-center font-mono text-[10px] sm:text-[11px] text-white bg-black/85 px-2.5 py-1.5 rounded border border-white/10">
 <span data-i18n="t_214">INSTAGRAM REEL</span>
 <span class="text-signal-red font-bold uppercase" data-i18n="t_215">ESCUCHAR AUDIO →</span>
 </div>
 </div>
 <div class="space-y-1">
-<h3 class="font-headline text-lg text-white uppercase group-hover:text-signal-red transition-colors line-clamp-1" data-i18n="t_243">
+<h3 class="font-headline text-xl sm:text-2xl text-white uppercase group-hover:text-signal-red transition-colors line-clamp-1" data-i18n="t_243">
                             NIKE WEREWOLF 🐺
                         </h3>
-<p class="font-sans text-[11px] text-text-secondary font-light leading-snug line-clamp-2" data-i18n="t_244">
+<p class="font-sans text-sm sm:text-base text-white/80 font-normal leading-relaxed line-clamp-2" data-i18n="t_244">
                             @nike Werewolf 🐺: Spot publicitario y animación de concepto deportivo/fantasía generativo.
                         </p>
 </div>
 </div>
-<div class="pt-2 border-t border-white/10 flex justify-between items-center font-mono text-[9px]">
-<span class="text-white/50 uppercase" data-i18n="t_218">FORMATO: REEL 9:16</span>
-<span class="text-signal-red font-bold uppercase group-hover:underline" data-i18n="t_219">
+<div class="pt-2 border-t border-white/10 flex justify-between items-center gap-2 flex-wrap font-mono text-[11px]">
+<span class="text-white/65 uppercase" data-i18n="t_218">FORMATO: REEL 9:16</span>
+<span class="text-signal-red font-bold uppercase group-hover:underline tracking-wide" data-i18n="t_219">
                         REPRODUCIR CON AUDIO →
                     </span>
 </div>
@@ -1717,57 +1756,56 @@ Integramos creatividad, técnica y estrategia para conseguir resultados medibles
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal-stagger relative z-10">
 <div class="glass-panel p-6 border-l-2 border-l-signal-red border-white/10 space-y-4 relative group transition-all text-center hover:translate-y-[-4px] hover:shadow-[0_10px_40px_rgba(255,31,31,0.15)]">
 <div class="flex items-center justify-center">
-<span class="font-mono text-[10px] text-signal-red tracking-widest uppercase">// 01</span>
+<span class="font-mono text-[11px] text-signal-red tracking-widest uppercase">// 01</span>
 </div>
 <h3 class="font-headline text-xl sm:text-2xl text-signal-red uppercase" data-i18n="t_met_01">Diagnóstico</h3>
 <p class="font-sans text-base sm:text-lg text-white/90 font-normal leading-relaxed text-left" data-i18n="t_met_d01">Analizamos tu marca, tu público y tu objetivo. Te decimos qué hace falta y qué no.</p>
 </div>
 <div class="glass-panel p-6 border-l-2 border-l-signal-red border-white/10 space-y-4 relative group transition-all text-center hover:translate-y-[-4px] hover:shadow-[0_10px_40px_rgba(255,31,31,0.15)]">
 <div class="flex items-center justify-center">
-<span class="font-mono text-[10px] text-signal-red tracking-widest uppercase">// 02</span>
+<span class="font-mono text-[11px] text-signal-red tracking-widest uppercase">// 02</span>
 </div>
 <h3 class="font-headline text-xl sm:text-2xl text-signal-red uppercase" data-i18n="t_met_02">Plan & Presupuesto</h3>
-<p class="font-sans t
-ext-sm text-white/85 font-normal leading-relaxed" data-i18n="t_met_d02">Un plan claro y un presupuesto cerrado en menos de 24 h.<br class="sm:hidden"/> Sin letra pequeña ni costes ocultos.</p>
+<p class="font-sans text-base sm:text-lg text-white/90 font-normal leading-relaxed text-left" data-i18n="t_met_d02">Un plan claro y un presupuesto cerrado en menos de 24 h.<br class="sm:hidden"/> Sin letra pequeña ni costes ocultos.</p>
 </div>
 <div class="glass-panel p-6 border-l-2 border-l-signal-red border-white/10 space-y-4 relative group transition-all text-center hover:translate-y-[-4px] hover:shadow-[0_10px_40px_rgba(255,31,31,0.15)]">
 <div class="flex items-center justify-center">
-<span class="font-mono text-[10px] text-signal-red tracking-widest uppercase">// 03</span>
+<span class="font-mono text-[11px] text-signal-red tracking-widest uppercase">// 03</span>
 </div>
 <h3 class="font-headline text-xl sm:text-2xl text-signal-red uppercase" data-i18n="t_met_03">Guion & Dirección</h3>
 <p class="font-sans text-base sm:text-lg text-white/90 font-normal leading-relaxed text-left" data-i18n="t_met_d03">Escribimos y dirigimos el mensaje para que se entienda en segundos y llegue a tu cliente.</p>
 </div>
 <div class="glass-panel p-6 border-l-2 border-l-signal-red border-white/10 space-y-4 relative group transition-all text-center hover:translate-y-[-4px] hover:shadow-[0_10px_40px_rgba(255,31,31,0.15)]">
 <div class="flex items-center justify-center">
-<span class="font-mono text-[10px] text-signal-red tracking-widest uppercase">// 04</span>
+<span class="font-mono text-[11px] text-signal-red tracking-widest uppercase">// 04</span>
 </div>
 <h3 class="font-headline text-xl sm:text-2xl text-signal-red uppercase" data-i18n="t_met_04">Producción</h3>
 <p class="font-sans text-base sm:text-lg text-white/90 font-normal leading-relaxed text-left" data-i18n="t_met_d04">Rodaje en tu local o en estudio con cámara, sonido e iluminación profesionales.</p>
 </div>
 <div class="glass-panel p-6 border-l-2 border-l-signal-red border-white/10 space-y-4 relative group transition-all text-center hover:translate-y-[-4px] hover:shadow-[0_10px_40px_rgba(255,31,31,0.15)]">
 <div class="flex items-center justify-center">
-<span class="font-mono text-[10px] text-signal-red tracking-widest uppercase">// 05</span>
+<span class="font-mono text-[11px] text-signal-red tracking-widest uppercase">// 05</span>
 </div>
 <h3 class="font-headline text-xl sm:text-2xl text-signal-red uppercase" data-i18n="t_met_05">Postproducción</h3>
 <p class="font-sans text-base sm:text-lg text-white/90 font-normal leading-relaxed text-left" data-i18n="t_met_d05">Montaje, color, sonido y grafismo listos para la plataforma donde se va a ver.</p>
 </div>
 <div class="glass-panel p-6 border-l-2 border-l-signal-red border-white/10 space-y-4 relative group transition-all text-center hover:translate-y-[-4px] hover:shadow-[0_10px_40px_rgba(255,31,31,0.15)]">
 <div class="flex items-center justify-center">
-<span class="font-mono text-[10px] text-signal-red tracking-widest uppercase">// 06</span>
+<span class="font-mono text-[11px] text-signal-red tracking-widest uppercase">// 06</span>
 </div>
 <h3 class="font-headline text-xl sm:text-2xl text-signal-red uppercase" data-i18n="t_met_06">IA & Optimización</h3>
 <p class="font-sans text-base sm:text-lg text-white/90 font-normal leading-relaxed text-left" data-i18n="t_met_d06">Multiplicamos tu material con IA segura y legal: versiones, catálogo y adaptaciones.</p>
 </div>
 <div class="glass-panel p-6 border-l-2 border-l-signal-red border-white/10 space-y-4 relative group transition-all text-center hover:translate-y-[-4px] hover:shadow-[0_10px_40px_rgba(255,31,31,0.15)]">
 <div class="flex items-center justify-center">
-<span class="font-mono text-[10px] text-signal-red tracking-widest uppercase">// 07</span>
+<span class="font-mono text-[11px] text-signal-red tracking-widest uppercase">// 07</span>
 </div>
 <h3 class="font-headline text-xl sm:text-2xl text-signal-red uppercase" data-i18n="t_met_07">Entrega garantizada</h3>
 <p class="font-sans text-base sm:text-lg text-white/90 font-normal leading-relaxed text-left" data-i18n="t_met_d07">Entregamos en fecha y con todos los derechos en regla. Listo para publicar.</p>
 </div>
 <div class="glass-panel p-6 border-l-2 border-l-signal-red border-white/10 space-y-4 relative group transition-all text-center hover:translate-y-[-4px] hover:shadow-[0_10px_40px_rgba(255,31,31,0.15)]">
 <div class="flex items-center justify-center">
-<span class="font-mono text-[10px] text-signal-red tracking-widest uppercase">// 08</span>
+<span class="font-mono text-[11px] text-signal-red tracking-widest uppercase">// 08</span>
 </div>
 <h3 class="font-headline text-xl sm:text-2xl text-signal-red uppercase" data-i18n="t_met_08">Soporte 24/365</h3>
 <p class="font-sans text-base sm:text-lg text-white/90 font-normal leading-relaxed text-left" data-i18n="t_met_d08">Dudas, cambios y ampliaciones respondidos en menos de 24 horas, todos los días.</p>
@@ -1789,23 +1827,23 @@ ext-sm text-white/85 font-normal leading-relaxed" data-i18n="t_met_d02">Un plan 
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" aria-hidden="true"/>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
 <div class="space-y-2">
-<label class="block text-center text-[10px] text-white/70 uppercase tracking-widest" data-i18n="t_286" for="contact-name">Nombre y Apellidos / Contacto *</label>
-<input class="text-center w-full bg-black/90 border border-white/15 focus:border-signal-red text-white p-3 font-mono text-xs outline-none transition-colors" placeholder="&gt; Nombre del solicitante..." data-i18n-ph="t_ph_name" required="" type="text" id="contact-name"/>
+<label class="block text-center text-[11px] sm:text-xs text-white/80 uppercase tracking-widest" data-i18n="t_286" for="contact-name">Nombre y Apellidos / Contacto *</label>
+<input class="text-center w-full bg-black/90 border border-white/15 focus:border-signal-red text-white p-3 font-mono text-base outline-none transition-colors min-h-[48px]" placeholder="&gt; Nombre del solicitante..." data-i18n-ph="t_ph_name" required="" type="text" id="contact-name"/>
 </div>
 <div class="space-y-2">
-<label class="block text-center text-[10px] text-white/70 uppercase tracking-widest" data-i18n="t_287" for="contact-email">Correo Electrónico Corporativo *</label>
-<input class="text-center w-full bg-black/90 border border-white/15 focus:border-signal-red text-white p-3 font-mono text-xs outline-none transition-colors" placeholder="&gt; correo@empresa.com" data-i18n-ph="t_ph_email" required="" type="email" id="contact-email"/>
+<label class="block text-center text-[11px] sm:text-xs text-white/80 uppercase tracking-widest" data-i18n="t_287" for="contact-email">Correo Electrónico Corporativo *</label>
+<input class="text-center w-full bg-black/90 border border-white/15 focus:border-signal-red text-white p-3 font-mono text-base outline-none transition-colors min-h-[48px]" placeholder="&gt; correo@empresa.com" data-i18n-ph="t_ph_email" required="" type="email" id="contact-email"/>
 </div>
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
 <div class="space-y-2">
-<label class="block text-center text-[10px] text-white/70 uppercase tracking-widest" data-i18n="t_288" for="company-name">Empresa / Organización</label>
-<input class="text-center w-full bg-black/90 border border-white/15 focus:border-signal-red text-white p-3 font-mono text-xs outline-none transition-colors" placeholder="&gt; Nombre de la firma..." data-i18n-ph="t_ph_firma" type="text" id="company-name"/>
+<label class="block text-center text-[11px] sm:text-xs text-white/80 uppercase tracking-widest" data-i18n="t_288" for="company-name">Empresa / Organización</label>
+<input class="text-center w-full bg-black/90 border border-white/15 focus:border-signal-red text-white p-3 font-mono text-base outline-none transition-colors min-h-[48px]" placeholder="&gt; Nombre de la firma..." data-i18n-ph="t_ph_firma" type="text" id="company-name"/>
 </div>
 <!-- Desplegable Ampliado de Servicios -->
 <div class="space-y-2">
-<label class="block text-center text-[10px] text-white/70 uppercase tracking-widest" data-i18n="t_289" for="service-select">Servicio / Trabajo Requerido *</label>
-<select class="text-center w-full bg-black border border-white/15 focus:border-signal-red text-white p-3 font-mono text-xs outline-none cursor-pointer" id="service-select" onchange="toggleOtherServiceInput()" required="">
+<label class="block text-center text-[11px] sm:text-xs text-white/80 uppercase tracking-widest" data-i18n="t_289" for="service-select">Servicio / Trabajo Requerido *</label>
+<select class="text-center w-full bg-black border border-white/15 focus:border-signal-red text-white p-3 font-mono text-base outline-none cursor-pointer min-h-[48px]" id="service-select" onchange="toggleOtherServiceInput()" required="">
 <option value="" disabled selected data-i18n="t_290">-- ELIGE TU SERVICIO --</option>
 <option data-i18n="t_291" value="video">Vídeo corporativo</option>
 <option data-i18n="t_opt_spots" value="spots">Spots para redes</option>
@@ -1829,20 +1867,20 @@ ext-sm text-white/85 font-normal leading-relaxed" data-i18n="t_met_d02">Un plan 
 </div>
 <!-- Campo Desplegable Dinámico cuando se elige OTROS -->
 <div class="hidden space-y-2 animate-fadeIn" id="other-service-wrap">
-<label class="block text-center text-[10px] text-signal-red uppercase tracking-widest font-bold" data-i18n="t_300" for="other-service-input">// CUÉNTANOS TU PROYECTO: OBJETIVOS Y PLAZOS</label>
-<input class="text-center w-full bg-black/90 border border-signal-red/60 focus:border-signal-red text-white p-3 font-mono text-xs outline-none" id="other-service-input" placeholder="&gt; Ejemplo: Masterización binaural para VR, instalación acústica, app móvil..." data-i18n-ph="t_ph_ejemplo" type="text"/>
+<label class="block text-center text-[11px] sm:text-xs text-signal-red uppercase tracking-widest font-bold" data-i18n="t_300" for="other-service-input">// CUÉNTANOS TU PROYECTO: OBJETIVOS Y PLAZOS</label>
+<input class="text-center w-full bg-black/90 border border-signal-red/60 focus:border-signal-red text-white p-3 font-mono text-base outline-none min-h-[48px]" id="other-service-input" placeholder="&gt; Ejemplo: Masterización binaural para VR, instalación acústica, app móvil..." data-i18n-ph="t_ph_ejemplo" type="text"/>
 </div>
 <div class="space-y-2">
-<label class="block text-center text-[10px] text-white/70 uppercase tracking-widest" data-i18n="t_301" for="project-details">Ideas, presupuesto orientativo y fechas</label>
-<textarea class="text-center w-full bg-black/90 border border-white/15 focus:border-signal-red text-white p-3 font-mono text-xs outline-none transition-colors" placeholder="&gt; Especifique el alcance, ubicación o requerimientos del encargo..." data-i18n-ph="t_ph_alcance" required="" rows="4" id="project-details"></textarea>
+<label class="block text-center text-[11px] sm:text-xs text-white/80 uppercase tracking-widest" data-i18n="t_301" for="project-details">Ideas, presupuesto orientativo y fechas</label>
+<textarea class="text-center w-full bg-black/90 border border-white/15 focus:border-signal-red text-white p-3 font-mono text-base outline-none transition-colors" placeholder="&gt; Especifique el alcance, ubicación o requerimientos del encargo..." data-i18n-ph="t_ph_alcance" required="" rows="4" id="project-details"></textarea>
 </div>
-<button class="block mx-auto w-full max-w-md bg-signal-red text-white font-headline text-xl sm:text-2xl py-4 uppercase tracking-widest hover:bg-signal-red-hover transition-all shadow-lg hover:shadow-signal-red/30" data-i18n="t_302" type="submit">
+<button class="block mx-auto w-full max-w-md bg-signal-red text-white font-headline text-xl sm:text-2xl py-4 min-h-[52px] uppercase tracking-widest hover:bg-signal-red-hover transition-all shadow-lg hover:shadow-signal-red/30" data-i18n="t_302" type="submit">
                     SOLICITAR PRESUPUESTO →
                 </button>
-<div class="hidden text-center text-terminal-green font-mono text-xs pt-2" data-i18n="t_form_ok" id="form-success">
+<div class="hidden text-center text-terminal-green font-mono text-sm pt-2" data-i18n="t_form_ok" id="form-success">
                     ✓ SOLICITUD RECIBIDA. TE RESPONDEMOS 24/365.
                 </div>
-<div class="hidden text-center text-signal-red font-mono text-xs pt-2 leading-relaxed" data-i18n="t_form_err" id="form-error">
+<div class="hidden text-center text-signal-red font-mono text-sm pt-2 leading-relaxed" data-i18n="t_form_err" id="form-error">
                     ✗ NO SE PUDO ENVIAR. ESCRÍBENOS A INFO@CHUSBZN.COM O REINTENTA.
                 </div>
 </form>
@@ -1850,7 +1888,7 @@ ext-sm text-white/85 font-normal leading-relaxed" data-i18n="t_met_d02">Un plan 
 </section>
 <!-- ═══ CINTA DE COMPLIANCE JURÍDICO ═══ -->
 <section class="py-12 border-y border-white/10 bg-surface-dim/30 scroll-mt-24" id="compliance">
-<div class="max-w-[1600px] mx-auto px-6 flex flex-wrap justify-center sm:justify-between items-center gap-6 font-mono text-[11px] text-white/50 tracking-widest uppercase">
+<div class="max-w-[1600px] mx-auto px-6 flex flex-wrap justify-center sm:justify-between items-center gap-6 font-mono text-[11px] sm:text-xs text-white/70 tracking-widest uppercase">
 <span data-i18n="t_303">PROTECCIÓN_SGAE</span>
 <span data-i18n="t_304">SOBERANÍA_AISGE</span>
 <span data-i18n="t_305">ASOCIACIÓN_AEDYP</span>
@@ -1864,46 +1902,46 @@ ext-sm text-white/85 font-normal leading-relaxed" data-i18n="t_met_d02">Un plan 
 <p class="font-mono text-xs text-signal-red tracking-widest uppercase mb-8" data-i18n="t_faq_kicker">// PREGUNTAS FRECUENTES</p>
 <div class="space-y-3">
 <details class="border border-white/10 rounded-lg bg-white/5 hover:border-signal-red transition-colors">
-<summary class="cursor-pointer p-5 flex items-center justify-between gap-4 text-white/90 font-sans font-bold">
+<summary class="cursor-pointer p-5 sm:p-6 flex items-center justify-between gap-4 text-white font-sans font-bold text-base sm:text-lg">
 <span data-i18n="t_faq_q1">¿Qué servicios ofrece CHUS BZN?</span>
 <span class="faq-ico text-signal-red text-xl">+</span>
 </summary>
-<div class="px-5 font-sans text-sm text-white/70 font-light" style="padding-bottom:1.25rem"><p data-i18n="t_faq_a1">Producción de vídeo (corporativo, spots, videoclips), directos y streaming, podcast y videopodcast, sonido e identidad sonora, postproducción con IA, webs y campañas, eventos, formación y consultoría audiovisual, además de implantación de IA para PYMES y agencias.</p></div>
+<div class="px-5 sm:px-6 font-sans text-base text-white/85 font-normal leading-relaxed" style="padding-bottom:1.25rem"><p data-i18n="t_faq_a1">Producción de vídeo (corporativo, spots, videoclips), directos y streaming, podcast y videopodcast, sonido e identidad sonora, postproducción con IA, webs y campañas, eventos, formación y consultoría audiovisual, además de implantación de IA para PYMES y agencias.</p></div>
 </details>
 <details class="border border-white/10 rounded-lg bg-white/5 hover:border-signal-red transition-colors">
-<summary class="cursor-pointer p-5 flex items-center justify-between gap-4 text-white/90 font-sans font-bold">
+<summary class="cursor-pointer p-5 sm:p-6 flex items-center justify-between gap-4 text-white font-sans font-bold text-base sm:text-lg">
 <span data-i18n="t_faq_q2">¿Trabajáis con PYMES y agencias?</span>
 <span class="faq-ico text-signal-red text-xl">+</span>
 </summary>
-<div class="px-5 font-sans text-sm text-white/70 font-light" style="padding-bottom:1.25rem"><p data-i18n="t_faq_a2">Sí. Trabajamos con PYMES, profesionales y agencias que necesitan producción audiovisual y tecnología, con más de 30 años de experiencia.</p></div>
+<div class="px-5 sm:px-6 font-sans text-base text-white/85 font-normal leading-relaxed" style="padding-bottom:1.25rem"><p data-i18n="t_faq_a2">Sí. Trabajamos con PYMES, profesionales y agencias que necesitan producción audiovisual y tecnología, con más de 30 años de experiencia.</p></div>
 </details>
 <details class="border border-white/10 rounded-lg bg-white/5 hover:border-signal-red transition-colors">
-<summary class="cursor-pointer p-5 flex items-center justify-between gap-4 text-white/90 font-sans font-bold">
+<summary class="cursor-pointer p-5 sm:p-6 flex items-center justify-between gap-4 text-white font-sans font-bold text-base sm:text-lg">
 <span data-i18n="t_faq_q3">¿Cuánto tarda un presupuesto?</span>
 <span class="faq-ico text-signal-red text-xl">+</span>
 </summary>
-<div class="px-5 font-sans text-sm text-white/70 font-light" style="padding-bottom:1.25rem"><p data-i18n="t_faq_a3">Respondemos en menos de 24 horas, los 365 días del año. Puedes pedirlo desde el formulario de la web o escribiendo a info@chusbzn.com.</p></div>
+<div class="px-5 sm:px-6 font-sans text-base text-white/85 font-normal leading-relaxed" style="padding-bottom:1.25rem"><p data-i18n="t_faq_a3">Respondemos en menos de 24 horas, los 365 días del año. Puedes pedirlo desde el formulario de la web o escribiendo a info@chusbzn.com.</p></div>
 </details>
 <details class="border border-white/10 rounded-lg bg-white/5 hover:border-signal-red transition-colors">
-<summary class="cursor-pointer p-5 flex items-center justify-between gap-4 text-white/90 font-sans font-bold">
+<summary class="cursor-pointer p-5 sm:p-6 flex items-center justify-between gap-4 text-white font-sans font-bold text-base sm:text-lg">
 <span data-i18n="t_faq_q4">¿Ofrecéis algún descuento?</span>
 <span class="faq-ico text-signal-red text-xl">+</span>
 </summary>
-<div class="px-5 font-sans text-sm text-white/70 font-light" style="padding-bottom:1.25rem"><p data-i18n="t_faq_a4">Sí. Hay un 15% de descuento de lanzamiento si solicitas presupuesto a través de la web.</p></div>
+<div class="px-5 sm:px-6 font-sans text-base text-white/85 font-normal leading-relaxed" style="padding-bottom:1.25rem"><p data-i18n="t_faq_a4">Sí. Hay un 15% de descuento de lanzamiento si solicitas presupuesto a través de la web.</p></div>
 </details>
 <details class="border border-white/10 rounded-lg bg-white/5 hover:border-signal-red transition-colors">
-<summary class="cursor-pointer p-5 flex items-center justify-between gap-4 text-white/90 font-sans font-bold">
+<summary class="cursor-pointer p-5 sm:p-6 flex items-center justify-between gap-4 text-white font-sans font-bold text-base sm:text-lg">
 <span data-i18n="t_faq_q5">¿Trabajáis fuera de Barcelona?</span>
 <span class="faq-ico text-signal-red text-xl">+</span>
 </summary>
-<div class="px-5 font-sans text-sm text-white/70 font-light" style="padding-bottom:1.25rem"><p data-i18n="t_faq_a5">Trabajamos desde Barcelona y prestamos servicio en toda España y la Unión Europea, tanto presencial como en remoto.</p></div>
+<div class="px-5 sm:px-6 font-sans text-base text-white/85 font-normal leading-relaxed" style="padding-bottom:1.25rem"><p data-i18n="t_faq_a5">Trabajamos desde Barcelona y prestamos servicio en toda España y la Unión Europea, tanto presencial como en remoto.</p></div>
 </details>
 <details class="border border-white/10 rounded-lg bg-white/5 hover:border-signal-red transition-colors">
-<summary class="cursor-pointer p-5 flex items-center justify-between gap-4 text-white/90 font-sans font-bold">
+<summary class="cursor-pointer p-5 sm:p-6 flex items-center justify-between gap-4 text-white font-sans font-bold text-base sm:text-lg">
 <span data-i18n="t_faq_q6">¿Usáis inteligencia artificial y cumplís la normativa?</span>
 <span class="faq-ico text-signal-red text-xl">+</span>
 </summary>
-<div class="px-5 font-sans text-sm text-white/70 font-light" style="padding-bottom:1.25rem"><p data-i18n="t_faq_a6">Sí. Incorporamos IA en postproducción e implantación de procesos, con cumplimiento del EU AI Act y de las entidades de gestión SGAE, AISGE, AEDYP y AIE.</p></div>
+<div class="px-5 sm:px-6 font-sans text-base text-white/85 font-normal leading-relaxed" style="padding-bottom:1.25rem"><p data-i18n="t_faq_a6">Sí. Incorporamos IA en postproducción e implantación de procesos, con cumplimiento del EU AI Act y de las entidades de gestión SGAE, AISGE, AEDYP y AIE.</p></div>
 </details>
 </div>
 </section>
@@ -1914,7 +1952,7 @@ ext-sm text-white/85 font-normal leading-relaxed" data-i18n="t_met_d02">Un plan 
 <div class="max-w-[1600px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 mb-12">
 <div class="md:col-span-5 space-y-4">
 <a class="inline-block group" href="#top">
-<img alt="CHUS BZN Logo Oficial" class="h-14 w-auto object-contain border border-white/20 p-1 rounded group-hover:border-signal-red transition-all" loading="lazy" src="assets/logo.jpg"/>
+<img alt="CHUS BZN Logo Oficial" class="h-14 w-auto object-contain border border-white/20 p-1 rounded group-hover:border-signal-red transition-all" loading="lazy" src="assets/logo.jpg" width="192" height="192" decoding="async"/>
 </a>
 <p class="font-sans text-xs sm:text-sm text-white/95 max-w-sm font-light text-left" data-i18n="t_308">
                 CHUS BZN es un estudio de proyectos audiovisuales en Barcelona: sonido, vídeo, streaming e inteligencia artificial para PYMES, profesionales y marcas que quieren comunicar como las grandes empresas.
@@ -1924,40 +1962,40 @@ ext-sm text-white/85 font-normal leading-relaxed" data-i18n="t_met_d02">Un plan 
 <span class="text-signal-red uppercase tracking-widest font-bold block mb-2" data-i18n="t_309">// CANALES & PLATAFORMAS OFICIALES</span>
 <div class="flex items-center gap-3">
 <svg class="w-4 h-4 text-signal-red" fill="currentColor" viewbox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"></path></svg>
-<a class="text-white/90 hover:text-signal-red transition-colors text-xs sm:text-sm" data-i18n="t_310" href="mailto:info@chusbzn.com">info@chusbzn.com</a>
+<a class="text-white/90 hover:text-signal-red transition-colors text-sm sm:text-base" data-i18n="t_310" href="mailto:info@chusbzn.com">info@chusbzn.com</a>
 </div>
 <div class="flex items-center gap-3">
 <svg class="w-4 h-4 text-signal-red" fill="currentColor" viewbox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
-<a class="text-white/90 hover:text-signal-red transition-colors text-xs sm:text-sm" data-i18n="t_311" href="https://www.youtube.com/@chus_bzn" rel="noopener" target="_blank">Canal Oficial YouTube</a>
+<a class="text-white/90 hover:text-signal-red transition-colors text-sm sm:text-base" data-i18n="t_311" href="https://www.youtube.com/@chus_bzn" rel="noopener" target="_blank">Canal Oficial YouTube</a>
 </div>
 <div class="flex items-center gap-3">
 <svg class="w-4 h-4 text-signal-red" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
-<a class="text-white/90 hover:text-signal-red transition-colors text-xs sm:text-sm" data-i18n="t_312" href="https://www.instagram.com/chus_bzn" rel="noopener" target="_blank">Instagram Reels & Lab</a>
+<a class="text-white/90 hover:text-signal-red transition-colors text-sm sm:text-base" data-i18n="t_312" href="https://www.instagram.com/chus_bzn" rel="noopener" target="_blank">Instagram Reels & Lab</a>
 </div>
 <div class="flex items-center gap-3">
 <svg class="w-4 h-4 text-signal-red" fill="currentColor" viewbox="0 0 24 24"><path d="M12 0C5.376 0 0 5.376 0 12s5.376 12 12 12 12-5.376 12-12S18.624 0 12 0zm5.521 17.341c-.217.357-.681.469-1.038.252-2.846-1.74-6.429-2.133-10.65-1.167-.406.094-.813-.162-.906-.568-.094-.406.162-.813.568-.906 4.624-1.056 8.583-.604 11.774 1.348.357.217.469.681.252 1.041zm1.474-3.272c-.273.444-.852.585-1.296.313-3.257-2.002-8.223-2.584-12.077-1.414-.504.153-1.033-.133-1.186-.637-.153-.504.133-1.033.637-1.186 4.409-1.338 9.873-.692 13.609 1.628.444.273.585.852.313 1.296zm.127-3.411c-3.906-2.319-10.354-2.533-14.108-1.393-.6.182-1.237-.162-1.419-.762-.182-.6.162-1.237.762-1.419 4.312-1.309 11.433-1.055 15.93 1.614.54.32.718 1.02.398 1.56-.32.54-1.02.718-1.563.399z"></path></svg>
-<a class="text-white/90 hover:text-signal-red transition-colors text-xs sm:text-sm" data-i18n="t_313" href="https://open.spotify.com/intl-es/artist/0n4agjgaicmPmX8xXXADHL?si=BT-gHD11TIGBOuNvRn8hkA" rel="noopener" target="_blank">Spotify Perfil Artista</a>
+<a class="text-white/90 hover:text-signal-red transition-colors text-sm sm:text-base" data-i18n="t_313" href="https://open.spotify.com/intl-es/artist/0n4agjgaicmPmX8xXXADHL?si=BT-gHD11TIGBOuNvRn8hkA" rel="noopener" target="_blank">Spotify Perfil Artista</a>
 </div>
 <div class="flex items-center gap-3">
 <svg class="w-5 h-4 text-signal-red" fill="currentColor" viewbox="0 0 24 24"><path d="M1.175 12.225c-.05 0-.096.038-.104.092L.008 18.72c-.008.06.034.112.094.112h1.177c.056 0 .103-.045.103-.103l.094-6.41c.008-.057-.038-.104-.094-.104H1.175zm2.095-1.472c-.056 0-.103.045-.103.103l-.297 7.76c-.008.057.038.104.094.104h1.186c.056 0 .103-.045.103-.103l.297-7.76c.008-.057-.038-.104-.094-.104H3.27zm2.112-1.074c-.056 0-.103.045-.103.103l-.224 8.835c-.008.057.038.104.094.104h1.186c.056 0 .103-.045.103-.103l.224-8.835c.008-.057-.038-.104-.094-.104H5.382zm2.112-1.127c-.056 0-.103.045-.103.103l-.15 9.96c-.008.057.038.104.094.104h1.186c.056 0 .103-.045.103-.103l.15-9.96c.008-.057-.038-.104-.094-.104H7.494zm2.112-.66c-.056 0-.103.045-.103.103l-.078 10.62c0 .057.046.103.103.103h1.186c.056 0 .103-.045.103-.103l.078-10.62c0-.057-.046-.103-.103-.103H9.606zm13.197 3.513c-.58 0-1.136.143-1.626.398C20.73 9.4 18.57 7.5 16.02 7.5c-.53 0-1.04.08-1.52.23-.27-2.14-2.1-3.8-4.32-3.8-.18 0-.35.01-.52.03-.06.01-.1.06-.1.12l.06 14.65c0 .06.05.1.1.1h13.17c1.7 0 3.09-1.38 3.09-3.09 0-1.7-1.38-3.09-3.09-3.09z"></path></svg>
-<a class="text-white/90 hover:text-signal-red transition-colors text-xs sm:text-sm" data-i18n="t_314" href="https://on.soundcloud.com/bOLh2noHDB770HITNj" rel="noopener" target="_blank">SoundCloud Archive Oficial</a>
+<a class="text-white/90 hover:text-signal-red transition-colors text-sm sm:text-base" data-i18n="t_314" href="https://on.soundcloud.com/bOLh2noHDB770HITNj" rel="noopener" target="_blank">SoundCloud Archive Oficial</a>
 </div>
 <div class="flex items-center gap-3">
 <svg class="w-4 h-4 text-signal-red" fill="currentColor" viewbox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.7a1.63 1.63 0 1 0 1.63 1.63A1.63 1.63 0 0 0 7.86 6.7z"></path></svg>
-<a class="text-white/90 hover:text-signal-red transition-colors text-xs sm:text-sm" data-i18n="t_315" href="https://www.linkedin.com/in/chusbzn" rel="noopener" target="_blank">LinkedIn Perfil Oficial</a>
+<a class="text-white/90 hover:text-signal-red transition-colors text-sm sm:text-base" data-i18n="t_315" href="https://www.linkedin.com/in/chusbzn" rel="noopener" target="_blank">LinkedIn Perfil Oficial</a>
 </div>
 <div class="flex items-center gap-3">
 <svg class="w-4 h-4 text-signal-red" fill="currentColor" viewbox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
-<a class="text-white/90 hover:text-signal-red transition-colors text-xs sm:text-sm" data-i18n="t_355" href="https://www.tiktok.com/@chusbzn" rel="noopener" target="_blank">TikTok Canal Oficial</a>
+<a class="text-white/90 hover:text-signal-red transition-colors text-sm sm:text-base" data-i18n="t_355" href="https://www.tiktok.com/@chusbzn" rel="noopener" target="_blank">TikTok Canal Oficial</a>
 </div>
 <div class="flex items-center gap-3">
 <svg class="w-4 h-4 text-signal-red" fill="currentColor" viewbox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path></svg>
-<a class="text-white/90 hover:text-signal-red transition-colors text-xs sm:text-sm" data-i18n="t_316" href="https://github.com/produktes-code" rel="noopener" target="_blank">GitHub Pool Repositories</a>
+<a class="text-white/90 hover:text-signal-red transition-colors text-sm sm:text-base" data-i18n="t_316" href="https://github.com/produktes-code" rel="noopener" target="_blank">GitHub Pool Repositories</a>
 </div>
 </div>
 
 </div>
-<div class="max-w-[1600px] mx-auto pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center font-mono text-[10px] text-white/65 tracking-widest uppercase gap-4">
+<div class="max-w-[1600px] mx-auto pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center font-mono text-[11px] sm:text-xs text-white/70 tracking-widest uppercase gap-4">
 <div data-i18n="t_copyright">© 2026 CHUS BZN // TODOS LOS DERECHOS RESERVADOS</div>
 <a class="text-white/65 hover:text-signal-red transition-colors" href="privacidad.html">PRIVACIDAD Y COOKIES</a>
 <div data-i18n="t_footer_status">BARCELONA // SYS_STATUS: ONLINE</div>
@@ -1965,42 +2003,42 @@ ext-sm text-white/85 font-normal leading-relaxed" data-i18n="t_met_d02">Un plan 
 </footer>
 <!-- ═══ MODALES EXPLICATIVOS DE SERVICIO ═══ -->
 <div class="modal-backdrop" id="service-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc" onclick="closeServiceModal(event)">
-<div class="glass-panel p-6 sm:p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-signal-red/40 relative space-y-6" onclick="event.stopPropagation()">
-<button type="button" class="absolute top-4 right-4 text-white/60 hover:text-signal-red font-mono text-xl" aria-label="Cerrar" data-i18n-aria="t_aria_close" onclick="closeServiceModal()">×</button>
-<span class="font-mono text-xs text-signal-red tracking-widest uppercase" data-i18n="t_321" id="modal-code">// DOSSIER TÉCNICO</span>
-<h3 class="font-headline text-3xl text-white uppercase" id="modal-title">---</h3>
-<p class="font-sans text-lg sm:text-xl text-white/90 font-normal leading-relaxed" id="modal-desc">---</p>
-<div class="space-y-3 font-mono text-xs text-white/90 border-t border-white/10 pt-4" id="modal-specs">---</div>
+<div class="glass-panel p-6 sm:p-10 max-w-3xl w-full max-h-[90vh] overflow-y-auto border border-signal-red/50 relative space-y-6 shadow-2xl" onclick="event.stopPropagation()">
+<button type="button" class="absolute top-4 right-4 text-white/80 hover:text-signal-red font-mono text-2xl w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-black/70 border border-white/20 hover:border-signal-red/60 transition-colors" aria-label="Cerrar" data-i18n-aria="t_aria_close" onclick="closeServiceModal()">×</button>
+<span class="font-mono text-xs sm:text-sm text-signal-red tracking-widest uppercase" data-i18n="t_321" id="modal-code">// DOSSIER TÉCNICO</span>
+<h3 class="font-headline text-3xl sm:text-4xl text-white uppercase leading-tight pr-10" id="modal-title">---</h3>
+<p class="font-sans text-base sm:text-xl text-white/90 font-normal leading-relaxed" id="modal-desc">---</p>
+<div class="space-y-3 font-mono text-sm sm:text-base text-white/90 border-t border-white/10 pt-5" id="modal-specs">---</div>
 <div class="pt-4 flex justify-end">
-<a class="bg-signal-red text-white font-mono text-xs px-6 py-3 uppercase tracking-widest hover:bg-signal-red-hover" data-i18n="t_322" href="#presupuesto" onclick="closeServiceModal()">SOLICITAR ESTE SERVICIO</a>
+<a class="bg-signal-red text-white font-mono text-xs sm:text-sm px-6 py-3 min-h-[44px] inline-flex items-center uppercase tracking-widest hover:bg-signal-red-hover transition-colors" data-i18n="t_322" href="#presupuesto" onclick="closeServiceModal()">SOLICITAR ESTE SERVICIO</a>
 </div>
 </div>
 </div>
 <!-- ═══ REPRODUCTOR MODAL LIGHTBOX DE VÍDEO CON AUDIO COMPLETO (BASADO EN DATOS) ═══ -->
 <div class="modal-backdrop" id="video-modal">
-<div class="glass-panel p-4 sm:p-6 max-w-4xl w-full max-h-[92vh] overflow-y-auto border border-signal-red/50 relative space-y-4 shadow-2xl" onclick="event.stopPropagation()">
+<div class="glass-panel p-4 sm:p-8 max-w-5xl w-full max-h-[92vh] overflow-y-auto border border-signal-red/50 relative space-y-4 shadow-2xl" onclick="event.stopPropagation()">
 <!-- Botón de Cerrar Modal -->
-<button type="button" class="absolute top-3 right-3 text-white hover:text-signal-red font-mono text-2xl z-50 w-12 h-12 bg-black/90 rounded-full flex items-center justify-center border border-white/40 transition-all cursor-pointer shadow-2xl" id="close-modal" aria-label="Cerrar modal" data-i18n-aria="t_aria_modal">×</button>
+<button type="button" class="absolute top-3 right-3 text-white hover:text-signal-red font-mono text-2xl z-50 w-11 h-11 min-w-[44px] min-h-[44px] bg-black/90 rounded-full flex items-center justify-center border border-white/40 hover:border-signal-red/60 transition-all cursor-pointer shadow-2xl" id="close-modal" aria-label="Cerrar modal" data-i18n-aria="t_aria_modal">×</button>
 <!-- Cabecera de la Producción -->
-<div class="space-y-1">
-<span class="font-mono text-xs text-signal-red tracking-widest uppercase" data-i18n="t_323" id="vmodal-badge">// REPRODUCTOR VIVO CON AUDIO</span>
-<h3 class="font-headline text-2xl sm:text-3xl text-white uppercase tracking-tight" id="vmodal-title">---</h3>
+<div class="space-y-1 pr-12">
+<span class="font-mono text-xs sm:text-sm text-signal-red tracking-widest uppercase" data-i18n="t_323" id="vmodal-badge">// REPRODUCTOR VIVO CON AUDIO</span>
+<h3 class="font-headline text-2xl sm:text-4xl text-white uppercase tracking-tight leading-tight" id="vmodal-title">---</h3>
 </div>
 <!-- Contenedor donde se inyectará el reproductor dinámicamente -->
-<div class="relative w-full bg-black border border-white/20 rounded overflow-hidden shadow-2xl flex items-center justify-center transition-all duration-300 min-h-[220px]" id="modal-content">
+<div class="relative w-full bg-black border border-white/20 rounded overflow-hidden shadow-2xl flex items-center justify-center transition-all duration-300 min-h-[220px] sm:min-h-[320px]" id="modal-content">
 <!-- Inyección de iFrame o HTML5 Video -->
 </div>
 <!-- Descripción & Botón a la Fuente Oficial -->
-<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pt-2 border-t border-white/10 font-mono text-xs">
-<p class="font-sans text-base sm:text-lg text-white/90 font-normal max-w-xl" id="vmodal-desc">---</p>
-<a class="bg-signal-red hover:bg-white text-white hover:text-signal-red font-mono text-xs px-5 py-2.5 uppercase tracking-wider font-bold transition-all whitespace-nowrap shadow-lg" data-i18n="t_324" href="#" id="vmodal-link" rel="noopener" target="_blank">
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pt-3 border-t border-white/10 font-mono text-xs">
+<p class="font-sans text-base sm:text-lg text-white/90 font-normal max-w-2xl leading-relaxed" id="vmodal-desc">---</p>
+<a class="bg-signal-red hover:bg-white text-white hover:text-signal-red font-mono text-xs sm:text-sm px-6 py-3 min-h-[44px] inline-flex items-center uppercase tracking-wider font-bold transition-all sm:whitespace-nowrap shadow-lg" data-i18n="t_324" href="#" id="vmodal-link" rel="noopener" target="_blank">
                 ABRIR EN FUENTE ORIGINAL →
             </a>
 </div>
 </div>
 </div>
 <!-- ═══ INTERACTIVE LIVE TERMINAL FLOATING ═══ -->
-<div class="fixed bottom-6 right-6 bg-black/90 border border-white/15 p-3 font-mono text-[10px] text-terminal-green z-50 shadow-2xl hidden md:block" id="live-terminal">
+<div class="fixed bottom-6 right-6 bg-black/90 border border-white/15 p-3 font-mono text-[11px] text-terminal-green z-50 shadow-2xl hidden md:block" id="live-terminal">
 <span data-i18n="t_325" id="terminal-msg">[ SYS_LOG: VÍNCULO_BROADCAST_ESTABLECIDO ]</span>
 <span class="animate-pulse">_</span>
 </div>
@@ -3037,111 +3075,37 @@ ext-sm text-white/85 font-normal leading-relaxed" data-i18n="t_met_d02">Un plan 
         // Se mantiene fija dentro de su contenedor para no romper la legibilidad.
     })();
 
-    // Spot promocional: silenciar / activar audio (etiqueta+icono derivados del estado real)
+    // Spot promocional: silenciar / activar audio (etiqueta+icono SVG derivados del estado real)
     (function() {
         const v = document.getElementById('hero-spot');
         const s = document.getElementById('hero-spot-toggle');
-        const sl = document.getElementById('hero-spot-toggle-label');
-        const ic = s ? s.querySelector('span[aria-hidden="true"]') : null;
+        const mutedSVG = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>';
+        const soundSVG = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>';
         if (v && s) {
             const t = function(k, fb) {
                 try {
                     const lang = localStorage.getItem('site_lang') || 'es';
-                    return (typeof translations !== 'undefined' && translations[lang] && translations[lang][k])
-                        || (typeof translations !== 'undefined' && translations.es && translations.es[k]) || fb;
-                } catch (e) { return fb; }
+                    const T = (typeof translations !== 'undefined') ? translations : null;
+                    if (T && T[lang] && T[lang][k]) return T[lang][k];
+                    if (T && T.es && T.es[k]) return T.es[k];
+                } catch (_) {}
+                return fb;
             };
-            const paint = function() {
-                if (sl) sl.textContent = v.muted ? t('t_hero_sound_on', 'ACTIVAR SONIDO') : t('t_hero_sound_off', 'SILENCIAR');
-                if (ic) ic.textContent = v.muted ? '\uD83D\uDD07' : '\uD83D\uDD0A';
-                s.setAttribute('aria-pressed', v.muted ? 'false' : 'true');
+            const sync = function () {
+                const muted = !!v.muted;
+                s.innerHTML = (muted ? mutedSVG : soundSVG) + '<span>' + (muted ? t('t_hero_sound_on', 'ACTIVAR SONIDO') : t('t_hero_sound_off', 'SILENCIAR')) + '</span>';
+                s.setAttribute('aria-pressed', String(!muted));
+                s.setAttribute('aria-label', muted ? t('t_hero_sound_on', 'ACTIVAR SONIDO') : t('t_hero_sound_off', 'SILENCIAR'));
             };
-            paint();
-            window.addEventListener('site_lang_changed', paint);
+            sync();
+            document.addEventListener('languageChanged', sync);
             s.addEventListener('click', function() {
-                if (v.muted) {
-                    v.muted = false;
-                    const pr = v.play();
-                    if (pr && pr.catch) pr.catch(function() { v.muted = true; });
-                } else {
-                    v.muted = true;
-                }
-                paint();
+                v.muted = !v.muted;
+                if (!v.muted) { const p = v.play(); if (p && p.catch) p.catch(function(){}); }
+                sync();
             });
         }
     })();
-
-    // ═══ HERO: reproducir solo cuando esta a la vista ═══
-    // El hero es un 1080p de 12,7 MB. Si sigue decodificando mientras el usuario
-    // hace scroll por el showcase (que ya reproduce un preview), hay dos
-    // decodificadores activos a la vez y el scroll pierde fluidez en equipos
-    // modestos. No cambia el archivo, el peso ni la resolucion: solo CUANDO se
-    // reproduce. Al volver arriba se reanuda al instante (ya esta en memoria).
-    (function() {
-        var hero = document.getElementById('hero-spot');
-        if (!hero) return;
-        var sync = function() {
-            var r = hero.getBoundingClientRect();
-            var shown = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
-            var enough = shown > Math.min(r.height, window.innerHeight) * 0.15;
-            window.__heroVisible = enough && !document.hidden;
-            if (window.__heroVisible) {
-                if (hero.paused) { var p = hero.play(); if (p && p.catch) p.catch(function () {}); }
-            } else if (!hero.paused) {
-                try { hero.pause(); } catch (e) {}
-            }
-        };
-        window.__heroSync = sync;
-        var ticking = false;
-        var onScroll = function() {
-            if (ticking) return;
-            ticking = true;
-            requestAnimationFrame(function () { ticking = false; sync(); });
-        };
-        ['scroll', 'resize', 'orientationchange'].forEach(function (ev) {
-            window.addEventListener(ev, onScroll, { passive: true });
-        });
-        document.addEventListener('visibilitychange', sync);
-        if ('IntersectionObserver' in window) {
-            new IntersectionObserver(sync, { threshold: [0, 0.15, 0.5, 1] }).observe(hero);
-        }
-        sync();
-    })();
-
-    // ═══ AUTOPLAY DEFENSIVO (iPhone) + PAUSA EN SEGUNDO PLANO ═══
-    // El atributo autoplay puede ignorarse (iOS en modo de bajo consumo, o al
-    // cargar la pestaña en segundo plano). Reintentamos reproducir el hero en el
-    // primer gesto del usuario y al volver a primer plano; si el navegador lo
-    // bloquea, el catch deja el póster sin romper nada.
-    (function() {
-        var hero = document.getElementById('hero-spot');
-        if (!hero) return;
-        var playHero = function() {
-            if (typeof window.__heroSync === 'function') { window.__heroSync(); } else if (hero.paused) { var p = hero.play(); if (p && p.catch) p.catch(function() {}); }
-        };
-        // No arrancamos en carga: el vídeo compite con el LCP y consume datos.
-        // El arranque diferido (idle) decide más abajo; aquí solo respondemos a gestos.
-        ['touchstart', 'touchend', 'pointerdown', 'click', 'keydown'].forEach(function(ev) {
-            document.addEventListener(ev, playHero, { passive: true });
-        });
-    })();
-
-    // Al pasar a segundo plano: congelar animaciones CSS y pausar vídeos (batería).
-    // Al volver: reanudar el hero y recalcular el preview centrado.
-    document.addEventListener('visibilitychange', function() {
-        document.documentElement.classList.toggle('page-hidden', document.hidden);
-        if (document.hidden) {
-            document.querySelectorAll('video').forEach(function(v) { try { v.pause(); } catch (e) {} });
-        } else {
-            if (typeof window.__heroSync === 'function') {
-                window.__heroSync();
-            } else {
-                var h = document.getElementById('hero-spot');
-                if (h && h.paused) { var p = h.play(); if (p && p.catch) p.catch(function() {}); }
-            }
-            if (typeof window.__updatePreviews === 'function') window.__updatePreviews();
-        }
-    });
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "29b57efebf1a405ea3ded4a60a1d834d"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- Arranque diferido del video hero: no compite con el LCP -->
