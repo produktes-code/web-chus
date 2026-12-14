@@ -1106,12 +1106,28 @@
     }
     
 
-    /* ═══ FLUIDEZ 60FPS: aislamiento GPU de vídeo hero y marquesinas ═══ */
+    /* ═══ FLUIDEZ 60FPS: aislamiento GPU de vídeo hero y marquesinas sin salto ═══ */
     .marquee-container { contain: layout paint style; }
-    .marquee-track { animation-duration: 30s !important; }
+    .marquee-track { padding-right: 2rem; animation: marquee-scroll 22s linear infinite !important; }
+    .marquee-container + .marquee-container .marquee-track { animation-duration: 18s !important; }
     .marquee-track--back { display: none !important; }
     .marquee-container.is-offscreen .marquee-track { animation-play-state: paused !important; }
     #hero-spot { transform: translateZ(0); }
+    /* Micro-pulso suave en iconos y Ver servicio (compatible incluso si el SO activa Reducir movimiento) */
+    @media (prefers-reduced-motion: reduce) {
+        .animated-icon, .icon-float-glow {
+            animation: icon-soft-pulse 3.6s ease-in-out infinite alternate !important;
+            transform: none !important;
+        }
+        .servicio-link {
+            animation: servicioBlink 2.2s ease-in-out infinite !important;
+        }
+        .marquee-track { animation-duration: 28s !important; }
+    }
+    @keyframes icon-soft-pulse {
+        0%   { opacity: 0.68; }
+        100% { opacity: 1; }
+    }
 </style>
 <link rel="stylesheet" href="../css/mobile-nav.css"/>
 </head>
@@ -1209,7 +1225,6 @@
 <span aria-hidden="true">🔇</span><span id="hero-spot-toggle-label">ACTIVAR SONIDO</span>
 </button>
 <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-20" style="background:linear-gradient(to top,rgba(6,6,11,0.88) 0%,rgba(6,6,11,0.28) 55%,transparent 100%);z-index:12"></div>
-<div aria-hidden="true" class="pointer-events-none absolute top-3 left-3 hidden sm:inline-flex items-center gap-2 rounded-full bg-black/65 border border-white/15 px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest text-white/80" style="z-index:15"><span class="w-1.5 h-1.5 rounded-full bg-signal-red"></span>SHOWREEL · HD 1080P</div>
 <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-white/15" style="z-index:18"><div id="hero-spot-progress" style="height:100%;width:100%;background:#FF1F1F;transform-origin:left center;transform:scaleX(0);will-change:transform"></div></div>
 </div>
 <div class="relative z-10 flex flex-col items-center text-center w-full px-6 sm:px-10" style="max-width:1180px;margin:0 auto">
@@ -3064,21 +3079,28 @@
         }
     });
 </script>
-<!-- Arranque diferido del video hero (1080p desktop / 720p Retina movil / 540p red lenta) + barra de progreso GPU -->
+<!-- Arranque diferido del video hero (1080p desktop >4 cores / 720p portatil & movil / 540p red lenta) + pausa fuera de pantalla -->
 <script>
 window.addEventListener('load',function(){
   var v=document.getElementById('hero-spot'); if(!v) return;
   var c=navigator.connection||{};
   var slow=c.saveData||/(^|-)2g$/.test(c.effectiveType||'')||/(^|-)3g$/.test(c.effectiveType||'');
-  var small=window.innerWidth<768;
+  var lowSpec=(navigator.hardwareConcurrency && navigator.hardwareConcurrency<=4);
+  var smallOrCompact=window.innerWidth<=1366;
   if(slow){ v.src='/assets/proxy/presentacion_540_revenges.mp4'; }
-  else if(small){ v.src='/assets/proxy/presentacion_720_revenges.mp4'; }
-
+  else if(smallOrCompact || lowSpec){ v.src='/assets/proxy/presentacion_720_revenges.mp4'; }
+  else { v.src='/assets/proxy/presentacion_revenges.mp4'; }
   if('IntersectionObserver' in window){
     var mIO=new IntersectionObserver(function(es){
       es.forEach(function(e){ e.target.classList.toggle('is-offscreen', !e.isIntersecting); });
-    },{rootMargin:'100px'});
+    },{rootMargin:'120px'});
     document.querySelectorAll('.marquee-container').forEach(function(m){ mIO.observe(m); });
+    var hIO=new IntersectionObserver(function(es){
+      var vis=es[0].isIntersecting;
+      if(!vis){ try{v.pause();}catch(_){} }
+      else if(v.src){ v.play().catch(function(){}); }
+    },{threshold:0.15});
+    hIO.observe(v);
   }
   var bar=document.getElementById('hero-spot-progress');
   if(bar){
@@ -3087,10 +3109,11 @@ window.addEventListener('load',function(){
     },{passive:true});
   }
   var go=function(){
+    v.preload='auto';
     if(typeof window.__heroSync === 'function'){ window.__heroSync(); return; }
     v.play().catch(function(){});
   };
-  if('requestIdleCallback' in window){ requestIdleCallback(go,{timeout:2500}); } else { setTimeout(go,1200); }
+  if('requestIdleCallback' in window){ requestIdleCallback(go,{timeout:1800}); } else { setTimeout(go,800); }
 });
 </script>
 <!-- Cloudflare Web Analytics --><script data-cf-beacon='{"token": "29b57efebf1a405ea3ded4a60a1d834d"}' src="https://static.cloudflareinsights.com/beacon.min.js" type="module"></script><!-- End Cloudflare Web Analytics -->
