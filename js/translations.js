@@ -11,10 +11,12 @@
 (function () {
     var SUPPORTED = ['es', 'ca', 'en', 'it', 'de', 'ru', 'ja', 'uk', 'zh-CN', 'ar'];
     var DEFAULT = 'es';
+    var docLang = (document.documentElement && document.documentElement.lang || '').trim();
+    var fallback = (SUPPORTED.indexOf(docLang) !== -1) ? docLang : DEFAULT;
 
-    var lang = DEFAULT;
-    try { lang = localStorage.getItem('site_lang') || DEFAULT; } catch (e) {}
-    if (SUPPORTED.indexOf(lang) === -1) lang = DEFAULT;
+    var lang = fallback;
+    try { lang = localStorage.getItem('site_lang') || fallback; } catch (e) {}
+    if (SUPPORTED.indexOf(lang) === -1) lang = fallback;
 
     // El español siempre va primero (respaldo de claves ausentes).
     var langs = (lang === DEFAULT) ? [DEFAULT] : [DEFAULT, lang];

@@ -35,14 +35,18 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
     }
 
-    // Default language MUST BE SPANISH ('es')
+    // Default language: respect static <html lang> on /ca/ and /en/, fallback to Spanish ('es')
     const defaultLang = 'es';
-    let currentLang = localStorage.getItem('site_lang') || defaultLang;
+    const htmlLang = (document.documentElement.lang || '').trim();
+    const pageDefaultLang = LANG_LABELS[htmlLang] ? htmlLang : defaultLang;
+    let storedLang = null;
+    try { storedLang = localStorage.getItem('site_lang'); } catch (e) {}
+    let currentLang = (storedLang && LANG_LABELS[storedLang]) ? storedLang : pageDefaultLang;
 
-    // Ensure default on load is Spanish if none explicitly chosen
-    if (!localStorage.getItem('site_lang')) {
-        currentLang = defaultLang;
-        localStorage.setItem('site_lang', defaultLang);
+    // Ensure default on load is stored if none explicitly chosen
+    if (!storedLang) {
+        currentLang = pageDefaultLang;
+        try { localStorage.setItem('site_lang', pageDefaultLang); } catch (e) {}
     }
 
     // Initialize underlying select tags if present
@@ -184,7 +188,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function applyTranslations(lang) {
-        localStorage.setItem('site_lang', lang);
+        try { localStorage.setItem('site_lang', lang); } catch (e) {}
         document.documentElement.lang = lang; // update html lang attribute
         document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'; // RTL para árabe
 
