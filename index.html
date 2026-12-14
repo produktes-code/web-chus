@@ -11,8 +11,7 @@
 <link href="assets/favicon.ico" rel="icon" sizes="any"/>
 <link href="assets/favicon-32.png" rel="icon" type="image/png" sizes="32x32"/>
 <link href="assets/favicon-180.png" rel="apple-touch-icon"/>
-<link href="assets/presentacion_poster.webp" rel="preload" as="image" type="image/webp"/>
-<link href="assets/vintage_mixing.webp" rel="preload" as="image" type="image/webp" fetchpriority="high"/>
+<link href="assets/presentacion_poster.webp" rel="preload" as="image" type="image/webp" fetchpriority="high"/>
 <link href="/assets/fonts/hanken-variable.woff2" rel="preload" as="font" type="font/woff2" crossorigin/>
 <link href="/assets/fonts/anton-400.woff2" rel="preload" as="font" type="font/woff2" crossorigin/>
 <meta content="#000000" name="theme-color"/>
@@ -1219,6 +1218,9 @@
 <button type="button" id="hero-spot-toggle" class="absolute top-3 right-3 inline-flex items-center gap-2 rounded-full bg-black/75 border border-white/25 text-white font-mono uppercase tracking-widest px-4 py-2.5 hover:border-signal-red hover:text-signal-red transition-all cursor-pointer shadow-lg" style="z-index:20;font-size:11px" aria-pressed="false">
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg><span id="hero-spot-toggle-label">ACTIVAR SONIDO</span>
 </button>
+<div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-20" style="background:linear-gradient(to top,rgba(6,6,11,0.88) 0%,rgba(6,6,11,0.28) 55%,transparent 100%);z-index:12"></div>
+<div aria-hidden="true" class="pointer-events-none absolute top-3 left-3 hidden sm:inline-flex items-center gap-2 rounded-full bg-black/65 border border-white/15 px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest text-white/80" style="z-index:15"><span class="w-1.5 h-1.5 rounded-full bg-signal-red"></span>SHOWREEL · HD 1080P</div>
+<div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-white/15" style="z-index:18"><div id="hero-spot-progress" style="height:100%;width:100%;background:#FF1F1F;transform-origin:left center;transform:scaleX(0);will-change:transform"></div></div>
 </div>
 <div class="relative z-10 flex flex-col items-center text-center w-full px-6 sm:px-10" style="max-width:1440px;margin:0 auto">
 <div class="space-y-6 w-full" style="max-width:1400px;margin-top:24px">
@@ -1235,6 +1237,7 @@
 <span>VER NUESTRO TRABAJO</span>
 </a>
 </div>
+<p class="font-mono text-xs text-white/75 tracking-wider uppercase mt-4"><span class="text-signal-red">●</span> -15% dto. de lanzamiento solicitando por web · Respuesta garantizada &lt;24 h (24/365)</p>
 <!-- Live Commercial Specs Strip -->
 <div class="pt-6 px-2 sm:px-0 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-white/10 font-mono text-xs w-full text-center" style="max-width:860px;margin-top:32px">
 <div>
@@ -1248,6 +1251,16 @@
 <div>
 <span class="text-signal-red font-headline text-2xl block" data-i18n="t_151">24H</span>
 <span class="spec-label inline-block max-w-[200px]" data-i18n="t_152">Respuesta en menos de 24 h<br class="sm:hidden"/> · 24/365 todos los días</span>
+</div>
+</div>
+
+<!-- Editorial Verified Credits Strip (E-E-A-T B2B Social Proof) -->
+<div id="hero-credits-strip" class="mt-8 pt-6 pb-8 border-t border-white/10 w-full text-center space-y-3" style="max-width:1100px">
+<p class="font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] text-white/50">TRAYECTORIA VERIFICADA (+33 AÑOS) EN PROYECTOS PARA Y JUNTO A:</p>
+<div class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5 font-mono text-[11px] sm:text-xs tracking-widest uppercase"><span class="text-white/70 hover:text-white transition-colors">TV3</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">TVE</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">GESTMUSIC</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">VISIONA TV</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">EL TERRAT</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">NETFLIX</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">HBO</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">COCA-COLA</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">NIKE</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">SAMSUNG</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">SONY PICTURES</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">APPLE</span></div>
+<div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-1 font-mono text-[11px] uppercase tracking-wider">
+<a class="text-white/75 hover:text-signal-red transition-colors" href="/perfil.html#trayectoria">Ver currículum completo y acreditaciones FPCAT →</a>
+<a class="text-signal-red hover:text-white transition-colors" href="/partner-agencias-barcelona.html">Partner Audiovisual e IA para Agencias →</a>
 </div>
 </div>
 </div>
@@ -3108,16 +3121,21 @@ Integramos creatividad, técnica y estrategia para conseguir resultados medibles
     })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "29b57efebf1a405ea3ded4a60a1d834d"}'></script><!-- End Cloudflare Web Analytics -->
-<!-- Arranque diferido del video hero: no compite con el LCP -->
+<!-- Arranque diferido del video hero (1080p desktop / 720p Retina movil / 540p red lenta) + barra de progreso GPU -->
 <script>
 window.addEventListener('load',function(){
   var v=document.getElementById('hero-spot'); if(!v) return;
   var c=navigator.connection||{};
   var slow=c.saveData||/(^|-)2g$/.test(c.effectiveType||'')||/(^|-)3g$/.test(c.effectiveType||'');
-  // Pantallas pequenas: la version ligera se ve igual y ahorra ~8 MB de datos.
   var small=window.innerWidth<768;
-  // En red lenta no se cancela la reproduccion: se sirve la version ligera.
-  if(slow||small){ v.src='assets/proxy/presentacion_540_revenges.mp4'; }
+  if(slow){ v.src='assets/proxy/presentacion_540_revenges.mp4'; }
+  else if(small){ v.src='assets/proxy/presentacion_720_revenges.mp4'; }
+  var bar=document.getElementById('hero-spot-progress');
+  if(bar){
+    v.addEventListener('timeupdate',function(){
+      if(v.duration>0){ bar.style.transform='scaleX('+(v.currentTime/v.duration).toFixed(4)+')'; }
+    },{passive:true});
+  }
   var go=function(){
     if(typeof window.__heroSync === 'function'){ window.__heroSync(); return; }
     v.play().catch(function(){});

@@ -145,6 +145,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://chusbzn.com/partner-agencias-barcelona.html</loc>
+        <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://chusbzn.com/videos/</loc>
         <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
@@ -156,7 +162,7 @@
       <video:thumbnail_loc>https://chusbzn.com/assets/presentacion_poster.jpg</video:thumbnail_loc>
       <video:title>Showreel</video:title>
       <video:description>Showreel de CHUS BZN: vídeo corporativo, spots con IA, videoclips, animación y postproducción con sonido e identidad sonora. Productora en Barcelona.</video:description>
-      <video:content_loc>https://chusbzn.com/assets/proxy/presentacion.mp4</video:content_loc>
+      <video:content_loc>https://chusbzn.com/assets/proxy/presentacion_revenges.mp4</video:content_loc>
       <video:duration>35</video:duration>
       <video:publication_date>2026-10-15T23:36:04+02:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>

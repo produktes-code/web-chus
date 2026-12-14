@@ -7,6 +7,7 @@
 - Perfil profesional: [perfil.html](https://chusbzn.com/perfil.html)
 - Blog: [blog.html](https://chusbzn.com/blog.html)
 - Vídeos y trabajos: [videos](https://chusbzn.com/videos/)
+- Partner B2B para agencias: [partner-agencias-barcelona.html](https://chusbzn.com/partner-agencias-barcelona.html)
 - Contacto: info@chusbzn.com
 - Ubicación: Barcelona, Cataluña, España
 - Disponibilidad: respuesta en menos de 24h, 24/365

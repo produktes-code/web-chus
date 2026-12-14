@@ -57,8 +57,19 @@ document.addEventListener('DOMContentLoaded', () => {
     setupCustomDropdown(langSelect, false);
     setupCustomDropdown(mobileLangSelect, true);
 
-    // Apply translations on load
-    applyTranslations(currentLang);
+    // Apply translations on load: if static HTML already matches currentLang, sync UI immediately and defer diff check to idle
+    if (currentLang === pageDefaultLang) {
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+        document.querySelectorAll('.lang-custom-dropdown').forEach(wrapper => {
+            if (wrapper.syncState) wrapper.syncState(currentLang);
+        });
+        const runIdle = () => applyTranslations(currentLang);
+        if ('requestIdleCallback' in window) requestIdleCallback(runIdle, { timeout: 2000 });
+        else setTimeout(runIdle, 600);
+    } else {
+        applyTranslations(currentLang);
+    }
 
     function setupCustomDropdown(selectEl, isMobile) {
         if (!selectEl) return;
@@ -213,6 +224,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const val = pick(el.getAttribute('data-i18n'));
             if (val === null) continue;
             if (el.__i18nVal === val) continue; // ya aplicado en este idioma
+            if (val.indexOf('<') === -1 && val.indexOf('&') === -1 && el.textContent.trim() === val.trim()) {
+                el.__i18nVal = val;
+                continue; // HTML estático ya coincide: evitar reflow innecesario
+            }
             el.__i18nVal = val;
             writes.push([el, val]);
         }
