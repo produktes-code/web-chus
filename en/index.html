@@ -458,7 +458,7 @@
         background: radial-gradient(circle, rgba(255, 31, 31, 0.18) 0%, rgba(255, 255, 255, 0.03) 40%, transparent 70%);
         pointer-events: none;
         z-index: 0;
-        filter: blur(18px); transform: translateZ(0);
+        filter: none; transform: translateZ(0);
         will-change: transform;
         transform: translate3d(0, 0, 0);
         animation: organic-morph 18s ease-in-out infinite alternate;
@@ -470,7 +470,7 @@
         background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, rgba(255, 31, 31, 0.14) 50%, transparent 70%);
         pointer-events: none;
         z-index: 0;
-        filter: blur(18px); transform: translateZ(0);
+        filter: none; transform: translateZ(0);
         will-change: transform;
         transform: translate3d(0, 0, 0);
         animation: organic-morph 22s ease-in-out infinite alternate-reverse;
@@ -689,8 +689,8 @@
         .organic-orb-1, .organic-orb-2 {
             display: block !important;
             opacity: 0.75;
-            filter: blur(12px);
-            -webkit-filter: blur(12px);
+            filter: none;
+            -webkit-filter: none;
         }
     }
 
@@ -777,10 +777,10 @@
         background: radial-gradient(circle, rgba(255, 31, 31, 0.22) 0%, rgba(255, 0, 0, 0.05) 50%, transparent 75%);
         pointer-events: none;
         z-index: 0;
-        filter: blur(18px);
-        will-change: transform, translate;
+        filter: none;
+        
         transform: translate3d(0, 0, 0);
-        animation: organic-drift-a 27s cubic-bezier(.45,.05,.55,.95) infinite alternate;
+        animation: none;
     }
     .organic-orb-2 {
         position: fixed;
@@ -790,10 +790,10 @@
         background: radial-gradient(circle, rgba(255, 31, 31, 0.16) 0%, rgba(255, 255, 255, 0.04) 45%, transparent 70%);
         pointer-events: none;
         z-index: 0;
-        filter: blur(18px);
-        will-change: transform, translate;
+        filter: none;
+        
         transform: translate3d(0, 0, 0);
-        animation: organic-drift-b 34s cubic-bezier(.45,.05,.55,.95) infinite alternate;
+        animation: none;
     }
     /* Deriva orgánica: cada orbe recorre un camino propio, lento y sin patrón
        repetitivo evidente. Slow en los extremos -> aspecto "respirado". */
@@ -1105,6 +1105,13 @@
         margin-bottom: 0.6rem;
     }
     
+
+    /* ═══ FLUIDEZ 60FPS: aislamiento GPU de vídeo hero y marquesinas ═══ */
+    .marquee-container { contain: layout paint style; }
+    .marquee-track { animation-duration: 30s !important; }
+    .marquee-track--back { display: none !important; }
+    .marquee-container.is-offscreen .marquee-track { animation-play-state: paused !important; }
+    #hero-spot { transform: translateZ(0); }
 </style>
 <link rel="stylesheet" href="../css/mobile-nav.css"/>
 </head>
@@ -1233,7 +1240,7 @@
 
 <!-- Editorial Verified Credits Strip (E-E-A-T B2B Social Proof) -->
 <div id="hero-credits-strip" class="border-t border-white/10 w-full text-center" style="max-width:1100px;margin-top:32px;padding:26px 12px 34px;display:flex;flex-direction:column;align-items:center;gap:14px">
-<p class="font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] text-white/50">VERIFIED TRACK RECORD (+33 YEARS) ON PRODUCTIONS FOR &amp; WITH:</p>
+<p class="font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] text-white/50">TRACK RECORD (+33 YEARS) ON PRODUCTIONS FOR &amp; WITH:</p>
 <div class="font-mono text-[11px] sm:text-xs tracking-widest uppercase" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px"><span class="text-white/70 hover:text-white transition-colors">TV3</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">TVE</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">GESTMUSIC</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">VISIONA TV</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">EL TERRAT</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">NETFLIX</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">HBO</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">COCA-COLA</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">NIKE</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">SAMSUNG</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">SONY PICTURES</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">APPLE</span></div>
 <div class="font-mono text-[11px] uppercase tracking-wider" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 32px;padding-top:6px">
 <a class="text-white/75 hover:text-signal-red transition-colors" href="/en/perfil.html#trayectoria">View full career &amp; FPCAT accreditations →</a>
@@ -2117,8 +2124,7 @@
     // (generaba saltos de layout al teclear). No hay código asociado.
 
     // ═══ MASTER MATRIX DATA STREAM CANVAS (ROCK-SOLID FOR IOS SAFARI & DESKTOP) ═══
-    (function matrixEngine() {
-        const mCanvas = document.getElementById('matrix-canvas');
+    (function matrixEngine() { return; /* Unificado en js/i18n.js sin shadowBlur para 60fps */ const mCanvas = document.getElementById('matrix-canvas');
         if (!mCanvas || !mCanvas.getContext) return;
         const ctx = mCanvas.getContext('2d');
         const chars = '01CHUSBZN@#$%&*+=<>/\\|;:!?';
@@ -2849,6 +2855,7 @@
     // Aquí solo se mueve la propiedad `translate`, que se compone con el
     // `transform` de la animación: por eso no se pisan entre sí.
     (function () {
+        return; /* Estático para máxima fluidez 60fps en vídeo y marquesinas */
         const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const fine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
         const orbs = [
@@ -3066,6 +3073,13 @@ window.addEventListener('load',function(){
   var small=window.innerWidth<768;
   if(slow){ v.src='/assets/proxy/presentacion_540_revenges.mp4'; }
   else if(small){ v.src='/assets/proxy/presentacion_720_revenges.mp4'; }
+
+  if('IntersectionObserver' in window){
+    var mIO=new IntersectionObserver(function(es){
+      es.forEach(function(e){ e.target.classList.toggle('is-offscreen', !e.isIntersecting); });
+    },{rootMargin:'100px'});
+    document.querySelectorAll('.marquee-container').forEach(function(m){ mIO.observe(m); });
+  }
   var bar=document.getElementById('hero-spot-progress');
   if(bar){
     v.addEventListener('timeupdate',function(){

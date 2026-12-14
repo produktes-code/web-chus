@@ -339,60 +339,80 @@ document.addEventListener('DOMContentLoaded', () => {
     var CELL = 16;
 
     function start(canvas) {
-        var ctx = canvas.getContext('2d');
-        var W = 0, H = 0, cols = 0, drops = [];
+        var ctx = canvas.getContext('2d', { alpha: false });
+        if (!ctx) return;
+        var W = 0, H = 0, cols = 0, drops = [], speeds = [];
 
         function resize() {
             var parent = canvas.parentElement;
             if (!parent) return;
-            var w = parent.clientWidth;
-            var h = parent.clientHeight;
-            if (w === W && h === H) return;
+            var w = Math.max(240, parent.clientWidth);
+            var h = Math.max(180, parent.clientHeight);
+            if (Math.abs(w - W) <= 1 && Math.abs(h - H) <= 1 && W > 0) return;
             W = canvas.width = w;
             H = canvas.height = h;
             cols = Math.max(1, Math.floor(W / CELL));
             drops = [];
-            for (var i = 0; i < cols; i++) drops.push(Math.random() * -40);
+            speeds = [];
+            for (var i = 0; i < cols; i++) {
+                drops.push(Math.random() * -(H / CELL));
+                speeds.push(0.55 + Math.random() * 0.65);
+            }
+            ctx.fillStyle = '#020302';
+            ctx.fillRect(0, 0, W, H);
+            ctx.font = '700 ' + (CELL - 2) + 'px Menlo, "JetBrains Mono", monospace';
+            ctx.textBaseline = 'top';
         }
 
         resize();
         if (window.addEventListener) {
-            window.addEventListener('resize', resize);
-            window.addEventListener('orientationchange', resize);
+            window.addEventListener('resize', resize, { passive: true });
+            window.addEventListener('orientationchange', resize, { passive: true });
         }
         if ('ResizeObserver' in window && canvas.parentElement) {
             new ResizeObserver(resize).observe(canvas.parentElement);
         }
 
         var raf = null;
-        var observer = null;
+        var vis = false;
+        var last = 0;
+
         function tick(ms) {
+            if (!vis || document.hidden) { raf = null; return; }
             raf = requestAnimationFrame(tick);
-            if (!vis) return;
-            if (ms - last < 41) return; // ~24 fps
+            if (ms - last < 40) return; // ~25 fps estable sincronizado a vsync, cero shadowBlur
             last = ms;
-            ctx.fillStyle = 'rgba(0,0,0,0.07)';
+            ctx.fillStyle = 'rgba(2, 3, 2, 0.14)';
             ctx.fillRect(0, 0, W, H);
-            ctx.font = 'bold ' + (CELL - 2) + 'px Menlo, "JetBrains Mono", monospace';
             for (var i = 0; i < cols; i++) {
                 var ch = glyphs.charAt(Math.floor(Math.random() * glyphs.length));
                 var x = i * CELL;
-                var y = drops[i] * CELL;
-                ctx.fillStyle = Math.random() > 0.975 ? '#bfffd0' : 'rgba(0,255,65,0.82)';
-                ctx.fillText(ch, x, y);
-                if (y > H && Math.random() > 0.965) drops[i] = Math.random() * -8;
-                drops[i]++;
+                var y = Math.floor(drops[i]) * CELL;
+                if (y >= 0 && y < H) {
+                    ctx.fillStyle = (i % 7 === 0 && Math.random() > 0.65) ? '#d8ffe2' : 'rgba(0, 255, 65, 0.85)';
+                    ctx.fillText(ch, x, y);
+                }
+                drops[i] += speeds[i];
+                if (drops[i] * CELL > H && Math.random() > 0.96) drops[i] = Math.random() * -8;
             }
         }
 
-        var vis = true, last = 0;
-        if ('IntersectionObserver' in window) {
-            observer = new IntersectionObserver(function (entries) {
-                vis = entries[0].isIntersecting;
-            }, { rootMargin: '120px' });
-            observer.observe(canvas);
+        function setVisible(on) {
+            vis = on && !document.hidden;
+            if (vis && !raf) { last = 0; raf = requestAnimationFrame(tick); }
+            else if (!vis && raf) { cancelAnimationFrame(raf); raf = null; }
         }
-        raf = requestAnimationFrame(tick);
+
+        document.addEventListener('visibilitychange', function () { setVisible(vis); });
+
+        if ('IntersectionObserver' in window) {
+            var observer = new IntersectionObserver(function (entries) {
+                setVisible(entries[0].isIntersecting);
+            }, { rootMargin: '80px' });
+            observer.observe(canvas);
+        } else {
+            setVisible(true);
+        }
     }
 
     function boot() {

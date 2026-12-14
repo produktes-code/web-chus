@@ -197,18 +197,7 @@
     }
 
     /* Organic Cinematic Noise Texture (Filtro SVG Fractal de Alta Frecuencia) */
-    body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        width: 100vw;
-        height: 100vh;
-        pointer-events: none;
-        z-index: 9999;
-        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-        opacity: 0.022; /* Sutil y premium */
-        mix-blend-mode: overlay;
-    }
+    /* body::before feTurbulence retirado para 60fps constantes */
 
     /* Blueprint Grid Overlay */
     .blueprint-grid {
@@ -226,7 +215,7 @@
         background: radial-gradient(circle, rgba(255, 31, 31, 0.22) 0%, rgba(255, 255, 255, 0.05) 40%, transparent 70%);
         pointer-events: none;
         z-index: 0;
-        filter: blur(90px);
+        filter: none;
         will-change: transform;
     }
     .organic-orb-2 {
@@ -236,13 +225,13 @@
         background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, rgba(255, 31, 31, 0.18) 50%, transparent 70%);
         pointer-events: none;
         z-index: 0;
-        filter: blur(80px);
+        filter: none;
         will-change: transform;
     }
 
     .glass-panel {
         background: linear-gradient(180deg, rgba(30, 30, 30, 0.9), rgba(18, 18, 18, 0.85) 40%, rgba(11, 11, 11, 0.88));
-        backdrop-filter: blur(20px);
+        
         border: 1px solid rgba(255, 255, 255, 0.08);
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 10px 30px rgba(0, 0, 0, 0.4);
         transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
@@ -437,8 +426,8 @@
         position: fixed;
         inset: 0;
         background: rgba(0, 0, 0, 0.98);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
+        
+        -webkit-
         z-index: 1000;
         flex-direction: column;
         justify-content: center;
@@ -556,7 +545,7 @@
 <section class="px-6 sm:px-10 max-w-[1600px] mx-auto mb-20 relative" id="trayectoria" style="scroll-margin-top:112px">
 <div class="text-center space-y-4 mb-14 max-w-4xl mx-auto">
 <span class="font-mono text-signal-red text-sm uppercase tracking-widest">// BROADCAST, FILM, TV &amp; TECHNOLOGY TRACK RECORD (1984–2026)</span>
-<h2 class="font-headline text-4xl sm:text-6xl uppercase text-white section-headline-clean">Verified Career &amp; Credentials</h2>
+<h2 class="font-headline text-4xl sm:text-6xl uppercase text-white section-headline-clean">Career &amp; Track Record</h2>
 <p class="font-sans text-base text-white/80 max-w-3xl mx-auto">Over 33 years of proven craft across national television, film dubbing, major live productions, technology consulting, and generative AI workflows for SMEs, production houses, and digital agencies in Barcelona.</p>
 </div>
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start" style="gap:40px">
