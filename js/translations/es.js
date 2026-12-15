@@ -156,6 +156,7 @@ window.translations["es"] = {
     "t_145": "Convierte tu visión en contenidos que venden: vídeo, sonido y creatividad con IA para que tu marca comunique como las grandes, con más de 30 años de oficio y la cercanía de un taller.",
     "t_146": "<span>PEDIR PRESUPUESTO</span>",
     "t_147": "<span>VER NUESTRO TRABAJO</span>",
+    "t_hero_discount": "Dto. de lanzamiento solicitando por web · Respuesta garantizada &lt;24 h (24/365)",
     "t_148": "Proyectos a tu medida",
     "t_149": "BROADCAST",
     "t_150": "Sonido e imagen profesionales",

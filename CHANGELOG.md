@@ -4,6 +4,16 @@ Registro cronológico de mejoras desplegadas en producción (`main` → GitHub P
 
 ---
 
+## [v2.6.2] — 2026-12-16
+
+### Jerarquía comercial del Hero, aire bajo CTAs y pilares B2B a 3 columnas
+- **Separación vertical y presencia de CTAs (`.hero-cta-row`):** añadidos `36px` reales de aire bajo los botones `PEDIR PRESUPUESTO` y `VER NUESTRO TRABAJO` (altura mínima `54px`) y `40px` hacia la franja de pilares, sustituyendo utilidades ausentes en `css/tailwind.css` precompilado.
+- **Cápsula destacada del `-15%` de lanzamiento (`.hero-discount-callout`):** escalada de `13px` plano a `16px → 20.5px` con insignia roja de alto contraste `● -15%` (`5.35:1` WCAG AA) y cuerpo blanco (`19.19:1` WCAG AAA), sincronizada mediante la clave `t_hero_discount` en los 10 idiomas (`es`, `ca`, `en`, `it`, `de`, `ru`, `ja`, `uk`, `zh-CN`, `ar`).
+- **3 pilares comerciales en rejilla horizontal real (`.hero-specs-grid`):** maquetación CSS nativa de 3 tarjetas (`.hero-spec-card`, `max-width: 1180px`) en tablet/escritorio con titulares `100%` · `BROADCAST` · `24H` escalados a `33.6px → 47.2px` (`4.82:1` AA) y subtítulos `.spec-label` en `16px → 18.9px` (`18.50:1` AAA).
+- **Unificación trilingüe del Hero (`ES` / `CA` / `EN`):** alineado el contenedor editorial de `1440px`, el centrado tipográfico del subtítulo principal y el contraste `text-white/70` del encabezado de trayectoria en `index.html`, `ca/index.html` y `en/index.html`.
+
+---
+
 ## [v2.6.1] — 2026-12-15
 
 ### Refuerzo de posicionamiento Google SEO, enlazado interno y Video Sitemap

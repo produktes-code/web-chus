@@ -156,6 +156,7 @@ window.translations["de"] = {
     "t_145": "Verwandle deine Vision in Inhalte, die verkaufen: Video, Sound und KI-Kreativität, damit deine Marke so kommuniziert wie die Großen – mit über 30 Jahren Handwerk und der Nähe einer Werkstatt.",
     "t_146": "<span>ANGEBOT ANFORDERN</span>",
     "t_147": "<span>ARBEIT ANSEHEN</span>",
+    "t_hero_discount": "Einführungsrabatt bei Web-Anfrage · Garantierte Antwort &lt;24 h (24/365)",
     "t_148": "Projekte nach Maß",
     "t_149": "BROADCAST",
     "t_150": "Professioneller Ton & Bild",

@@ -156,6 +156,7 @@ window.translations["ca"] = {
     "t_145": "Converteix la teva visió en continguts que venen: vídeo, so i creativitat amb IA perquè la teva marca comuniqui com les grans, amb més de 30 anys d'ofici i la proximitat d'un taller.",
     "t_146": "<span>DEMANAR PRESSUPOST</span>",
     "t_147": "<span>VEURE LA NOSTRA FEINA</span>",
+    "t_hero_discount": "Dte. de llançament sol·licitant pel web · Resposta garantida &lt;24 h (24/365)",
     "t_148": "Projectes a mida",
     "t_149": "BROADCAST",
     "t_150": "So i imatge professionals",

@@ -156,6 +156,7 @@ window.translations["en"] = {
     "t_145": "Turn your vision into content that sells: video, sound and AI-powered creativity so your brand communicates like the big players, with over 30 years of craft and the closeness of a workshop.",
     "t_146": "<span>REQUEST A QUOTE</span>",
     "t_147": "<span>SEE OUR WORK</span>",
+    "t_hero_discount": "Launch discount via web quote · Guaranteed response &lt;24 h (24/365)",
     "t_148": "Projects tailored to you",
     "t_149": "BROADCAST",
     "t_150": "Professional sound & image",

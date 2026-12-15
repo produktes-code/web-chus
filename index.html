@@ -730,20 +730,111 @@
         100% { transform: translate3d(-20px, 20px, 0) scale(0.95); }
     }
 
-    /* Etiquetas de las specs del hero: antes en text-white/60 a 10px (muy
-       bajas de contraste). Blancas, mas grandes y con peso para que se lean. */
+    /* ═══ HERO COMERCIAL: AIRE BAJO CTAs + AVISO -15% DESTACADO + 3 PILARES B2B ═══ */
+    .hero-cta-row {
+        margin-top: 38px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+    }
+    .hero-cta-row .btn-cta {
+        min-height: 54px;
+        font-size: clamp(0.86rem, 1.05vw, 1rem);
+        padding: 16px 34px;
+    }
+    .hero-discount-callout {
+        margin-top: 36px;
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 10px 14px;
+        padding: 14px 24px;
+        max-width: 1040px;
+        border-radius: 14px;
+        background: linear-gradient(180deg, rgba(255, 31, 31, 0.16) 0%, rgba(16, 10, 14, 0.92) 100%);
+        border: 1px solid rgba(255, 31, 31, 0.55);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        font-family: var(--font-mono);
+        font-size: clamp(1rem, 1.45vw, 1.28rem);
+        line-height: 1.45;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #ffffff;
+        text-align: center;
+    }
+    @media (min-width: 768px) {
+        .hero-discount-callout {
+            border-radius: 9999px;
+            padding: 15px 30px;
+        }
+    }
+    .hero-discount-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 4px 13px;
+        border-radius: 9999px;
+        background-color: #d41616;
+        color: #ffffff;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+        box-shadow: 0 0 16px rgba(255, 31, 31, 0.35);
+    }
+    .hero-specs-grid {
+        width: 100%;
+        max-width: 1180px;
+        margin-top: 40px;
+        padding-top: 32px;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 18px;
+        text-align: center;
+    }
+    @media (min-width: 640px) {
+        .hero-specs-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+            padding-top: 36px;
+        }
+    }
+    .hero-spec-card {
+        padding: 20px 22px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+    .hero-spec-value {
+        display: block;
+        font-family: var(--font-headline);
+        color: var(--signal-red);
+        font-size: clamp(2.1rem, 3.2vw, 2.95rem);
+        line-height: 1.04;
+        letter-spacing: 0.02em;
+        text-shadow: 0 2px 18px rgba(255, 31, 31, 0.28);
+    }
     .spec-label {
         display: block;
         color: #ffffff;
-        font-size: 15px;
-        line-height: 1.35;
-        font-weight: 600;
-        letter-spacing: .04em;
+        font-family: var(--font-mono);
+        font-size: clamp(1rem, 1.25vw, 1.18rem);
+        line-height: 1.4;
+        font-weight: 700;
+        letter-spacing: 0.04em;
         text-transform: uppercase;
         text-shadow: 0 1px 12px rgba(0, 0, 0, .85);
-    }
-    @media (min-width: 640px) {
-        .spec-label { font-size: 16px; }
+        max-width: 320px;
+        margin: 0 auto;
     }
 
     /* Scroll reveal */
@@ -1301,34 +1392,34 @@
 </h1>
 <p class="font-sans text-white/85 font-light" style="font-size:clamp(1.05rem, 1.7vw, 1.5rem);line-height:1.55;max-width:1100px;margin-left:auto;margin-right:auto;text-align:center;text-shadow:0 1px 14px rgba(0,0,0,0.9)" data-i18n="t_145">Convierte tu visión en contenidos que venden: vídeo, sonido y creatividad con IA para que tu marca comunique como las grandes, con más de 30 años de oficio y la cercanía de un taller.</p>
 </div>
-<div class="flex flex-wrap items-center justify-center gap-4" style="margin-top:36px">
-<a class="bg-signal-red text-white font-mono text-xs sm:text-sm font-bold px-8 py-4 min-h-[48px] inline-flex items-center justify-center uppercase tracking-widest hover:bg-signal-red-hover transition-all shadow-lg hover:shadow-signal-red/30 btn-cta whitespace-normal" data-i18n="t_146" href="#presupuesto">
+<div class="hero-cta-row">
+<a class="bg-signal-red text-white font-mono font-bold inline-flex items-center justify-center uppercase tracking-widest hover:bg-signal-red-hover transition-all shadow-lg hover:shadow-signal-red/30 btn-cta whitespace-normal" data-i18n="t_146" href="#presupuesto">
 <span>PEDIR PRESUPUESTO</span>
 </a>
-<a class="bg-transparent border border-white/20 text-white font-mono text-xs sm:text-sm font-medium px-8 py-4 min-h-[48px] inline-flex items-center justify-center uppercase tracking-widest hover:border-signal-red hover:text-signal-red transition-all btn-cta whitespace-normal" data-i18n="t_147" href="#showcase">
+<a class="bg-transparent border border-white/20 text-white font-mono font-medium inline-flex items-center justify-center uppercase tracking-widest hover:border-signal-red hover:text-signal-red transition-all btn-cta whitespace-normal" data-i18n="t_147" href="#showcase">
 <span>VER NUESTRO TRABAJO</span>
 </a>
 </div>
-<p class="font-mono text-xs text-white/75 tracking-wider uppercase mt-4"><span class="text-signal-red">●</span> -15% dto. de lanzamiento solicitando por web · Respuesta garantizada &lt;24 h (24/365)</p>
+<p class="hero-discount-callout"><span class="hero-discount-badge"><span aria-hidden="true">●</span> -15%</span> <span data-i18n="t_hero_discount">Dto. de lanzamiento solicitando por web · Respuesta garantizada &lt;24 h (24/365)</span></p>
 <!-- Live Commercial Specs Strip -->
-<div class="pt-6 px-2 sm:px-0 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-white/10 font-mono text-xs w-full text-center" style="max-width:860px;margin-top:32px">
-<div>
-<span class="text-signal-red font-headline text-2xl block">100%</span>
-<span class="spec-label inline-block max-w-[200px]" data-i18n="t_148">Proyectos a tu medida</span>
+<div class="hero-specs-grid">
+<div class="hero-spec-card">
+<span class="hero-spec-value">100%</span>
+<span class="spec-label" data-i18n="t_148">Proyectos a tu medida</span>
 </div>
-<div>
-<span class="text-signal-red font-headline text-2xl block" data-i18n="t_149">BROADCAST</span>
-<span class="spec-label inline-block max-w-[200px]" data-i18n="t_150">Sonido e imagen profesionales</span>
+<div class="hero-spec-card">
+<span class="hero-spec-value" data-i18n="t_149">BROADCAST</span>
+<span class="spec-label" data-i18n="t_150">Sonido e imagen profesionales</span>
 </div>
-<div>
-<span class="text-signal-red font-headline text-2xl block" data-i18n="t_151">24H</span>
-<span class="spec-label inline-block max-w-[200px]" data-i18n="t_152">Respuesta en menos de 24 h<br class="sm:hidden"/> · 24/365 todos los días</span>
+<div class="hero-spec-card">
+<span class="hero-spec-value" data-i18n="t_151">24H</span>
+<span class="spec-label" data-i18n="t_152">Respuesta en menos de 24 h · 24/365 todos los días</span>
 </div>
 </div>
 
 <!-- Editorial Verified Credits Strip (E-E-A-T B2B Social Proof) -->
-<div id="hero-credits-strip" class="border-t border-white/10 w-full text-center" style="max-width:1100px;margin-top:32px;padding:26px 12px 34px;display:flex;flex-direction:column;align-items:center;gap:14px">
-<p class="font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] text-white/50">TRAYECTORIA (+33 AÑOS) EN PROYECTOS PARA Y JUNTO A:</p>
+<div id="hero-credits-strip" class="border-t border-white/10 w-full text-center" style="max-width:1180px;margin-top:36px;padding:26px 12px 34px;display:flex;flex-direction:column;align-items:center;gap:14px">
+<p class="font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] text-white/70">TRAYECTORIA (+33 AÑOS) EN PROYECTOS PARA Y JUNTO A:</p>
 <div class="font-mono text-[11px] sm:text-xs tracking-widest uppercase" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px"><span class="text-white/70 hover:text-white transition-colors">TV3</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">TVE</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">GESTMUSIC</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">VISIONA TV</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">EL TERRAT</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">NETFLIX</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">HBO</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">COCA-COLA</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">NIKE</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">SAMSUNG</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">SONY PICTURES</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">APPLE</span></div>
 <div class="font-mono text-[11px] uppercase tracking-wider" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 32px;padding-top:6px">
 <a class="text-white/75 hover:text-signal-red transition-colors" href="/perfil.html#trayectoria">Ver currículum completo y acreditaciones FPCAT →</a>
