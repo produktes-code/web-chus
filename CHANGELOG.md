@@ -1,0 +1,52 @@
+# Changelog — `chusbzn.com`
+
+Registro cronológico de mejoras desplegadas en producción (`main` → GitHub Pages).
+
+---
+
+## [v2.6.0] — 2026-12-15
+
+### Movimiento orgánico GPU, vídeos CFR y Accesibilidad 100/100 (`d0294e3`)
+- **Iconos rojos de servicios (`.icon-float-glow`):** añadida animación orgánica GPU escalonada (`service-icon-breathe`, `0s` a `2.7s`) y retirado el bloqueo heredado `opacity: 1 !important` en `@media (prefers-reduced-motion: reduce)` para garantizar intermitencia luminosa perceptible (`icon-signal-pulse`) incluso con *Reducir movimiento* activo.
+- **Imagotipos Ecosistema IA (`Studio Pro Suite`, `Cine Station Pro`, `Brand Music Curator`):** animación CSS pura escalonada (`eco-imagotype-float`) en `index.html`, `ca/index.html`, `en/index.html`, `perfil.html`, `ca/perfil.html` y `en/perfil.html`.
+- **Vídeos hardware-friendly sin *drops*:**
+  - Recodificado `assets/proxy/presentacion_720_revenges.mp4` a **H.264 Main L3.1, `ref=2`, `bframes=2`, `keyint=48`, 24 fps CFR, AAC 160k, `+faststart`** (`9.18 MB`).
+  - Normalizado `assets/american_job.mp4` de `29.361 fps` VFR a **H.264 Main L3.0, 30 fps CFR, `ref=2`, `+faststart`** (`376 KB`).
+  - Retirado `src` redundante del `<video id="hero-spot">` en `ca/index.html` y `en/index.html`.
+- **Agilidad y contención:** `contain: layout style` en secciones bajo el pliegue, pausa automática fuera de pantalla para `.cine-marquee`, optimización del observador de `#showcase` y retirada de `will-change` superfluo en `.glass-panel` de las páginas de perfil.
+- **Accesibilidad (100/100) y cero CLS:** `aria-label` en enlaces sociales de cabecera, `skip-link` y `main-content` en CA/EN y perfiles, contraste WCAG AA (`text-white/70` y `#ff4d4d` en paneles oscuros), `width`/`height` reales en imágenes y `preload` de `anton-400.woff2` / `hanken-variable.woff2` en perfiles y landing B2B.
+- **Verificación en producción:** Lighthouse **100 / 100 / 100 / 100** en escritorio (`/` y `/ca/`), **92 / 100 / 100 / 100** en móvil 4G *throttled*, `CLS 0`, `15/15` concurrentes `200 OK` (media `120.5 ms`).
+
+---
+
+## [v2.5.0] — 2026-12-14
+
+### Vídeo hero limpio, fluidez 60 FPS GPU y reequilibrio de Currículum (`7d55644`, `1a46359`)
+- Retirada la insignia `SHOWREEL · HD 1080P` del vídeo principal de portada.
+- Recodificado `assets/proxy/presentacion_revenges.mp4` (1080p) a **H.264 Main L4.0, `ref=2`, `bframes=2`, `keyint=48`, AAC 192k, `+faststart`** (`16.1 MB`).
+- Selector adaptativo ampliado para servir `720p` en pantallas `<= 1366 px` o equipos `<= 4` hilos, más pausa automática fuera de pantalla.
+- Eliminados cuellos de botella GPU (`filter: blur(...)` en orbes fijos, `feTurbulence`, `backdrop-filter` masivo, capa fantasma `.marquee-track--back`, bucle duplicado `matrixEngine` con `ctx.shadowBlur`).
+- Corregido el salto de bucle de las marquesinas (`padding-right: 2rem`).
+- Reequilibrada la maquetación de `perfil.html`, `ca/perfil.html` y `en/perfil.html` (grid simétrico 2 columnas + tarjeta base a ancho completo + fila 3 columnas de acreditaciones + barra B2B + footer compacto) y actualizados titulares a **«Currículum & Trayectoria»** / **«Currículum & Trajectòria»** / **«Career & Track Record»**.
+
+---
+
+## [v2.4.0] — 2026-12-14
+
+### Salto de Performance, escalera 3 niveles y Landing B2B Agencias (`7abbdba`, `02d918d`)
+- Creada la landing comercial **`partner-agencias-barcelona.html`** (`Service` + `BreadcrumbList` + `FAQPage` JSON-LD), integrada en `sitemap.xml`, `llms.txt` y enlazada desde portadas y perfiles.
+- Generado póster hero `1920×1080` WebP (`assets/presentacion_poster.webp`, `125 KB`) con `fetchpriority="high"`.
+- Optimizado `js/i18n.js` para omitir reescrituras DOM redundantes en carga inicial cuando el HTML estático coincide con el idioma activo.
+- Añadida franja editorial de trayectoria y créditos profesionales en portada, barra de progreso GPU `2px` en vídeo hero y micro-línea CRO (`-15% · <24h`).
+- Etiqueta de seguridad previa creada: `backup/pre-upgrade-2026-12-14` (`c0da0d1`).
+
+---
+
+## [v2.3.0] — 2026-12-14
+
+### SEO técnico, Video Sitemap, Search Console y E-E-A-T (`ea1b761`, `c0da0d1`)
+- Unificados `336` enlaces internos no canónicos (`index.html` y enlaces cruzados de idioma) en `31` archivos HTML y añadido `favicon.ico` en raíz.
+- Creadas redirecciones limpias para URLs históricas (`/contacto/` → `/#presupuesto`, `/servicios.html` → `/#servicios`).
+- Actualizado `sitemap.xml` con etiquetas oficiales `<video:video>` para las 9 páginas `/videos/*.html`, validado en Google Search Console (`31` páginas + `9` vídeos).
+- Traducido `FAQPage` JSON-LD en `ca/index.html` y `en/index.html` y optimizados metadatos CTR en 4 landings clave.
+- Incorporada trayectoria profesional 1984–2026, acreditación FPCAT Nivel 3 (14 UC) y certificaciones IA 2026 en `perfil.html`, `ca/perfil.html` y `en/perfil.html`.

@@ -1,160 +1,109 @@
-# CHUS BZN — Sitio web oficial
+# CHUS BZN — Sitio web oficial (`chusbzn.com`)
 
-Sitio oficial y portfolio interactivo de **Jesús Ferrer García (CHUS BZN)**, Ingeniero de Sistemas Audiovisuales y especialista en integración de IA generativa (Barcelona).
+Sitio web corporativo, portfolio interactivo y plataforma SEO/audiovisual de **CHUS BZN (Jesús Ferrer García)** — Productora Audiovisual, Sonido Broadcast e Integración de IA Generativa en Barcelona (+33 años de trayectoria en cine, televisión nacional, publicidad y tecnología).
 
-- Producción: **https://chusbzn.com/** (GitHub Pages)
-- Repositorio: **https://github.com/produktes-code/web-chus** (público)
-- Rama de producción: `main` · Ramas espejo/backup: `dev-redesign`, `dev-red-design` · Rama histórica: `staging`
+- **Producción:** [https://chusbzn.com/](https://chusbzn.com/) (GitHub Pages · HTTPS forzado · Apex domain)
+- **Repositorio oficial:** [https://github.com/produktes-code/web-chus](https://github.com/produktes-code/web-chus)
+- **Rama de producción:** `main` · **Etiqueta de respaldo previo al upgrade:** `backup/pre-upgrade-2026-12-14`
+- **Contacto comercial:** `info@chusbzn.com` (respuesta garantizada `< 24 h`, 24/365)
 
-## Estructura
+---
 
-| Fichero | Contenido |
+## Métricas auditadas en producción (diciembre 2026)
+
+Verificadas directamente contra `https://chusbzn.com/` (GitHub Pages CDN):
+
+| Página (producción) | Performance | Accessibility | Best Practices | SEO | LCP | TBT | CLS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `/` (ES · escritorio) | **100** | **100** | **100** | **100** | 0.5 s | 30 ms | **0** |
+| `/` (ES · móvil 4G *throttled*) | **92** | **100** | **100** | **100** | 2.1 s | 290 ms | **0** |
+| `/ca/` (CA · escritorio) | **100** | **100** | **100** | **100** | 0.4 s | 60 ms | **0.004** |
+| `/perfil.html` (escritorio) | **97** | 96 | **100** | **100** | 0.3 s | **0 ms** | 0.096 |
+
+- **Integridad técnica:** `38` HTML locales · `0` enlaces rotos · `0` enlaces no canónicos (`index.html`) · `86/86` bloques JSON-LD válidos · `31` URLs + `9` `<video:video>` en `sitemap.xml`.
+- **Concurrencia y latencia (15 peticiones simultáneas a `/`):** `15/15 HTTP 200 OK` · media `120.5 ms` · p95 `244.9 ms`.
+- **Streaming de vídeo:** `HTTP 206 Partial Content` (Range bytes) activo en todos los MP4 con átomo `moov` al inicio (`+faststart`).
+
+---
+
+## Arquitectura del sitio (31 URLs indexables)
+
+| Ruta / Archivo | Descripción |
 | --- | --- |
-| `index.html` | Portada principal (manifiesto, servicios, 8 tarjetas de vídeo, retrato marquee/nameplate, timeline, compliance, formulario de contacto) |
-| `perfil.html` | Perfil/trayectoria profesional (nameplate y cinta de créditos incluidos) |
-| `blog.html` | Blog y novedades (feed público de Blogger vía JSONP) |
-| `post.html` | Página de artículo del blog + sistema de comentarios local |
-| `js/translations.js` | Diccionarios i18n (**10 idiomas, 511 claves por idioma**) |
-| `js/i18n.js` | Motor de cambio de idioma y accesibilidad (persistencia en `localStorage`) |
-| `css/tailwind.css` | Estilos (Tailwind compilado a fichero plano) + regla global `:focus-visible` |
-| `assets/` | Previews ligeros (`.webp`), piezas íntegras en `assets/full/` (mp4), imágenes y favicon |
-| `srv.mjs` | Servidor local: gzip, HTTP Range/206, caché y 304 (`If-Modified-Since`) |
-| `CNAME` | `chusbzn.com` |
-| `.nojekyll` | Evita el preprocesado Jekyll de GitHub Pages |
+| `index.html`, `ca/index.html`, `en/index.html` | Portadas trilingües estáticas (ES, CA, EN) + motor i18n para 10 idiomas (`es ca en it de ru ja uk zh-CN ar`) |
+| `perfil.html`, `ca/perfil.html`, `en/perfil.html` | **Currículum & Trayectoria (1984–2026)**, acreditación FPCAT Nivel 3 (14 UC), certificaciones IA 2026, entidades SGAE/AISGE/AIE/AEDYP y ecosistema propio |
+| `partner-agencias-barcelona.html` | Landing B2B específica para agencias de comunicación, marketing digital, diseño web y cartelería en Barcelona |
+| `*-barcelona.html` / `implantacion-ia-pymes.html` / `formacion-consultoria-audiovisual.html` | 12 landings SEO especializadas por vertical (vídeo corporativo, spots, streaming/directos, podcast, sonido, postproducción IA, implantación IA, webs/SEO, videoclips, eventos, DJ sessions, mastering/formatos) |
+| `videos/` y `videos/*.html` (9 páginas) | Hub audiovisual y 9 páginas dedicadas de visualización (`showreel`, `american-job`, `barcelona-clown`, `bronx-1980`, `cocacola`, `code-black`, `doritos`, `killa`, `veneno`) con marcado `VideoObject` y entrada en Video Sitemap |
+| `blog.html` y `post.html` | Blog integrado vía feed público JSONP de Blogger (`chusbzn.blogspot.com`, sin API key) + sistema de comentarios en `localStorage` |
+| `privacidad.html` | Política de privacidad, cookies y consentimiento (`js/consent-ga.js`) |
+| `contacto/index.html` y `servicios.html` | Redirecciones limpias (`noindex, follow` + `canonical`) para preservar URLs históricas detectadas en Search Console |
+| `sitemap.xml`, `robots.txt`, `llms.txt`, `favicon.ico` | Sitemap unificado con extensión Google Video (`31` URLs + `9` vídeos), directivas de rastreo, ficha estructurada para LLMs y favicon en raíz |
+| `js/translations.js`, `js/translations/<lang>.js`, `js/i18n.js` | Cargador i18n ligero (solo descarga el idioma activo + fallback `es`) con salto de reescritura DOM redundante en carga inicial |
+| `css/tailwind.css`, `css/fonts.css`, `css/mobile-nav.css` | Tailwind v3.4.10 precompilado estáticamente, fuentes autoalojadas (`Anton`, `Hanken Grotesk`, `JetBrains Mono` en WOFF2) y navegación móvil |
+| `srv.mjs`, `CNAME`, `.nojekyll` | Servidor local de pruebas (gzip + HTTP Range/206 + `304`), dominio personalizado y desactivación de Jekyll en GitHub Pages |
 
-El sitio tiene **10 idiomas**: `es ca en it de ru ja uk zh-CN ar`.
-Atributos de traducción (`data-i18n`): **241 únicos en `index.html`, 82 en `perfil.html`, 20 en `post.html`, 12 en `blog.html`**.
+> **Nota técnica importante sobre CSS:** `css/tailwind.css` está precompilado de forma estática (no hay paso de build en GitHub Pages). Antes de añadir clases nuevas de utilidad Tailwind (p. ej. `gap-*`, `text-white/*` o `scroll-mt-*`), comprobar siempre si existen en `css/tailwind.css` o declararlas en CSS explícito.
 
-## Internacionalización (i18n)
+---
 
-El motor `js/i18n.js` soporta:
+## Escalera adaptativa de vídeo (3 niveles CFR · cero *drops*)
 
-- **Texto** (`data-i18n`).
-- **Placeholders** de formulario (`data-i18n-ph`).
-- **aria-labels** (`data-i18n-aria`).
-- **Meta description** (`data-i18n-desc`).
-- **Contenido de meta tags** para redes (`data-i18n-content`): `og:title`, `og:description`, `twitter:title`, `twitter:description`.
-- **`og:locale` dinámico** por idioma (`data-i18n-og-locale`): `es_ES ca_ES en_US it_IT de_DE ru_RU ja_JP uk_UA zh_CN ar_AR`.
-- **`<title>`** de cada página traducido (`<title data-i18n="t_title_*">`).
-- **Tipografías por script** (`#i18n-dir-css`): Noto Naskh Arabic para árabe, Noto Sans SC/PingFang para chino y Noto Sans JP para japonés.
+El vídeo principal de portada (`#hero-spot`) arranca en diferido tras `load` + `requestIdleCallback` mostrando de inmediato el póster `1920×1080` WebP (`assets/presentacion_poster.webp`, `fetchpriority="high"`), y selecciona automáticamente el nivel óptimo según red, resolución y núcleos de CPU:
 
-Detalles de comportamiento:
+| Nivel | Archivo | Perfil H.264 / Audio | Peso | Cuándo se sirve |
+| --- | --- | --- | ---: | --- |
+| **1080p Master** | `assets/proxy/presentacion_revenges.mp4` | `1920×1080` · Main L4.0 · `ref=2`, `bframes=2`, `keyint=48` (24 fps CFR) · AAC 192k · `+faststart` | 16.1 MB | Escritorio `> 1366 px` y `> 4` hilos |
+| **720p Retina / Laptop** | `assets/proxy/presentacion_720_revenges.mp4` | `1280×720` · Main L3.1 · `ref=2`, `bframes=2`, `keyint=48` (24 fps CFR) · AAC 160k · `+faststart` | 9.2 MB | Portátiles `<= 1366 px`, equipos `<= 4` hilos y móviles |
+| **540p Red lenta** | `assets/proxy/presentacion_540_revenges.mp4` | `960×540` · High L3.1 · 24 fps CFR · AAC 128k · `+faststart` | 4.5 MB | `saveData` o redes `2g`/`3g` |
 
-- **Árabe sin espejar**: se marca `dir="rtl"` pero el CSS fuerza `direction: ltr; text-align: left`, de modo que la estructura (grid/flex, logo, hero) es idéntica al resto de idiomas. El texto árabe se compone correctamente por el algoritmo bidi.
-- **Dropdown de idioma accesible**: botón con `aria-haspopup="listbox"`, `aria-expanded` (sincronizado al abrir/cerrar) y `aria-label` localizado (`t_aria_lang` + nombre del idioma). El `<select>` nativo se oculta pero se mantiene para sincronía y se le despacha un evento `change` nativo al elegir, para que los componentes dinámicos reaccionen.
-- **Contenido inyectado** (blog/post): se expone `window.applySiteTranslations(lang)` para re-aplicar traducciones sobre HTML añadido después de la carga inicial (p. ej. comentarios renderizados por JS).
-- **Cobertura completa** de texto hardcodeado (cita del manifiesto, métricas "33+", marquesinas, copyright del footer, placeholders, aria-labels, casos de estudio, menú móvil, footer del blog/post y UI de comentarios).
-- El contenido de los artículos del blog proviene del feed público de Blogger y está redactado originalmente en español (no forma parte de los diccionarios de UI).
+- **Pausa automática fuera de pantalla:** `IntersectionObserver` pausa `#hero-spot` y el resto de vídeos cuando salen del viewport o al pasar la pestaña a segundo plano (`visibilitychange`).
+- **Showcase (8 producciones generativas):** solo se reproduce el *preview* más centrado (`MAX_ACTIVE = 1`, `preload="none"` inicial) con atajo de `getBoundingClientRect()` fuera de `#showcase`. Todos los *previews* (`assets/*.mp4`) usan cadencia constante CFR (`24` o `30 fps`, `+faststart`), incluido `assets/american_job.mp4` normalizado a `30 fps CFR Main L3.0`.
 
-### Claves del diccionario
+---
 
-`js/translations/<lang>.js` contiene los diccionarios, **611 claves por idioma × 10 idiomas**, en ficheros por idioma. `js/translations.js` es un **cargador**: inserta de forma síncrona el diccionario del idioma activo (más `es` como respaldo), de modo que solo se descarga lo necesario (~20 KB gzip en vez de ~212 KB). Al cambiar de idioma, `js/i18n.js` carga bajo demanda el fichero que falte. Las claves usan nombres semánticos (`t_mission`, `t_metric_*`, `t_marq_*`, `t_title_*`, `t_desc_*`, `t_form_*`, `t_modal_*`, `t_case1/2`, `t_comment_*`, `t_aria_*`, `t_ui_*`, `t_footer_*`…) además del bloque numerado histórico de Studio (`t_330..t_363`).
+## Movimiento orgánico 60 FPS GPU y Accesibilidad (WCAG AA)
 
-## Formulario de contacto
+Todas las animaciones continuas operan exclusivamente sobre propiedades compuestas en GPU (`transform` y `opacity`), sin *reflow* ni *repaint* por fotograma:
 
-- Envío AJAX a **FormSubmit.co** (`https://formsubmit.co/ajax/info@chusbzn.com`) con `_subject`, `_template`, `_captcha:false` y `_replyto`.
-- **Honeypot** anti-spam `_honey` (invisible, sin `label` de forma deliberada).
-- Estados de éxito y error localizados (`t_form_ok` / `t_form_err`).
-- Requiere **activar el destino** la primera vez (correo de "Activate Form"); en producción puede necesitar reactivación desde `chusbzn.com`.
+- **7 iconos rojos de servicios (`.icon-float-glow`):** halo rojo fijo (`drop-shadow` estático, nunca animado) + flotación e intermitencia luminosa escalonada (`service-icon-breathe`, `0s` a `2.7s`).
+- **3 imagotipos del ecosistema IA (`Studio Pro Suite`, `Cine Station Pro`, `Brand Music Curator`):** flotación orgánica escalonada (`eco-imagotype-float`) en portadas y páginas de perfil.
+- **Marquesinas (`.marquee-container` y `.cine-marquee`):** bucle continuo sin salto (`padding-right: 2rem`), `contain: layout paint style` y pausa automática fuera de pantalla.
+- **Matrix Rain (`js/i18n.js`):** motor único sobre `requestAnimationFrame` (`alpha: false`), sin `ctx.shadowBlur` y con `cancelAnimationFrame` automático fuera de pantalla.
+- **Compatibilidad con `prefers-reduced-motion: reduce`:** elimina desplazamientos espaciales molestos manteniendo una intermitencia luminosa suave y perceptible (`icon-signal-pulse` / `eco-soft-pulse`) en los iconos de servicio, imagotipos IA y enlaces «Ver servicio».
+- **Accesibilidad 100/100:** `skip-link` al contenido principal, `:focus-visible` de alto contraste, `aria-label` completos en todos los enlaces de icono y controles, jerarquía `h1–h3` limpia, contraste WCAG AA y `width`/`height` explícitos en imágenes (`CLS 0`).
 
-## Comentarios del blog (`post.html`)
+---
 
-- Persistencia en `localStorage`, recuento y títulos localizados.
-- Delegación del evento `submit` en `document` (guard `window.__commentsBound`), render con lookups frescos de DOM y `commentsStorageKey` a nivel de módulo: el formulario sobrevive a los re-render por cambio de idioma.
-- Re-render estable al cambiar de idioma (sin bucles).
+## SEO técnico, datos estructurados y cumplimiento
 
-## Accesibilidad
+- **Canónicas y `hreflang`:** todas las rutas internas usan URLs canónicas limpias (cero referencias a `index.html`), con `hreflang` recíproco `es`, `ca`, `en` y `x-default`.
+- **JSON-LD (`86` bloques válidos):** `LocalBusiness` / `Organization`, `WebSite`, `Service`, `FAQPage` localizado (ES/CA/EN), `ProfilePage`, `BreadcrumbList`, `ItemList` y `VideoObject`.
+- **Video Sitemap:** `sitemap.xml` validado en Google Search Console con `31` páginas y `9` vídeos declarados.
+- **Formulario de presupuesto (`#presupuesto`):** envío AJAX a `FormSubmit.co` (`info@chusbzn.com`) con honeypot `_honey` y mensajes de estado localizados.
+- **Privacidad y seguridad:** `Content-Security-Policy`, `Referrer-Policy: strict-origin-when-cross-origin`, consentimiento de analítica (`js/consent-ga.js`) y cumplimiento EU AI Act / SGAE / AISGE / AIE / AEDYP.
 
-- Imágenes con `alt`, botones con nombre accesible y `h1` única por página.
-- `:focus-visible` global (contorno rojo de teclado) para enlaces, botones, inputs, selects, textarea, `summary` y elementos con `tabindex`.
-- `aria-label` en los selects/dropdowns de idioma, navegación y modal.
-- El único campo sin `label` visible es el honeypot `_honey` (esperado y fuera del flujo de foco).
+---
 
-## Tarjetas de vídeo (8)
+## Desarrollo local y despliegue
 
-Cada tarjeta abre en el modal un **reproductor HTML5 uniforme** con el vídeo real del reel (`data-local` → `assets/full/…`, reproducido en la propia web sin plantilla de la red social). Todos los vídeos del modal se sirven en **H.264/AAC a 1080×1920 (calidad uniforme)**: las piezas cuyo post publica 1440×2560 nativo (VENENO, BRONX 1980 y MI CIUDAD) se sirven en 1080 para igualar la serie, y las publicadas en 720×1280 (America'n Job, DORITOS, COCA-COLA, KILLA y NIKE — el techo real del servidor de Instagram, verificado incluso con sesión iniciada) se suben a 1080 con escalado de alta calidad (lanczos + unsharp), de modo que las 8 piezas quedan a la misma resolución. Solo si fallara el vídeo local se recurre al **embed oficial** (`https://www.instagram.com/reel/{id}/embed` o `https://www.youtube.com/embed/{id}`) como respaldo. El botón "Abrir en fuente original" enlaza el post oficial (`data-link`). Enlaces (formato "copiar enlace" de Instagram/YouTube, sin tokens de sesión `stkn`):
-
-| Tarjeta | Plataforma | ID / URL |
-| --- | --- | --- |
-| America'n Job 🇺🇸 | Instagram | `https://www.instagram.com/reel/DQh86inDDTm/` |
-| BRONX 1980 | Instagram | `https://www.instagram.com/reel/DZOoxthKQ7-/` |
-| DORITOS A.C 🌋🧀 | Instagram | `https://www.instagram.com/reel/DIFPAaMKcAJ/` |
-| COCA-COLA CREATIVITY 🥤🔥 | Instagram | `https://www.instagram.com/reel/DIB6gmPqn8E/` |
-| VENENO (BreakBeat Mix) | Instagram | `https://www.instagram.com/reel/Da8mEpyAddG/` |
-| BIENVENIDOS A MI CIUDAD 🎭 | YouTube | `https://www.youtube.com/shorts/xsjyo_bV5RA` |
-| KILLA — Deus Ex Machina 🎶🔥 | Instagram | `https://www.instagram.com/reel/DH_X3ZrML1h/` |
-| NIKE WEREWOLF 🐺 | Instagram | `https://www.instagram.com/reel/DIG3CvtqKWl/` |
-
-## Animación y rendimiento
-
-Vivacidad ambiental sin sobrecarga: se anima únicamente con **transform/opacity** (solo GPU, sin reflow ni re-rastreado) y no se añaden bucles extra de canvas.
-
-- **Reveal por scroll** en escritorio (los `.reveal` entran con desvanecido/desplazamiento al cruzar el viewport, una sola vez) y en móvil se muestran directos para mantener la fluidez.
-- **Titulares de sección**: subrayado rojo con latido y marcador `///` con parpadeo sutil, animados permanentemente, más un **glitch de entrada** (split RGB + skew) al revelarse su sección.
-- **Iconos y grafismos**: los iconos de servicio y los imagotipos del ecosistema flotan con brillo orgánico (`animated-icon`, transform).
-- **Aparición escalonada por rejillas**: contenidos (redes, servicios, ecosistema, metodología) entran en cascada —'*stagger*'— al revelarse su sección (retraso de 60ms por tarjeta, solo CSS + transform/opacity).
-- **Parallax sutil del hero** (escritorio): titular y terminal/matrix se desplazan a velocidades distintas con el scroll (solo `transform`, throttled con `requestAnimationFrame`, listener `passive`).
-- **Elevación al hover**: las tarjetas de servicio y los paneles de cristal se elevan ligeramente (transform de una capa, transición existente).
-- **La matrix** gana vida con "astros" esporádicos: un rayo blanco brillante que cruza de vez en cuando una columna (muy ocasional, sin coste).
-- **Previews de vídeo**: intactos (acceso y visualización sin tocar). Siguen pausándose al salir de pantalla.
-- **Marquesina inicial**: con una segunda capa en **contracorriente** (misma cinta al 26% de opacidad, dirección opuesta) para dar profundidad.
-- **Rótulo regenerado** (JESÚS FERRER GARCÍA): destello verde al completar cada ciclo del scramble.
-- **Barra de progreso de scroll** (superior, `signal-red`): transform `scaleX`, escala en compositor.
-- **Indicador REC** pulsante en las tarjetas de vídeo al estar en pantalla, en hover o al tocarlas (IntersectionObserver ligero, 8 nodos).
-- Movimientos preexistentes conservados: orbes orgánicos, shimmer de titulares, la lluvia de la matrix (canvas con pausa fuera de pantalla y DPR limitado a 1.5 para aligerar retina), cinta de créditos lateral y nombre que se regenera (scramble), rotación de logs del terminal.
-- **Nota:** las animaciones corren también con "Reducir movimiento" activado en el sistema (ajuste deliberado para este proyecto).
-
-## Imágenes
-
-- Hero con `assets/vintage_mixing.webp` (sin marcas de agua ni estampado del logo).
-- Conversión de imágenes a **WebP** para aligerar la carga (`vintage_mixing`, `camera_rig`, `consola_mezcla`, `mixing_console_bg`, `server_room`, `retrato_formal`, `blog_*`).
-- Eliminado `broadcast_control.png` (en desuso).
-
-## Blog (Blogger, feed público)
-
-- `index.html` / `blog.html` / `post.html` cargan los artículos desde el **feed público de Blogger** mediante **JSONP** (`…/feeds/posts/default?alt=json-in-script&callback=…`). **No usa API key.**
-- `BLOGGER_BLOG_ID = "8737045333650211847"`; blog: `https://chusbzn.blogspot.com`.
-- Por qué JSONP: el feed no envía cabecera `Access-Control-Allow-Origin`, así que `fetch()` lo bloquea por CORS; JSONP lo evita. La CSP de `blog.html`/`post.html` incluye `https://chusbzn.blogspot.com` en `script-src`.
-- Post individual: se pide la entrada por su id numérico (`…/feeds/posts/default/<id>?alt=json-in-script&callback=…`).
-- Miniaturas: el `media$thumbnail` (`=s72-c`) se reescala a `=w640-h360-c` para las tarjetas; si no hay imagen se usa el primer `<img>` del contenido y, como último recurso, un asset local (`onerror`).
-- Si el feed falla, se muestra el **fallback con contenido de ejemplo**.
-
-> La antigua **Blogger API v3** con `API_KEY` quedó descartada: su clave devolvía `400 API_KEY_INVALID` (y en localhost daba `403` por restricción de referer). El feed público no necesita credenciales.
-
-## Desarrollo local
-
-El sitio **requiere** un servidor con soporte de rangos (HTTP Range/206) para la reproducción de los vídeos en Safari/iOS (en ordenadores también evita estados de vídeo pausado). **No usar** `python3 -m http.server`.
+Para probar localmente con soporte real de streaming de vídeo (`HTTP 206 Partial Content`) y compresión gzip:
 
 ```bash
-node srv.mjs 8081            # servidor local: gzip + Range/206 + caché/304
-npx --yes cloudflared tunnel --url http://localhost:8081   # vista compartida (opcional)
+node srv.mjs 8081
+# Abrir http://localhost:8081/
 ```
 
-Cabeceras de caché del servidor local:
+### Publicación en GitHub Pages
 
-- `index.html`, `.js`, `.css`, `.json`, `.txt` → `Cache-Control: no-cache, must-revalidate` (evita contenido obsoleto durante el desarrollo).
-- Imágenes y demás assets → `Cache-Control: public, max-age=604800`.
-- Soporte de `304 Not Modified` vía `Last-Modified` + `If-Modified-Since`.
+1. Verificar sintaxis JS (`node --check js/i18n.js js/translations.js js/consent-ga.js`), enlaces locales, JSON-LD y ausencia de archivos temporales.
+2. Hacer `commit` y `push` a `origin/main` (GitHub Pages compila y publica automáticamente en `https://chusbzn.com/` en ~30–60 segundos).
+3. Validar en producción: `HTTP 200` en rutas principales, `HTTP 206` en MP4 y auditoría Lighthouse.
 
-## Publicación
+### Restauración rápida (rollback)
 
-- GitHub Pages despliega desde la rama **`main`**, directorio raíz.
-- `CNAME = chusbzn.com`; HTTPS forzado y verificado en Pages.
-- `www.chusbzn.com` redirige (301) al apex.
-- `.nojekyll` es imprescindible: evita que Jekyll procese `css/tailwind.css` y los vídeos.
-- Tras cada publicación se verifica byte a byte (SHA-256) local vs producción y se comprueba el estado `built` de Pages.
+En caso de necesitar volver al estado anterior al gran rediseño de diciembre 2026:
 
-## Verificación (batería de pruebas)
-
-Antes de publicar se ejecuta una batería automática (Chrome headless vía CDP) que comprueba:
-
-- **i18n**: las 4 páginas × 10 idiomas (índice, perfil, blog, post) con 0 claves vacías/incorrectas y 0 errores JS.
-- **Meta/redes**: `og:title`, `og:description`, `twitter:*`, `meta description` y `og:locale` correctos por idioma.
-- **Responsive**: sin scroll horizontal a 390px y 756px en las 4 páginas.
-- **Formularios**: contacto del index (payload, éxito y error) y comentario del post (persistencia y render).
-- **Interacción**: cambio de idioma en contenido dinámico, modal de vídeo y menú móvil.
-- **Enlaces**: sin enlaces locales rotos (el blog carga desde el feed público de Blogger; ya no hay `403` de la API v3).
-
-## Documentos internos
-
-`STRATEGIA.md` y `STRATEGIA_COPY.md` son documentos de trabajo internos y **no se publican** (excluidos en `.gitignore`).
+```bash
+git checkout backup/pre-upgrade-2026-12-14
+```
