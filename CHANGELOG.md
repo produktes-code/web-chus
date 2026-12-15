@@ -4,6 +4,16 @@ Registro cronológico de mejoras desplegadas en producción (`main` → GitHub P
 
 ---
 
+## [v2.6.1] — 2026-12-15
+
+### Refuerzo de posicionamiento Google SEO, enlazado interno y Video Sitemap
+- **Grafo de entidad y catálogo estructurado (`LocalBusiness` / `Person`):** actualizado `logo` oficial `512×512`, ampliado `sameAs` (Google Business Profile, Blogger, Spotify, SoundCloud) en `index.html`, `ca/index.html`, `en/index.html` y perfiles, y enriquecido `hasOfferCatalog` con las 15 URLs comerciales.
+- **Distribución de autoridad interna (PageRank):** añadida la 3.ª columna del pie de página (`Servicios en Barcelona` / `Serveis a Barcelona` / `Services in Barcelona`) en las 3 portadas y en las landings prioritarias, elevando el enlazado interno entrante de las 15 landings comerciales.
+- **Optimización SEO de `/videos/` (10 páginas) y `sitemap.xml`:** nuevos `<title>` (55–60 caracteres), `<meta description>` (151–159 caracteres), `VideoObject` con `encodingFormat: "video/mp4"`, enlaces cruzados hacia servicios y sincronización completa de `<video:title>` / `<video:description>` en `sitemap.xml`.
+- **Refuerzo E-E-A-T y CTR en landings de alta impresión:** potenciadas `video-corporativo-barcelona.html` (1.186 impresiones GSC) y `eventos-sonido-iluminacion-barcelona.html` (411 impresiones GSC), y ajustada la meta description de `partner-agencias-barcelona.html` (154 caracteres, sin truncamiento en SERP).
+
+---
+
 ## [v2.6.0] — 2026-12-15
 
 ### Movimiento orgánico GPU, vídeos CFR y Accesibilidad 100/100 (`d0294e3`)
