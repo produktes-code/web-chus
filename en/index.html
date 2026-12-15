@@ -385,13 +385,38 @@
         outline: 2px solid var(--signal-red);
         outline-offset: 2px;
     }
+    .skip-link {
+        position: absolute;
+        left: -9999px;
+        top: auto;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        z-index: 10000;
+    }
+    .skip-link:focus-visible {
+        position: fixed;
+        left: 16px;
+        top: 16px;
+        width: auto;
+        height: auto;
+        padding: 12px 16px;
+        background: #000;
+        color: #fff;
+        border: 2px solid var(--signal-red);
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+    main:focus { outline: none; }
 
-    .btn-cta whitespace-normal {
+    .btn-cta {
         position: relative;
         overflow: hidden;
         isolation: isolate;
     }
-    .btn-cta whitespace-normal::after {
+    .btn-cta::after {
         content: '';
         position: absolute;
         top: 0; left: -120%;
@@ -400,8 +425,9 @@
         transform: skewX(-20deg);
         transition: left 0.55s ease;
         z-index: -1;
+        pointer-events: none;
     }
-    .btn-cta whitespace-normal:hover::after {
+    .btn-cta:hover::after {
         left: 160%;
     }
 
@@ -494,6 +520,45 @@
         0%   { transform: translateY(0) scale(1); opacity: 0.75; }
         50%  { transform: translateY(-3px) scale(1.04); opacity: 1; }
         100% { transform: translateY(-6px) scale(1); opacity: 0.88; }
+    }
+    /* Iconos rojos de Servicios: intermitencia luminosa orgánica y flotación GPU (cero repaint) */
+    .icon-float-glow {
+        display: block;
+        filter: drop-shadow(0 0 8px rgba(255, 31, 31, 0.58));
+        animation: service-icon-breathe 3.2s ease-in-out infinite;
+        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        transform-origin: center center;
+        will-change: transform, opacity;
+    }
+    .glass-panel:hover .icon-float-glow {
+        transform: translate3d(0, -3px, 0) scale(1.14);
+    }
+    #servicios .grid > :nth-child(1) .icon-float-glow { animation-delay: 0s; }
+    #servicios .grid > :nth-child(2) .icon-float-glow { animation-delay: 0.45s; }
+    #servicios .grid > :nth-child(3) .icon-float-glow { animation-delay: 0.9s; }
+    #servicios .grid > :nth-child(4) .icon-float-glow { animation-delay: 1.35s; }
+    #servicios .grid > :nth-child(5) .icon-float-glow { animation-delay: 1.8s; }
+    #servicios .grid > :nth-child(6) .icon-float-glow { animation-delay: 2.25s; }
+    #servicios .grid > :nth-child(7) .icon-float-glow { animation-delay: 2.7s; }
+    @keyframes service-icon-breathe {
+        0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.44; }
+        32%      { transform: translate3d(0, -4px, 0) scale(1.07); opacity: 1; }
+        58%      { transform: translate3d(0, -2px, 0) scale(1.02); opacity: 0.68; }
+        80%      { transform: translate3d(0, -5px, 0) scale(1.08); opacity: 1; }
+    }
+    /* Imagotipos del Ecosistema IA: flotación sutil orgánica escalonada (CSS puro GPU) */
+    #ecosistema .glass-panel img {
+        filter: drop-shadow(0 4px 12px rgba(255, 31, 31, 0.32));
+        animation: eco-imagotype-float 4s ease-in-out infinite alternate;
+        will-change: transform, opacity;
+    }
+    #ecosistema .grid > :nth-child(1) img { animation-delay: 0s; }
+    #ecosistema .grid > :nth-child(2) img { animation-delay: 0.85s; }
+    #ecosistema .grid > :nth-child(3) img { animation-delay: 1.7s; }
+    @keyframes eco-imagotype-float {
+        0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.78; }
+        50%  { transform: translate3d(0, -4px, 0) scale(1.04); opacity: 1; }
+        100% { transform: translate3d(0, -6px, 0) scale(1.02); opacity: 0.9; }
     }
 
     /* Animated Motion Text (Kinetic Titulares con Shimmer Rojo y Blanco) */
@@ -1106,39 +1171,50 @@
     }
     
 
-    /* ═══ FLUIDEZ 60FPS: aislamiento GPU de vídeo hero y marquesinas sin salto ═══ */
-    .marquee-container { contain: layout paint style; }
+    /* ═══ FLUIDEZ 60FPS: aislamiento GPU de vídeo hero, contención y marquesinas sin salto ═══ */
+    #servicios, #oferta, #ecosistema, #showcase, #metodo, #presupuesto { contain: layout style; }
+    .marquee-container, .cine-marquee { contain: layout paint style; }
     .marquee-track { padding-right: 2rem; animation: marquee-scroll 22s linear infinite !important; }
     .marquee-container + .marquee-container .marquee-track { animation-duration: 18s !important; }
     .marquee-track--back { display: none !important; }
-    .marquee-container.is-offscreen .marquee-track { animation-play-state: paused !important; }
+    .marquee-container.is-offscreen .marquee-track,
+    .cine-marquee.is-offscreen .cine-marquee__track { animation-play-state: paused !important; }
     #hero-spot { transform: translateZ(0); }
-    /* Micro-pulso suave en iconos y Ver servicio (compatible incluso si el SO activa Reducir movimiento) */
+    /* Intermitencia luminosa orgánica en iconos y Ver servicio (sin movimiento espacial si el SO activa Reducir movimiento) */
     @media (prefers-reduced-motion: reduce) {
-        .animated-icon, .icon-float-glow {
-            animation: icon-soft-pulse 3.6s ease-in-out infinite alternate !important;
+        .icon-float-glow {
+            animation: icon-signal-pulse 2.2s ease-in-out infinite alternate !important;
+            transform: none !important;
+        }
+        .animated-icon, #ecosistema .glass-panel img {
+            animation: eco-soft-pulse 2.8s ease-in-out infinite alternate !important;
             transform: none !important;
         }
         .servicio-link {
-            animation: servicioBlink 2.2s ease-in-out infinite !important;
+            animation: servicioBlink 2.0s ease-in-out infinite !important;
         }
         .marquee-track { animation-duration: 28s !important; }
     }
-    @keyframes icon-soft-pulse {
-        0%   { opacity: 0.68; }
+    @keyframes icon-signal-pulse {
+        0%   { opacity: 0.34; }
+        100% { opacity: 1; }
+    }
+    @keyframes eco-soft-pulse {
+        0%   { opacity: 0.52; }
         100% { opacity: 1; }
     }
 </style>
 <link rel="stylesheet" href="../css/mobile-nav.css"/>
 </head>
 <body class="bg-black text-white selection:bg-signal-red selection:text-white blueprint-grid" id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
 <div aria-hidden="true" class="scroll-progress" id="scroll-progress"></div>
 <div class="bg-grain"></div>
 <!-- ═══ HEADER / NAVIGATION UNIFICADA (URLs de Redes Verificadas al 100%) ═══ -->
 <header class="fixed top-0 w-full z-50 bg-black/95 border-b border-white/10 h-20 transition-all duration-300">
 <div class="max-w-[1600px] mx-auto px-6 sm:px-10 h-full flex justify-between items-center">
 <!-- Brand Logo (Original Logo Image assets/logo.jpg) -->
-<a class="flex items-center gap-3 text-decoration-none group" data-i18n="t_128" href="#top" id="brand-logo"><img alt="CHUS BZN Logo Oficial" class="h-11 sm:h-12 w-auto object-contain border border-white/20 p-0.5 rounded group-hover:border-signal-red transition-all group-hover:scale-105" src="/assets/logo.jpg"/><span class="hidden sm:inline-block font-mono text-[10px] text-white/50 tracking-widest uppercase border-l border-white/20 pl-3">AUDIOVISUAL SERVICES &amp; AI HUB</span></a>
+<a class="flex items-center gap-3 text-decoration-none group" data-i18n="t_128" href="#top" id="brand-logo"><img alt="CHUS BZN Logo Oficial" class="h-11 sm:h-12 w-auto object-contain border border-white/20 p-0.5 rounded group-hover:border-signal-red transition-all group-hover:scale-105" decoding="async" height="192" src="/assets/logo.jpg" width="192"/><span class="hidden sm:inline-block font-mono text-[10px] text-white/70 tracking-widest uppercase border-l border-white/20 pl-3">AUDIOVISUAL SERVICES &amp; AI HUB</span></a>
 <!-- Desktop Navigation (6 enlaces limpios) -->
 <nav aria-label="Main navigation" class="hidden xl:flex items-center gap-7 font-mono text-xs uppercase tracking-widest text-white/80" data-i18n-aria="t_aria_nav">
 <a class="hover:text-signal-red transition-colors text-sm sm:text-base" data-i18n="t_nav_services" href="#servicios">01. Services</a>
@@ -1153,36 +1229,36 @@
 <!-- Direct Social SVG Logos Bar (Sin textos entre paréntesis) -->
 <div class="hidden lg:flex items-center gap-3 pr-3 border-r border-white/10">
 <!-- YouTube Oficial -->
-<a class="p-2 bg-white/5 hover:bg-signal-red text-white transition-all rounded-full" data-i18n-title="t_ss_youtube" href="https://www.youtube.com/@chus_bzn" rel="noopener" target="_blank" title="YouTube – Official Channel">
-<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
+<a aria-label="YouTube – Official Channel" class="p-2 bg-white/5 hover:bg-signal-red text-white transition-all rounded-full" data-i18n-title="t_ss_youtube" href="https://www.youtube.com/@chus_bzn" rel="noopener" target="_blank" title="YouTube – Official Channel">
+<svg aria-hidden="true" focusable="false" class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
 </a>
 <!-- Instagram Reels & Lab -->
-<a class="p-2 bg-white/5 hover:bg-signal-red text-white transition-all rounded-full" data-i18n-title="t_ss_instagram" href="https://www.instagram.com/chus_bzn" rel="noopener" target="_blank" title="Instagram Reels &amp; Lab">
-<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+<a aria-label="Instagram Reels &amp; Lab" class="p-2 bg-white/5 hover:bg-signal-red text-white transition-all rounded-full" data-i18n-title="t_ss_instagram" href="https://www.instagram.com/chus_bzn" rel="noopener" target="_blank" title="Instagram Reels &amp; Lab">
+<svg aria-hidden="true" focusable="false" class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
 </a>
 <!-- Google Business Profile (ficha local) -->
-<a class="p-2 bg-white/5 hover:bg-signal-red text-white transition-all rounded-full" data-i18n-title="t_ss_google" href="https://share.google/fXVxY81A8mp7hQTqn" rel="noopener" target="_blank" title="Google Business Profile – Local listing">
-<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"></path></svg>
+<a aria-label="Google Business Profile – Local listing" class="p-2 bg-white/5 hover:bg-signal-red text-white transition-all rounded-full" data-i18n-title="t_ss_google" href="https://share.google/fXVxY81A8mp7hQTqn" rel="noopener" target="_blank" title="Google Business Profile – Local listing">
+<svg aria-hidden="true" focusable="false" class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"></path></svg>
 </a>
 <!-- Spotify Artista -->
-<a class="p-2 bg-white/5 hover:bg-signal-red text-white transition-all rounded-full" data-i18n-title="t_ss_spotify" href="https://open.spotify.com/intl-es/artist/0n4agjgaicmPmX8xXXADHL?si=BT-gHD11TIGBOuNvRn8hkA" rel="noopener" target="_blank" title="Spotify – Artist Profile · LERM (Jesús Ferrer García)">
-<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M12 0C5.376 0 0 5.376 0 12s5.376 12 12 12 12-5.376 12-12S18.624 0 12 0zm5.521 17.341c-.217.357-.681.469-1.038.252-2.846-1.74-6.429-2.133-10.65-1.167-.406.094-.813-.162-.906-.568-.094-.406.162-.813.568-.906 4.624-1.056 8.583-.604 11.774 1.348.357.217.469.681.252 1.041zm1.474-3.272c-.273.444-.852.585-1.296.313-3.257-2.002-8.223-2.584-12.077-1.414-.504.153-1.033-.133-1.186-.637-.153-.504.133-1.033.637-1.186 4.409-1.338 9.873-.692 13.609 1.628.444.273.585.852.313 1.296zm.127-3.411c-3.906-2.319-10.354-2.533-14.108-1.393-.6.182-1.237-.162-1.419-.762-.182-.6.162-1.237.762-1.419 4.312-1.309 11.433-1.055 15.93 1.614.54.32.718 1.02.398 1.56-.32.54-1.02.718-1.563.399z"></path></svg>
+<a aria-label="Spotify – Artist Profile" class="p-2 bg-white/5 hover:bg-signal-red text-white transition-all rounded-full" data-i18n-title="t_ss_spotify" href="https://open.spotify.com/intl-es/artist/0n4agjgaicmPmX8xXXADHL?si=BT-gHD11TIGBOuNvRn8hkA" rel="noopener" target="_blank" title="Spotify – Artist Profile · LERM (Jesús Ferrer García)">
+<svg aria-hidden="true" focusable="false" class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M12 0C5.376 0 0 5.376 0 12s5.376 12 12 12 12-5.376 12-12S18.624 0 12 0zm5.521 17.341c-.217.357-.681.469-1.038.252-2.846-1.74-6.429-2.133-10.65-1.167-.406.094-.813-.162-.906-.568-.094-.406.162-.813.568-.906 4.624-1.056 8.583-.604 11.774 1.348.357.217.469.681.252 1.041zm1.474-3.272c-.273.444-.852.585-1.296.313-3.257-2.002-8.223-2.584-12.077-1.414-.504.153-1.033-.133-1.186-.637-.153-.504.133-1.033.637-1.186 4.409-1.338 9.873-.692 13.609 1.628.444.273.585.852.313 1.296zm.127-3.411c-3.906-2.319-10.354-2.533-14.108-1.393-.6.182-1.237-.162-1.419-.762-.182-.6.162-1.237.762-1.419 4.312-1.309 11.433-1.055 15.93 1.614.54.32.718 1.02.398 1.56-.32.54-1.02.718-1.563.399z"></path></svg>
 </a>
 <!-- SoundCloud Oficial -->
-<a class="p-2 bg-white/5 hover:bg-signal-red text-white transition-all rounded-full" data-i18n-title="t_ss_soundcloud" href="https://on.soundcloud.com/bOLh2noHDB770HITNj" rel="noopener" target="_blank" title="SoundCloud – Official CHUS BZN">
-<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M1.175 12.225c-.05 0-.096.038-.104.092L.008 18.72c-.008.06.034.112.094.112h1.177c.056 0 .103-.045.103-.103l.094-6.41c.008-.057-.038-.104-.094-.104H1.175zm2.095-1.472c-.056 0-.103.045-.103.103l-.297 7.76c-.008.057.038.104.094.104h1.186c.056 0 .103-.045.103-.103l.297-7.76c.008-.057-.038-.104-.094-.104H3.27zm2.112-1.074c-.056 0-.103.045-.103.103l-.224 8.835c-.008.057.038.104.094.104h1.186c.056 0 .103-.045.103-.103l.224-8.835c.008-.057-.038-.104-.094-.104H5.382zm2.112-1.127c-.056 0-.103.045-.103.103l-.15 9.96c-.008.057.038.104.094.104h1.186c.056 0 .103-.045.103-.103l.15-9.96c.008-.057-.038-.104-.094-.104H7.494zm2.112-.66c-.056 0-.103.045-.103.103l-.078 10.62c0 .057.046.103.103.103h1.186c.056 0 .103-.045.103-.103l.078-10.62c0-.057-.046-.103-.103-.103H9.606zm13.197 3.513c-.58 0-1.136.143-1.626.398C20.73 9.4 18.57 7.5 16.02 7.5c-.53 0-1.04.08-1.52.23-.27-2.14-2.1-3.8-4.32-3.8-.18 0-.35.01-.52.03-.06.01-.1.06-.1.12l.06 14.65c0 .06.05.1.1.1h13.17c1.7 0 3.09-1.38 3.09-3.09 0-1.7-1.38-3.09-3.09-3.09z"></path></svg>
+<a aria-label="SoundCloud – Official CHUS BZN" class="p-2 bg-white/5 hover:bg-signal-red text-white transition-all rounded-full" data-i18n-title="t_ss_soundcloud" href="https://on.soundcloud.com/bOLh2noHDB770HITNj" rel="noopener" target="_blank" title="SoundCloud – Official CHUS BZN">
+<svg aria-hidden="true" focusable="false" class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M1.175 12.225c-.05 0-.096.038-.104.092L.008 18.72c-.008.06.034.112.094.112h1.177c.056 0 .103-.045.103-.103l.094-6.41c.008-.057-.038-.104-.094-.104H1.175zm2.095-1.472c-.056 0-.103.045-.103.103l-.297 7.76c-.008.057.038.104.094.104h1.186c.056 0 .103-.045.103-.103l.297-7.76c.008-.057-.038-.104-.094-.104H3.27zm2.112-1.074c-.056 0-.103.045-.103.103l-.224 8.835c-.008.057.038.104.094.104h1.186c.056 0 .103-.045.103-.103l.224-8.835c.008-.057-.038-.104-.094-.104H5.382zm2.112-1.127c-.056 0-.103.045-.103.103l-.15 9.96c-.008.057.038.104.094.104h1.186c.056 0 .103-.045.103-.103l.15-9.96c.008-.057-.038-.104-.094-.104H7.494zm2.112-.66c-.056 0-.103.045-.103.103l-.078 10.62c0 .057.046.103.103.103h1.186c.056 0 .103-.045.103-.103l.078-10.62c0-.057-.046-.103-.103-.103H9.606zm13.197 3.513c-.58 0-1.136.143-1.626.398C20.73 9.4 18.57 7.5 16.02 7.5c-.53 0-1.04.08-1.52.23-.27-2.14-2.1-3.8-4.32-3.8-.18 0-.35.01-.52.03-.06.01-.1.06-.1.12l.06 14.65c0 .06.05.1.1.1h13.17c1.7 0 3.09-1.38 3.09-3.09 0-1.7-1.38-3.09-3.09-3.09z"></path></svg>
 </a>
 <!-- LinkedIn Oficial -->
-<a class="p-2 bg-white/5 hover:bg-signal-red text-white transition-all rounded-full" data-i18n-title="t_ss_linkedin" href="https://www.linkedin.com/in/chusbzn" rel="noopener" target="_blank" title="LinkedIn – Official Profile">
-<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.7a1.63 1.63 0 1 0 1.63 1.63A1.63 1.63 0 0 0 7.86 6.7z"></path></svg>
+<a aria-label="LinkedIn – Official Profile" class="p-2 bg-white/5 hover:bg-signal-red text-white transition-all rounded-full" data-i18n-title="t_ss_linkedin" href="https://www.linkedin.com/in/chusbzn" rel="noopener" target="_blank" title="LinkedIn – Official Profile">
+<svg aria-hidden="true" focusable="false" class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.7a1.63 1.63 0 1 0 1.63 1.63A1.63 1.63 0 0 0 7.86 6.7z"></path></svg>
 </a>
 <!-- TikTok Oficial -->
-<a class="p-2 bg-white/5 hover:bg-signal-red text-white transition-all rounded-full" data-i18n-title="t_ss_tiktok" href="https://www.tiktok.com/@chusbzn" rel="noopener" target="_blank" title="TikTok – Official Channel">
-<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"></path></svg>
+<a aria-label="TikTok – Official Channel" class="p-2 bg-white/5 hover:bg-signal-red text-white transition-all rounded-full" data-i18n-title="t_ss_tiktok" href="https://www.tiktok.com/@chusbzn" rel="noopener" target="_blank" title="TikTok – Official Channel">
+<svg aria-hidden="true" focusable="false" class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"></path></svg>
 </a>
 <!-- GitHub Pool -->
-<a class="p-2 bg-white/5 hover:bg-signal-red text-white transition-all rounded-full" data-i18n-title="t_ss_github" href="https://github.com/produktes-code" rel="noopener" target="_blank" title="GitHub Pool Repositories">
-<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path></svg>
+<a aria-label="GitHub Pool Repositories" class="p-2 bg-white/5 hover:bg-signal-red text-white transition-all rounded-full" data-i18n-title="t_ss_github" href="https://github.com/produktes-code" rel="noopener" target="_blank" title="GitHub Pool Repositories">
+<svg aria-hidden="true" focusable="false" class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path></svg>
 </a>
 </div>
 <!-- Selector de Idiomas i18n -->
@@ -1210,7 +1286,7 @@
 </header>
 <nav aria-label="Main navigation" class="mnav xl:hidden"><div class="mnav-track"><a href="#servicios" data-i18n="t_nav_services">01. Services</a><a href="../videos/" data-i18n="t_129">02. Where to See Jobs</a><a href="#ecosistema" data-i18n="t_nav_ai">03. AI Ecosystem</a><a href="#showcase" data-i18n="t_130">04. Live Videos</a><a href="/en/perfil.html" data-i18n="t_131">05. Curriculum</a><a href="../blog.html" data-i18n="t_132">06. Blog</a><a href="#presupuesto" data-i18n="t_142" class="mnav-cta">07. Request a quote</a></div></nav>
 
-<main class="relative z-10 pt-20">
+<main class="relative z-10 pt-20" id="main-content" tabindex="-1">
 <!-- Dynamic Glow & Organic Orbs Background -->
 <div class="organic-orb-1"></div>
 <div class="organic-orb-2"></div>
@@ -1220,9 +1296,9 @@
 <div aria-hidden="true" style="position:absolute;inset:0;background-image:url('/assets/vintage_mixing.webp');background-size:cover;background-position:center;opacity:0.30;pointer-events:none;z-index:0"></div>
 <!-- Spot panorámico 16:9 a ancho completo, edge-to-edge, arriba del claim (sin recortes ni margen) -->
 <div class="relative w-full overflow-hidden bg-black" style="margin-bottom:32px;z-index:10">
-<video class="w-full block" id="hero-spot" disableRemotePlayback disablePictureInPicture loop="" muted="" playsinline="" poster="/assets/presentacion_poster.webp" preload="none" src="/assets/proxy/presentacion_revenges.mp4" style="aspect-ratio:16/9;object-fit:contain"></video>
-<button class="absolute top-3 right-3 inline-flex items-center gap-2 rounded-full bg-black/70 border border-white/20 text-white font-mono uppercase tracking-widest px-3.5 py-2 hover:border-signal-red hover:text-signal-red transition-all cursor-pointer" id="hero-spot-toggle" style="z-index:20;font-size:10px" type="button">
-<span aria-hidden="true">🔇</span><span id="hero-spot-toggle-label">ACTIVAR SONIDO</span>
+<video class="w-full block" id="hero-spot" disableRemotePlayback disablePictureInPicture loop="" muted="" playsinline="" poster="/assets/presentacion_poster.webp" preload="none" style="aspect-ratio:16/9;object-fit:contain"></video>
+<button aria-label="Enable sound" class="absolute top-3 right-3 inline-flex items-center gap-2 rounded-full bg-black/70 border border-white/20 text-white font-mono uppercase tracking-widest px-3.5 py-2 hover:border-signal-red hover:text-signal-red transition-all cursor-pointer" id="hero-spot-toggle" style="z-index:20;font-size:10px" type="button">
+<span aria-hidden="true">🔇</span><span id="hero-spot-toggle-label">ENABLE SOUND</span>
 </button>
 <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-20" style="background:linear-gradient(to top,rgba(6,6,11,0.88) 0%,rgba(6,6,11,0.28) 55%,transparent 100%);z-index:12"></div>
 <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-white/15" style="z-index:18"><div id="hero-spot-progress" style="height:100%;width:100%;background:#FF1F1F;transform-origin:left center;transform:scaleX(0);will-change:transform"></div></div>
@@ -1255,7 +1331,7 @@
 
 <!-- Editorial Verified Credits Strip (E-E-A-T B2B Social Proof) -->
 <div id="hero-credits-strip" class="border-t border-white/10 w-full text-center" style="max-width:1100px;margin-top:32px;padding:26px 12px 34px;display:flex;flex-direction:column;align-items:center;gap:14px">
-<p class="font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] text-white/50">TRACK RECORD (+33 YEARS) ON PRODUCTIONS FOR &amp; WITH:</p>
+<p class="font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] text-white/70">TRACK RECORD (+33 YEARS) ON PRODUCTIONS FOR &amp; WITH:</p>
 <div class="font-mono text-[11px] sm:text-xs tracking-widest uppercase" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px"><span class="text-white/70 hover:text-white transition-colors">TV3</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">TVE</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">GESTMUSIC</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">VISIONA TV</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">EL TERRAT</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">NETFLIX</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">HBO</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">COCA-COLA</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">NIKE</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">SAMSUNG</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">SONY PICTURES</span> <span class="text-signal-red/70" aria-hidden="true">·</span> <span class="text-white/70 hover:text-white transition-colors">APPLE</span></div>
 <div class="font-mono text-[11px] uppercase tracking-wider" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 32px;padding-top:6px">
 <a class="text-white/75 hover:text-signal-red transition-colors" href="/en/perfil.html#trayectoria">View full career &amp; FPCAT accreditations →</a>
@@ -1329,32 +1405,32 @@
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
 <div class="glass-panel p-6 border border-white/15 flex flex-col h-full reveal reveal-delay hover:border-signal-red/40">
-<svg class="w-8 h-8 text-signal-red icon-float-glow mb-3" fill="currentColor" viewbox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"></path></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_video_title">CORPORATE VIDEO &amp; SPOTS</h3>
+<svg aria-hidden="true" class="w-8 h-8 text-signal-red icon-float-glow mb-3" fill="currentColor" focusable="false" viewbox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"></path></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_video_title">CORPORATE VIDEO &amp; SPOTS</h3>
 <p class="font-sans text-lg sm:text-xl text-white/95 leading-relaxed flex-1 text-left" data-i18n="t_serv_video_desc">Corporate videos, advertising spots and social pieces. Script, shoot, editing, colour and sound optimised for each format and goal.</p>
 </div>
 <div class="glass-panel p-6 border border-white/15 flex flex-col h-full reveal reveal-delay hover:border-signal-red/40">
-<svg class="w-8 h-8 text-signal-red icon-float-glow mb-3" fill="currentColor" viewbox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"></path></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_stream_title">STREAMING &amp; PODCAST</h3>
+<svg aria-hidden="true" class="w-8 h-8 text-signal-red icon-float-glow mb-3" fill="currentColor" focusable="false" viewbox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"></path></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_stream_title">STREAMING &amp; PODCAST</h3>
 <p class="font-sans text-lg sm:text-xl text-white/95 leading-relaxed flex-1 text-left" data-i18n="t_serv_stream_desc">Production, technical direction, multi-camera capture, switching, graphics, live broadcast and post-production for professional podcast/videocast.</p>
 </div>
 <div class="glass-panel p-6 border border-white/15 flex flex-col h-full reveal reveal-delay hover:border-signal-red/40">
-<svg class="w-8 h-8 text-signal-red icon-float-glow mb-3" fill="currentColor" viewbox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"></path></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_sound_title">SOUND &amp; MUSIC</h3>
+<svg aria-hidden="true" class="w-8 h-8 text-signal-red icon-float-glow mb-3" fill="currentColor" focusable="false" viewbox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"></path></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_sound_title">SOUND &amp; MUSIC</h3>
 <p class="font-sans text-lg sm:text-xl text-white/95 leading-relaxed flex-1 text-left" data-i18n="t_serv_sound_desc">Sound design, voice-overs, Foley, mixing, music composition/adaptation and a sound identity consistent with your brand.</p>
 </div>
 <div class="glass-panel p-6 border border-white/15 flex flex-col h-full reveal reveal-delay hover:border-signal-red/40">
-<svg class="w-8 h-8 text-signal-red icon-float-glow mb-3" fill="currentColor" viewbox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 000-1.41l-2.34-2.34a.996.996 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"></path></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_advisor_title">TECHNICAL ADVISORY &amp; PROJECT DEVELOPMENT</h3>
+<svg aria-hidden="true" class="w-8 h-8 text-signal-red icon-float-glow mb-3" fill="currentColor" focusable="false" viewbox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 000-1.41l-2.34-2.34a.996.996 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"></path></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_advisor_title">TECHNICAL ADVISORY &amp; PROJECT DEVELOPMENT</h3>
 <p class="font-sans text-lg sm:text-xl text-white/95 leading-relaxed flex-1 text-left" data-i18n="t_serv_advisor_desc">Technical audit, pre-production, planning, optimised budget, AI integration and end-to-end support from idea to delivery.</p>
 </div>
 <div class="glass-panel p-6 border border-white/15 flex flex-col h-full reveal reveal-delay hover:border-signal-red/40">
-<svg class="w-8 h-8 text-signal-red icon-float-glow mb-3" fill="currentColor" viewbox="0 0 24 24"><path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"></path></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_web_title">WEBSITES &amp; APPS</h3>
+<svg aria-hidden="true" class="w-8 h-8 text-signal-red icon-float-glow mb-3" fill="currentColor" focusable="false" viewbox="0 0 24 24"><path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"></path></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_web_title">WEBSITES &amp; APPS</h3>
 <p class="font-sans text-lg sm:text-xl text-white/95 leading-relaxed flex-1 text-left" data-i18n="t_serv_web_desc">Web design and development, landing pages, corporate sites, technical/on-page SEO, eCommerce and conversion-oriented functional apps.</p>
 </div>
 <div class="glass-panel p-6 border border-white/15 flex flex-col h-full reveal reveal-delay hover:border-signal-red/40">
-<svg class="w-8 h-8 text-signal-red icon-float-glow mb-3" fill="currentColor" viewbox="0 0 24 24"><circle cx="9" cy="9" r="4"></circle><path d="M9 15c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4zm7.76-9.64l-1.68 1.69c.84 1.18.84 2.71 0 3.89l1.68 1.69c2.02-2.02 2.02-5.07 0-7.27zM20.07 2l-1.63 1.63c2.77 3.02 2.77 7.56 0 10.74L20.07 16c3.9-3.89 3.91-9.95 0-14z"></path></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_dj_title">DJ SESSIONS &amp; PERFORMANCES</h3>
+<svg aria-hidden="true" class="w-8 h-8 text-signal-red icon-float-glow mb-3" fill="currentColor" focusable="false" viewbox="0 0 24 24"><circle cx="9" cy="9" r="4"></circle><path d="M9 15c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4zm7.76-9.64l-1.68 1.69c.84 1.18.84 2.71 0 3.89l1.68 1.69c2.02-2.02 2.02-5.07 0-7.27zM20.07 2l-1.63 1.63c2.77 3.02 2.77 7.56 0 10.74L20.07 16c3.9-3.89 3.91-9.95 0-14z"></path></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_dj_title">DJ SESSIONS &amp; PERFORMANCES</h3>
 <p class="font-sans text-lg sm:text-xl text-white/95 leading-relaxed flex-1 text-left" data-i18n="t_serv_dj_desc">DJ sets, live shows, corporate events, festivals, synchronised visuals and full technical production for live shows.</p>
 </div>
 <div class="col-span-1 sm:col-span-2 lg:col-span-3 xl:col-span-4 flex justify-center">
 <div class="glass-panel p-6 border border-white/15 flex flex-col h-full max-w-md">
-<svg class="w-8 h-8 text-signal-red icon-float-glow mb-3" fill="currentColor" viewbox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"></path></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_master_title">MASTERING &amp; FORMAT CONVERSION</h3>
+<svg aria-hidden="true" class="w-8 h-8 text-signal-red icon-float-glow mb-3" fill="currentColor" focusable="false" viewbox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"></path></svg><h3 class="font-headline text-xl sm:text-2xl uppercase text-signal-red mb-3" data-i18n="t_serv_master_title">MASTERING &amp; FORMAT CONVERSION</h3>
 <p class="font-sans text-lg sm:text-xl text-white/95 leading-relaxed flex-1" data-i18n="t_serv_master_desc">Mastering for multiple platforms, format conversion, LUFS normalisation, delivery tailored to specs (16:9/9:16/1:1) and optimisation for web/streaming.</p>
 </div>
 </div>
@@ -1384,7 +1460,7 @@
 <!-- App 01: Studio Pro Suite (Con Imagotipo Propietario icon_sps.png) -->
 <div class="glass-panel p-8 border border-white/15 space-y-4">
 <div class="flex items-center gap-4">
-<img alt="Studio Pro Suite — Logo Mark" class="w-14 h-14 rounded shadow-lg" data-i18n-alt="t_alt_sps" loading="lazy" src="/assets/icon_sps.png"/>
+<img alt="Studio Pro Suite — Logo Mark" class="w-14 h-14 rounded shadow-lg" data-i18n-alt="t_alt_sps" decoding="async" height="512" loading="lazy" src="/assets/icon_sps.png" width="512"/>
 <div>
 <h3 class="font-headline text-2xl text-white" data-i18n="t_34">Studio Pro Suite</h3>
 <span class="font-mono text-[10px] text-signal-red" data-i18n="t_203">v1.0.0 Stable // Electron + React</span>
@@ -1395,7 +1471,7 @@
 <!-- App 02: Cine Station Pro (Con Imagotipo Propietario icon_csp.png) -->
 <div class="glass-panel p-8 border border-white/15 space-y-4">
 <div class="flex items-center gap-4">
-<img alt="Cine Station Pro — Logo Mark" class="w-14 h-14 rounded shadow-lg" data-i18n-alt="t_alt_csp" loading="lazy" src="/assets/icon_csp.png"/>
+<img alt="Cine Station Pro — Logo Mark" class="w-14 h-14 rounded shadow-lg" data-i18n-alt="t_alt_csp" decoding="async" height="512" loading="lazy" src="/assets/icon_csp.png" width="512"/>
 <div>
 <h3 class="font-headline text-2xl text-white" data-i18n="t_38">Cinema Station Pro</h3>
 <span class="font-mono text-[10px] text-signal-red" data-i18n="t_205">v1.0.0 Stable // FastAPI + FFmpeg</span>
@@ -1406,7 +1482,7 @@
 <!-- App 03: Brand Music Curator (Con Imagotipo Propietario icon_bmc.png) -->
 <div class="glass-panel p-8 border border-white/15 space-y-4">
 <div class="flex items-center gap-4">
-<img alt="Brand Music Curator — Logo Mark" class="w-14 h-14 rounded shadow-lg" data-i18n-alt="t_alt_bmc" loading="lazy" src="/assets/icon_bmc.png"/>
+<img alt="Brand Music Curator — Logo Mark" class="w-14 h-14 rounded shadow-lg" data-i18n-alt="t_alt_bmc" decoding="async" height="512" loading="lazy" src="/assets/icon_bmc.png" width="512"/>
 <div>
 <h3 class="font-headline text-2xl text-white" data-i18n="t_42">Brand Music Curator</h3>
 <span class="font-mono text-[10px] text-signal-red" data-i18n="t_207">v1.0.0 Stable // LLM Multimodal</span>
@@ -1452,7 +1528,7 @@
 </div>
 </div>
 <div class="pt-2 border-t border-white/10 flex justify-between items-center font-mono text-[9px]">
-<span class="text-white/50 uppercase" data-i18n="t_218">FORMAT: REEL 9:16</span>
+<span class="text-white/70 uppercase" data-i18n="t_218">FORMAT: REEL 9:16</span>
 <span class="text-signal-red font-bold uppercase group-hover:underline" data-i18n="t_219">PLAY WITH AUDIO →</span>
 </div>
 </button>
@@ -1481,7 +1557,7 @@
 </div>
 </div>
 <div class="pt-2 border-t border-white/10 flex justify-between items-center font-mono text-[9px]">
-<span class="text-white/50 uppercase" data-i18n="t_218">FORMAT: REEL 9:16</span>
+<span class="text-white/70 uppercase" data-i18n="t_218">FORMAT: REEL 9:16</span>
 <span class="text-signal-red font-bold uppercase group-hover:underline" data-i18n="t_219">PLAY WITH AUDIO →</span>
 </div>
 </button>
@@ -1510,7 +1586,7 @@
 </div>
 </div>
 <div class="pt-2 border-t border-white/10 flex justify-between items-center font-mono text-[9px]">
-<span class="text-white/50 uppercase" data-i18n="t_218">FORMAT: REEL 9:16</span>
+<span class="text-white/70 uppercase" data-i18n="t_218">FORMAT: REEL 9:16</span>
 <span class="text-signal-red font-bold uppercase group-hover:underline" data-i18n="t_219">PLAY WITH AUDIO →</span>
 </div>
 </button>
@@ -1539,7 +1615,7 @@
 </div>
 </div>
 <div class="pt-2 border-t border-white/10 flex justify-between items-center font-mono text-[9px]">
-<span class="text-white/50 uppercase" data-i18n="t_230">FORMAT: AUDIO &amp; VIDEO</span>
+<span class="text-white/70 uppercase" data-i18n="t_230">FORMAT: AUDIO &amp; VIDEO</span>
 <span class="text-signal-red font-bold uppercase group-hover:underline" data-i18n="t_219">PLAY WITH AUDIO →</span>
 </div>
 </button>
@@ -1568,7 +1644,7 @@
 </div>
 </div>
 <div class="pt-2 border-t border-white/10 flex justify-between items-center font-mono text-[9px]">
-<span class="text-white/50 uppercase" data-i18n="t_234">FORMAT: SHORT IA</span>
+<span class="text-white/70 uppercase" data-i18n="t_234">FORMAT: SHORT IA</span>
 <span class="text-signal-red font-bold uppercase group-hover:underline" data-i18n="t_219">PLAY WITH AUDIO →</span>
 </div>
 </button>
@@ -1597,7 +1673,7 @@
 </div>
 </div>
 <div class="pt-2 border-t border-white/10 flex justify-between items-center font-mono text-[9px]">
-<span class="text-white/50 uppercase" data-i18n="t_238">FORMAT: SHORT RAP</span>
+<span class="text-white/70 uppercase" data-i18n="t_238">FORMAT: SHORT RAP</span>
 <span class="text-signal-red font-bold uppercase group-hover:underline" data-i18n="t_219">PLAY WITH AUDIO →</span>
 </div>
 </button>
@@ -1626,7 +1702,7 @@
 </div>
 </div>
 <div class="pt-2 border-t border-white/10 flex justify-between items-center font-mono text-[9px]">
-<span class="text-white/50 uppercase" data-i18n="t_218">FORMAT: REEL 9:16</span>
+<span class="text-white/70 uppercase" data-i18n="t_218">FORMAT: REEL 9:16</span>
 <span class="text-signal-red font-bold uppercase group-hover:underline" data-i18n="t_219">PLAY WITH AUDIO →</span>
 </div>
 </button>
@@ -1655,7 +1731,7 @@
 </div>
 </div>
 <div class="pt-2 border-t border-white/10 flex justify-between items-center font-mono text-[9px]">
-<span class="text-white/50 uppercase" data-i18n="t_218">FORMAT: REEL 9:16</span>
+<span class="text-white/70 uppercase" data-i18n="t_218">FORMAT: REEL 9:16</span>
 <span class="text-signal-red font-bold uppercase group-hover:underline" data-i18n="t_219">PLAY WITH AUDIO →</span>
 </div>
 </button>
@@ -1817,7 +1893,7 @@
 </section>
 <!-- ═══ CINTA DE COMPLIANCE JURÍDICO ═══ -->
 <section class="py-12 border-y border-white/10 bg-surface-dim/30 scroll-mt-24" id="compliance">
-<div class="max-w-[1600px] mx-auto px-6 flex flex-wrap justify-center sm:justify-between items-center gap-6 font-mono text-[11px] text-white/50 tracking-widest uppercase">
+<div class="max-w-[1600px] mx-auto px-6 flex flex-wrap justify-center sm:justify-between items-center gap-6 font-mono text-[11px] text-white/70 tracking-widest uppercase">
 <span data-i18n="t_303">PROTECTION_SGAE</span>
 <span data-i18n="t_304">SOVEREIGNTY_AISGE</span>
 <span data-i18n="t_305">ASSOCIATION_AEDYP</span>
@@ -1881,7 +1957,7 @@
 <div class="max-w-[1600px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 mb-12">
 <div class="md:col-span-5 space-y-4">
 <a class="inline-block group" href="#top">
-<img alt="CHUS BZN Logo Oficial" class="h-14 w-auto object-contain border border-white/20 p-1 rounded group-hover:border-signal-red transition-all" loading="lazy" src="/assets/logo.jpg"/>
+<img alt="CHUS BZN Logo Oficial" class="h-14 w-auto object-contain border border-white/20 p-1 rounded group-hover:border-signal-red transition-all" decoding="async" height="192" loading="lazy" src="/assets/logo.jpg" width="192"/>
 </a>
 <p class="font-sans text-xs sm:text-sm text-white/95 max-w-sm font-light text-left" data-i18n="t_308">CHUS BZN is an audiovisual projects studio in Barcelona: sound, video, streaming and artificial intelligence for companies that want to communicate like the big names.</p>
 </div>
@@ -1922,7 +1998,7 @@
 </div>
 
 </div>
-<div class="max-w-[1600px] mx-auto pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center font-mono text-[10px] text-white/40 tracking-widest uppercase gap-4">
+<div class="max-w-[1600px] mx-auto pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center font-mono text-[10px] text-white/70 tracking-widest uppercase gap-4">
 <div data-i18n="t_copyright">© 2026 CHUS BZN // ALL RIGHTS RESERVED</div>
 <a class="text-white/65 hover:text-signal-red transition-colors" href="../privacidad.html">PRIVACIDAD Y COOKIES</a>
 <div data-i18n="t_footer_status">BARCELONA // SYS_STATUS: ONLINE</div>
@@ -3094,7 +3170,7 @@ window.addEventListener('load',function(){
     var mIO=new IntersectionObserver(function(es){
       es.forEach(function(e){ e.target.classList.toggle('is-offscreen', !e.isIntersecting); });
     },{rootMargin:'120px'});
-    document.querySelectorAll('.marquee-container').forEach(function(m){ mIO.observe(m); });
+    document.querySelectorAll('.marquee-container, .cine-marquee').forEach(function(m){ mIO.observe(m); });
     var hIO=new IntersectionObserver(function(es){
       var vis=es[0].isIntersecting;
       if(!vis){ try{v.pause();}catch(_){} }

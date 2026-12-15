@@ -11,6 +11,8 @@
 <link href="/assets/favicon.ico" rel="icon" sizes="any"/>
 <link href="/assets/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="/assets/favicon-180.png" rel="apple-touch-icon"/>
+<link href="/assets/fonts/hanken-variable.woff2" rel="preload" as="font" type="font/woff2" crossorigin/>
+<link href="/assets/fonts/anton-400.woff2" rel="preload" as="font" type="font/woff2" crossorigin/>
 <meta content="#000000" name="theme-color"/>
 <title data-i18n="t_title_perfil">Curriculum &amp; Professional Track Record | CHUS BZN</title>
 <meta content="CHUS BZN's professional curriculum and track record: 30+ years in film, television, broadcast audio and AI integration in Barcelona." data-i18n-desc="t_desc_perfil" name="description"/>
@@ -195,6 +197,31 @@
         outline: 2px solid var(--signal-red);
         outline-offset: 2px;
     }
+    .skip-link {
+        position: absolute;
+        left: -9999px;
+        top: auto;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        z-index: 10000;
+    }
+    .skip-link:focus-visible {
+        position: fixed;
+        left: 16px;
+        top: 16px;
+        width: auto;
+        height: auto;
+        padding: 12px 16px;
+        background: #000;
+        color: #fff;
+        border: 2px solid var(--signal-red);
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+    main:focus { outline: none; }
 
     /* Organic Cinematic Noise Texture (Filtro SVG Fractal de Alta Frecuencia) */
     /* body::before feTurbulence retirado para 60fps constantes */
@@ -235,8 +262,6 @@
         border: 1px solid rgba(255, 255, 255, 0.08);
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 10px 30px rgba(0, 0, 0, 0.4);
         transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-        will-change: transform;
-        transform: translate3d(0, 0, 0);
     }
     .glass-panel:hover {
         border-color: rgba(255, 31, 31, 0.6);
@@ -466,10 +491,35 @@
         60%  { transform: translateY(-1px) skewX(-2deg); text-shadow: 0 0 0 transparent; }
         100% { opacity: 1; transform: translateY(0) skewX(0); }
     }
+    #trayectoria, #ia { contain: layout style; }
+    .glass-panel .text-signal-red { color: #ff4d4d; }
+    #ia .glass-panel img {
+        filter: drop-shadow(0 4px 10px rgba(255, 31, 31, 0.3));
+        animation: eco-imagotype-float 4s ease-in-out infinite alternate;
+        will-change: transform, opacity;
+    }
+    #ia .grid > :nth-child(1) img { animation-delay: 0s; }
+    #ia .grid > :nth-child(2) img { animation-delay: 0.85s; }
+    #ia .grid > :nth-child(3) img { animation-delay: 1.7s; }
+    @keyframes eco-imagotype-float {
+        0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.78; }
+        100% { transform: translate3d(0, -5px, 0) scale(1.04); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        #ia .glass-panel img {
+            animation: eco-soft-pulse 2.8s ease-in-out infinite alternate !important;
+            transform: none !important;
+        }
+    }
+    @keyframes eco-soft-pulse {
+        0%   { opacity: 0.52; }
+        100% { opacity: 1; }
+    }
 </style>
 <link rel="stylesheet" href="../css/mobile-nav.css"/>
 </head>
 <body class="bg-black text-white selection:bg-signal-red selection:text-white blueprint-grid">
+<a class="skip-link" href="#main-content">Skip to content</a>
 <!-- Dynamic Glow & Organic Orbs Background -->
 <div class="organic-orb-1"></div>
 <div class="organic-orb-2"></div>
@@ -477,9 +527,9 @@
 <header class="fixed top-0 w-full z-50 bg-black/95 border-b border-white/10 h-20 transition-all duration-300">
 <div class="max-w-[1600px] mx-auto px-6 sm:px-10 h-full flex justify-between items-center">
 <!-- Brand Logo -->
-<a class="flex items-center gap-3 text-decoration-none group" data-i18n="t_326" href="/en/"><span class="font-headline text-3xl tracking-tight text-signal-red group-hover:scale-105 transition-transform">CHUS BZN</span> <span class="hidden sm:inline-block font-mono text-[10px] text-white/50 tracking-widest uppercase border-l border-white/20 pl-3">AUDIOVISUAL &amp; TECHNOLOGY STUDIO</span></a>
+<a class="flex items-center gap-3 text-decoration-none group" data-i18n="t_326" href="/en/"><span class="font-headline text-3xl tracking-tight text-signal-red group-hover:scale-105 transition-transform">CHUS BZN</span> <span class="hidden sm:inline-block font-mono text-[10px] text-white/70 tracking-widest uppercase border-l border-white/20 pl-3">AUDIOVISUAL &amp; TECHNOLOGY STUDIO</span></a>
 <!-- Desktop Navigation -->
-<nav class="hidden xl:flex items-center gap-8 font-mono text-xs uppercase tracking-widest text-white/80">
+<nav aria-label="Section navigation" class="hidden xl:flex items-center gap-8 font-mono text-xs uppercase tracking-widest text-white/80">
 <a class="hover:text-signal-red transition-colors" data-i18n="t_nav_home" href="/en/">01. Custom Services</a>
 <a class="hover:text-signal-red transition-colors" data-i18n="t_nav_manif" href="#manifiesto">02. Manifesto</a>
 <a class="hover:text-signal-red transition-colors" data-i18n="t_nav_ai" href="#ia">03. AI Ecosystem</a>
@@ -508,7 +558,7 @@
 </header>
 <nav aria-label="Main navigation" class="mnav xl:hidden"><div class="mnav-track"><a href="/en/#servicios" data-i18n="t_nav_services">01. Services</a><a href="../videos/" data-i18n="t_129">02. Where to See Jobs</a><a href="/en/#ecosistema" data-i18n="t_nav_ai">03. AI Ecosystem</a><a href="/en/#showcase" data-i18n="t_130">04. Live Videos</a><a href="perfil.html" data-i18n="t_131">05. Curriculum</a><a href="../blog.html" data-i18n="t_132">06. Blog</a><a href="/en/#presupuesto" data-i18n="t_142" class="mnav-cta">07. Request a quote</a></div></nav>
 
-<main class="relative z-10 pt-32 pb-24">
+<main class="relative z-10 pt-32 pb-24" id="main-content" tabindex="-1">
 <!-- ═══ HERO / PRESENTACIÓN PROFESIONAL ═══ -->
 <section class="px-6 sm:px-10 max-w-[1600px] mx-auto mb-20 reveal active relative" id="manifiesto">
 <div aria-hidden="true" class="matrix-rain"><canvas></canvas></div>
@@ -637,7 +687,7 @@
 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
 <div class="glass-panel p-6 border border-white/10 space-y-3">
 <div class="flex items-center gap-3">
-<img alt="Studio Pro Suite" class="w-10 h-10 rounded" loading="lazy" src="/assets/icon_sps.png"/>
+<img alt="Studio Pro Suite" class="w-10 h-10 rounded" decoding="async" height="512" loading="lazy" src="/assets/icon_sps.png" width="512"/>
 <div>
 <h3 class="font-headline text-xl text-white" data-i18n="t_34">Studio Pro Suite</h3>
 <span class="font-mono text-[10px] text-signal-red" data-i18n="t_203">v1.0.0 Stable // Electron + React</span>
@@ -647,7 +697,7 @@
 </div>
 <div class="glass-panel p-6 border border-white/10 space-y-3">
 <div class="flex items-center gap-3">
-<img alt="Cine Station Pro" class="w-10 h-10 rounded" loading="lazy" src="/assets/icon_csp.png"/>
+<img alt="Cine Station Pro" class="w-10 h-10 rounded" decoding="async" height="512" loading="lazy" src="/assets/icon_csp.png" width="512"/>
 <div>
 <h3 class="font-headline text-xl text-white" data-i18n="t_38">Cinema Station Pro</h3>
 <span class="font-mono text-[10px] text-signal-red" data-i18n="t_205">v1.0.0 Stable // FastAPI + FFmpeg</span>
@@ -657,7 +707,7 @@
 </div>
 <div class="glass-panel p-6 border border-white/10 space-y-3">
 <div class="flex items-center gap-3">
-<img alt="Brand Music Curator" class="w-10 h-10 rounded" loading="lazy" src="/assets/icon_bmc.png"/>
+<img alt="Brand Music Curator" class="w-10 h-10 rounded" decoding="async" height="512" loading="lazy" src="/assets/icon_bmc.png" width="512"/>
 <div>
 <h3 class="font-headline text-xl text-white" data-i18n="t_42">Brand Music Curator</h3>
 <span class="font-mono text-[10px] text-signal-red" data-i18n="t_207">v1.0.0 Stable // LLM Multimodal</span>
@@ -681,9 +731,11 @@
 </div>
 </div>
 </section>
+</main>
+<footer class="border-t border-white/10 py-8 px-6 text-center font-mono text-[10px] text-white/70 tracking-widest uppercase">© 2026 CHUS BZN // BARCELONA · <a class="text-white/70 hover:text-signal-red" href="/privacidad.html">PRIVACY &amp; COOKIES</a></footer>
 <script src="/js/translations.js"></script>
 <script src="/js/i18n.js"></script>
 <!-- Cloudflare Web Analytics --><script data-cf-beacon='{"token": "29b57efebf1a405ea3ded4a60a1d834d"}' src="https://static.cloudflareinsights.com/beacon.min.js" type="module"></script><!-- End Cloudflare Web Analytics -->
-</main><script defer src="../js/consent-ga.js"></script>
+<script defer src="../js/consent-ga.js"></script>
 </body>
 </html>
