@@ -20,24 +20,23 @@ Verificadas directamente contra `https://chusbzn.com/` (GitHub Pages CDN):
 | `/ca/` (CA · escritorio) | **100** | **100** | **100** | **100** | 0.4 s | 60 ms | **0.004** |
 | `/perfil.html` (escritorio) | **97** | 96 | **100** | **100** | 0.3 s | **0 ms** | 0.096 |
 
-- **Integridad técnica:** `38` HTML locales · `0` enlaces rotos · `0` enlaces no canónicos (`index.html`) · `86/86` bloques JSON-LD válidos · `31` URLs + `9` `<video:video>` en `sitemap.xml`.
+- **Integridad técnica:** `38` HTML locales · `0` enlaces rotos · `0` enlaces no canónicos (`index.html`) · `83/83` bloques JSON-LD válidos · `30` URLs + `9` `<video:video>` en `sitemap.xml`.
 - **Concurrencia y latencia (15 peticiones simultáneas a `/`):** `15/15 HTTP 200 OK` · media `120.5 ms` · p95 `244.9 ms`.
 - **Streaming de vídeo:** `HTTP 206 Partial Content` (Range bytes) activo en todos los MP4 con átomo `moov` al inicio (`+faststart`).
 
 ---
 
-## Arquitectura del sitio (31 URLs indexables)
+## Arquitectura del sitio (30 URLs indexables)
 
 | Ruta / Archivo | Descripción |
 | --- | --- |
 | `index.html`, `ca/index.html`, `en/index.html` | Portadas trilingües estáticas (ES, CA, EN) + motor i18n para 10 idiomas (`es ca en it de ru ja uk zh-CN ar`) |
 | `perfil.html`, `ca/perfil.html`, `en/perfil.html` | **Currículum & Trayectoria (1984–2026)**, acreditación FPCAT Nivel 3 (14 UC), certificaciones IA 2026, entidades SGAE/AISGE/AIE/AEDYP y ecosistema propio |
-| `partner-agencias-barcelona.html` | Landing B2B específica para agencias de comunicación, marketing digital, diseño web y cartelería en Barcelona |
-| `*-barcelona.html` / `implantacion-ia-pymes.html` / `formacion-consultoria-audiovisual.html` | 12 landings SEO especializadas por vertical (vídeo corporativo, spots, streaming/directos, podcast, sonido, postproducción IA, implantación IA, webs/SEO, videoclips, eventos, DJ sessions, mastering/formatos) |
+| `*-barcelona.html` / `implantacion-ia-pymes.html` / `formacion-consultoria-audiovisual.html` | Landings SEO especializadas por vertical (vídeo corporativo, spots, streaming/directos, podcast, sonido, postproducción IA, implantación IA, webs/SEO, videoclips, eventos, DJ sessions, mastering/formatos) |
 | `videos/` y `videos/*.html` (9 páginas) | Hub audiovisual y 9 páginas dedicadas de visualización (`showreel`, `american-job`, `barcelona-clown`, `bronx-1980`, `cocacola`, `code-black`, `doritos`, `killa`, `veneno`) con marcado `VideoObject` y entrada en Video Sitemap |
 | `blog.html` y `post.html` | Blog integrado vía feed público JSONP de Blogger (`chusbzn.blogspot.com`, sin API key) + sistema de comentarios en `localStorage` |
 | `privacidad.html` | Política de privacidad, cookies y consentimiento (`js/consent-ga.js`) |
-| `contacto/index.html` y `servicios.html` | Redirecciones limpias (`noindex, follow` + `canonical`) para preservar URLs históricas detectadas en Search Console |
+| `contacto/index.html`, `servicios.html` y `partner-agencias-barcelona.html` | Redirecciones limpias (`noindex, follow` + `canonical`) para preservar URLs históricas y retiradas sin errores `404` en Search Console |
 | `sitemap.xml`, `robots.txt`, `llms.txt`, `favicon.ico` | Sitemap unificado con extensión Google Video (`31` URLs + `9` vídeos), directivas de rastreo, ficha estructurada para LLMs y favicon en raíz |
 | `js/translations.js`, `js/translations/<lang>.js`, `js/i18n.js` | Cargador i18n ligero (solo descarga el idioma activo + fallback `es`) con salto de reescritura DOM redundante en carga inicial |
 | `css/tailwind.css`, `css/fonts.css`, `css/mobile-nav.css` | Tailwind v3.4.10 precompilado estáticamente, fuentes autoalojadas (`Anton`, `Hanken Grotesk`, `JetBrains Mono` en WOFF2) y navegación móvil |

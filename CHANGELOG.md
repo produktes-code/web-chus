@@ -4,6 +4,15 @@ Registro cronológico de mejoras desplegadas en producción (`main` → GitHub P
 
 ---
 
+## [v2.6.3] — 2026-12-16
+
+### Simplificación del pie de página, retirada de Partner Agencias y refuerzo SEO/IA en `<meta description>`
+- **Pie de página limpio en todo el sitio:** eliminada la columna inferior `// SERVICIOS EN BARCELONA` (`// SERVEIS A BARCELONA` / `// SERVICES IN BARCELONA`) en `index.html`, `ca/index.html`, `en/index.html`, `video-corporativo-barcelona.html` y `eventos-sonido-iluminacion-barcelona.html`, concentrando la oferta comercial en los **7 servicios principales** de `#servicios`.
+- **Anulación completa de «Partner audiovisual e IA para agencias»:** retirado el enlace de cabecera bajo créditos del Hero (`ES`/`CA`/`EN`), eliminadas las píldoras y menciones inferiores en `perfil.html`, `ca/perfil.html`, `en/perfil.html`, `videos/index.html`, `video-corporativo-barcelona.html`, `hasOfferCatalog`, `llms.txt` y `sitemap.xml`, y convertida `partner-agencias-barcelona.html` en redirección limpia (`noindex, follow` + `canonical` → `/#servicios`) para evitar cualquier `404` en Search Console.
+- **Compatibilidad universal de `<meta name="description">` y semántica local:** normalizado el orden de atributos `name="description" content="..."` en `index.html`, `ca/index.html` y `en/index.html` incorporando explícitamente *«Servicio de producción de vídeo en Barcelona»* para máxima lectura tanto en Google como en rastreadores externos y motores de IA.
+
+---
+
 ## [v2.6.2] — 2026-12-16
 
 ### Jerarquía comercial del Hero, aire bajo CTAs y pilares B2B a 3 columnas
