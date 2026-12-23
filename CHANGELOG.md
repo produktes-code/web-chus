@@ -4,6 +4,17 @@ Registro cronológico de mejoras desplegadas en producción (`main` → GitHub P
 
 ---
 
+## [v2.6.4] — 2026-12-23
+
+### SEO on-page Fase 1: metadata, FAQ y enlazado interno en landings clave
+- **Streaming (`streaming-directos-barcelona.html`):** nuevo `title` orientado a eventos («Streaming para Eventos y Directos en Barcelona | CHUS BZN»), `description`, H1, hero y 6.ª FAQ sobre streaming para eventos; sincronizados OG/Twitter, `Service` y `BreadcrumbList` JSON-LD.
+- **Sonido (`sonido-identidad-sonora-barcelona.html`):** incorpora «Sonido broadcast» en `title`, `description`, H1, hero y FAQ específica de broadcast para TV y eventos.
+- **Spot (`spot-publicitario-barcelona.html`):** posiciona «Productora de spots publicitarios» en `title`, `description`, H1, hero y FAQ; refuerza la intención de búsqueda del servicio.
+- **DJ (`dj-sessions-barcelona.html`):** amplía `title` y H1 a eventos, empresas, bodas y fiestas; añade FAQ para empresas y fiestas manteniendo la descripción.
+- **Enlazado interno (`eventos-sonido-iluminacion-barcelona.html`):** el enlace a streaming pasa a anclarse como «Streaming para eventos», alineado con la nueva intención de la landing.
+
+---
+
 ## [v2.6.3] — 2026-12-16
 
 ### Simplificación del pie de página, retirada de Partner Agencias y refuerzo SEO/IA en `<meta description>`
