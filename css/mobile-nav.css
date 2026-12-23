@@ -44,9 +44,9 @@
   }
 
   .mnav a:hover,
-  .mnav a:focus-visible { color: #e01b1b; }
+  .mnav a:focus-visible { color: #ff1f1f; }
 
-  .mnav a.mnav-cta { color: #e01b1b; font-weight: 700; }
+  .mnav a.mnav-cta { color: #ff1f1f; font-weight: 700; }
 
   /* Reserva el alto de la barra para que no tape el final del contenido */
   body { padding-bottom: calc(2.85rem + env(safe-area-inset-bottom, 0px)); }

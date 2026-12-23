@@ -12,7 +12,7 @@
 <link href="assets/favicon.ico" rel="icon"/>
 <link href="css/fonts.css" rel="stylesheet"/>
 <style>
-  :root{--bg:#0b0b0c;--fg:#f5f5f4;--muted:rgba(255,255,255,.72);--line:rgba(255,255,255,.14);--red:#e01b1b}
+  :root{--bg:#0b0b0c;--fg:#f5f5f4;--muted:rgba(255,255,255,.72);--line:rgba(255,255,255,.14);--red:#ff3b3b}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--fg);font-family:'Hanken Grotesk',system-ui,-apple-system,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
   .wrap{max-width:820px;margin:0 auto;padding:2.5rem 1.25rem 5rem}
@@ -32,9 +32,9 @@
   th{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg);font-weight:700}
   code{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--fg);background:rgba(255,255,255,.06);padding:2px 5px;border-radius:3px}
   a{color:var(--red)}
-  .btn{display:inline-block;margin-top:.75rem;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.8rem 1.3rem;background:var(--red);color:#fff;border:1px solid var(--red);border-radius:4px;cursor:pointer;transition:background .15s,color .15s}
-  .btn:hover{background:#fff;color:var(--red)}
-  footer{margin-top:3.5rem;padding-top:1.25rem;border-top:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+  .btn{display:inline-block;margin-top:.75rem;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.8rem 1.3rem;background:#c41616;color:#fff;border:1px solid #c41616;border-radius:4px;cursor:pointer;transition:background .15s,color .15s}
+  .btn:hover{background:#a30f0f;border-color:#a30f0f;color:#fff}
+  footer{margin-top:3.5rem;padding-top:1.25rem;border-top:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.65)}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -42,10 +42,11 @@
 <div class="wrap">
 
 <header class="top">
-  <a href="/"><img alt="CHUS BZN" src="assets/logo.jpg"/></a>
+  <a href="/"><img alt="CHUS BZN" width="192" height="192" decoding="async" src="assets/logo.jpg"/></a>
   <a href="/">&larr; Volver a la web</a>
 </header>
 
+<main>
 <h1>Privacidad y cookies</h1>
 <div class="sub">Última actualización: 4 de diciembre de 2026</div>
 
@@ -93,6 +94,7 @@
 <h2>Cambios en esta política</h2>
 <p>Si modificamos la forma de tratar los datos, actualizaremos esta página y la fecha del encabezado. Los cambios relevantes se anunciarán en el aviso de cookies.</p>
 
+</main>
 <footer>CHUS BZN · Barcelona · info@chusbzn.com</footer>
 
 </div>

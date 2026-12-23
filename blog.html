@@ -386,7 +386,7 @@
         background-color: #040404;
         font-family: var(--font-mono);
         font-size: 0.65rem;
-        color: rgba(255,255,255,0.15);
+        color: rgba(255,255,255,0.65);
         letter-spacing: 0.12em;
     }
 
@@ -409,7 +409,7 @@
 <header id="main-header" style="background: rgba(0,0,0,0.95); border-bottom: 1px solid rgba(255,255,255,0.1); position: fixed; top: 0; width: 100%; z-index: 1000; height: 80px;">
 <div class="nav-container" style="max-width: 1440px; margin: 0 auto; padding: 0 32px; height: 100%; display: flex; justify-content: space-between; align-items: center;">
 <a class="logo" href="/" style="text-decoration: none; display: flex; align-items: center; gap: 12px;">
-<img alt="CHUS BZN Logo Oficial" src="assets/logo.jpg" style="height: 44px; width: auto; object-fit: contain; border: 1px solid rgba(255,255,255,0.2); padding: 2px; border-radius: 4px;"/>
+<img alt="CHUS BZN Logo Oficial" width="192" height="192" decoding="async" src="assets/logo.jpg" style="height: 44px; width: auto; object-fit: contain; border: 1px solid rgba(255,255,255,0.2); padding: 2px; border-radius: 4px;"/>
 <span class="logo-tagline" style="font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: rgba(255,255,255,0.5); letter-spacing: 2px; text-transform: uppercase; border-left: 1px solid rgba(255,255,255,0.2); padding-left: 12px;" data-i18n="t_blog_tagline">BLOG &amp; NOVEDADES</span>
 </a>
 <!-- Botón único y claro de regreso a la Portada Principal -->
@@ -422,7 +422,7 @@
 </span>
 <span class="font-mono text-[10px] tracking-widest uppercase" style="color: rgba(255,255,255,0.6); pointer-events: none;" data-i18n="t_ui_menu">MENÚ</span>
 </button>
-<a href="/" onmouseout="this.style.background='#FF1F1F'" onmouseover="this.style.background='#D91616'" style="background: #FF1F1F; color: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: bold; padding: 10px 20px; text-decoration: none; text-transform: uppercase; letter-spacing: 1px; transition: background 0.3s;" data-i18n="t_blog_back">
+<a href="/" onmouseout="this.style.background='#D91616'" onmouseover="this.style.background='#B31212'" style="background: #D91616; color: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: bold; padding: 10px 20px; text-decoration: none; text-transform: uppercase; letter-spacing: 1px; transition: background 0.3s;" data-i18n="t_blog_back">
             ← VOLVER A PORTADA PRINCIPAL (CHUS BZN HUB)
         </a>
 <select aria-label="Seleccionar idioma" data-i18n-aria="t_aria_lang" id="lang-select" style="background: rgba(0,0,0,0.8); color: #fff; border: 1px solid rgba(255,255,255,0.2); font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; text-transform: uppercase; cursor: pointer; outline: none; padding: 6px 10px;">
@@ -464,7 +464,7 @@
 <option style="background: #000;" value="ar">🇸🇦 العربية</option>
 </select>
 </div>
-<div class="main-content">
+<main class="main-content">
 <div style="font-family: var(--font-mono); color: var(--accent-color); font-size: 0.75rem; margin-bottom: 20px; letter-spacing: 0.18em; text-transform: uppercase;" data-i18n="t_blog_archive">
         // ARCHIVE_FEED
     </div>
@@ -481,7 +481,7 @@
             Cargando entradas desde Blogger...
         </div>
 </div>
-</div>
+</main>
 <footer>
     <span data-i18n="t_footer_terminal">[ TERMINAL ABIERTA ] // COPYRIGHT 2026 JESÚS FERRER GARCÍA // ALL SYSTEMS OPERATIONAL</span>
 </footer>
@@ -651,7 +651,7 @@
                 </div>
                 <div class="blog-content">
                     <div class="blog-date">${formatDate(post.published)}</div>
-                    <h3 class="blog-title">${escapeHtml(post.title)}</h3>
+                    <h2 class="blog-title">${escapeHtml(post.title)}</h2>
                     <p class="blog-excerpt">${escapeHtml(post.excerpt)}</p>
                     <a href="post.html?id=${encodeURIComponent(post.id)}" class="blog-link">
                         ${t.readArticle}
@@ -719,9 +719,11 @@
         }
         var cleanText = (tmp.textContent || '').replace(/\s+/g, ' ').trim();
         var excerpt = cleanText.substring(0, 160) + (cleanText.length > 160 ? '…' : '');
+        var rawTitle = (entry.title && entry.title.$t ? entry.title.$t : '').replace(/\s+/g, ' ').trim();
+        var title = rawTitle || cleanText.substring(0, 70).trim() || 'Artículo sin título';
         return {
             id: numericId,
-            title: (entry.title && entry.title.$t) || '',
+            title: title,
             published: (entry.published && entry.published.$t) || '',
             excerpt: excerpt,
             imageUrl: imageUrl

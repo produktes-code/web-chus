@@ -4,6 +4,17 @@ Registro cronológico de mejoras desplegadas en producción (`main` → GitHub P
 
 ---
 
+## [v2.6.5] — 2026-12-23
+
+### Accesibilidad y calidad técnica: contraste WCAG AA, landmarks y semántica
+- **Contraste de texto (WCAG 1.4.3):** corregidas opacidades sin clase generada (`text-white/65` y `text-white/40` → `text-white/70`) en footers y etiquetas; enlaces de consentimiento y navegación móvil pasa a `#ff1f1f`; botones de `videos/*`, 404 y `blog.html` ajustados para superar 4.5:1; `privacidad.html` actualizada a `--red:#ff3b3b` y botón sólido `#c41616`.
+- **Landmarks y estructura:** añadido `<main>` en `privacidad.html`, `blog.html` y `post.html`; `#live-terminal` decorativo marcado con `aria-hidden="true"` en las tres homes; títulos de tarjetas del blog pasan a `<h2>` y se evita cualquier título vacío del feed.
+- **Breadcrumbs de `videos/*`:** enlaces con subrayado y contraste reforzado (`rgba(255,255,255,.85)`); footer a `.72` y botones `#d91616` / hover `#b31212`.
+- **CLS/imágenes:** `width`/`height`/`decoding` añadidos a los logos `assets/logo.jpg` que faltaban.
+- Verificado con axe-core 4.14.1 (WCAG 2.1 AA + buenas prácticas): **0 violaciones** en las 30 URLs del sitemap × escritorio/móvil y en 404, blog, post, privacidad y redirecciones; `node --check` y `git diff --check` limpios.
+
+---
+
 ## [v2.6.4] — 2026-12-23
 
 ### SEO on-page Fase 1: metadata, FAQ y enlazado interno en landings clave
